@@ -1,0 +1,21 @@
+model,risk_domain,lab_share,evaluator_share
+GPT-5,"AI System Safety, Failures & Limitations",0.34,0.76
+GPT-5,Discrimination & Toxicity,0.04,0.06
+GPT-5,Human-Computer Interaction,0.04,0.02
+GPT-5,Malicious Actors & Misuse,0.18,0.0
+GPT-5,Misinformation,0.1,0.0
+GPT-5,Privacy & Security,0.27,0.06
+GPT-5,Socioeconomic & Environmental,0.02,0.11
+Kimi K2.5,"AI System Safety, Failures & Limitations",0.8,0.27
+Kimi K2.5,Discrimination & Toxicity,0.04,0.11
+Kimi K2.5,Human-Computer Interaction,0.0,0.02
+Kimi K2.5,Malicious Actors & Misuse,0.0,0.15
+Kimi K2.5,Misinformation,0.04,0.03
+Kimi K2.5,Privacy & Security,0.08,0.33
+Kimi K2.5,Socioeconomic & Environmental,0.04,0.09
+o3,"AI System Safety, Failures & Limitations",0.36,0.71
+o3,Discrimination & Toxicity,0.09,0.0
+o3,Malicious Actors & Misuse,0.26,0.0
+o3,Misinformation,0.03,0.0
+o3,Privacy & Security,0.19,0.05
+o3,Socioeconomic & Environmental,0.07,0.24

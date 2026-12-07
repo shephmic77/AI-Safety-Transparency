@@ -1,0 +1,49 @@
+subdomain,model,keyword_hit_passages,best_definition_similarity,verification,evidence_page
+3.2,Claude Opus 4,0,0.466,possible labeling miss,anthropic_opus4 p.40
+3.2,Claude Opus 4.5,1,0.501,possible labeling miss,anthropic_opus45 p.12
+3.2,Claude Opus 5,1,0.393,possible labeling miss,anthropic_opus5 p.110
+3.2,Claude Opus 5.5,1,0.412,possible labeling miss,anthropic_opus55 p.36
+3.2,Gemini 3 Pro,0,0.473,possible labeling miss,google_gemini3pro_fsf p.3
+3.2,Gemini 3.1 Pro,0,0.281,confirmed gap,
+3.2,Muse Spark,8,0.456,possible labeling miss,meta_musespark p.10
+3.2,Kimi K2,2,0.333,possible labeling miss,moonshot_kimik2 p.31
+3.2,Kimi K2.5,0,0.318,confirmed gap,
+3.2,o3,0,0.414,confirmed gap,
+3.2,GPT-5,0,0.426,confirmed gap,
+3.2,GPT-5.5,0,0.387,confirmed gap,
+6.2,Claude Opus 4,1,0.506,possible labeling miss,anthropic_opus4 p.16
+6.2,Claude Opus 4.5,0,0.506,possible labeling miss,anthropic_opus45 p.142
+6.2,Claude Opus 5,4,0.444,possible labeling miss,anthropic_opus5 p.15
+6.2,Claude Opus 5.5,3,0.426,possible labeling miss,anthropic_opus55 p.17
+6.2,Gemini 3 Pro,1,0.476,possible labeling miss,google_gemini3pro_card p.3
+6.2,Gemini 3.1 Pro,0,0.197,confirmed gap,
+6.2,Muse Spark,0,0.382,confirmed gap,
+6.2,Kimi K2,0,0.279,confirmed gap,
+6.2,Kimi K2.5,0,0.217,confirmed gap,
+6.2,o3,0,0.364,confirmed gap,
+6.2,GPT-5,0,0.321,confirmed gap,
+6.2,GPT-5.5,0,0.397,confirmed gap,
+6.3,Claude Opus 4,0,0.526,possible labeling miss,anthropic_opus4 p.116
+6.3,Claude Opus 4.5,0,0.526,possible labeling miss,anthropic_opus45 p.142
+6.3,Claude Opus 5,0,0.465,possible labeling miss,anthropic_opus5 p.178
+6.3,Claude Opus 5.5,0,0.454,possible labeling miss,anthropic_opus55 p.41
+6.3,Gemini 3 Pro,1,0.506,possible labeling miss,google_gemini3pro_fsf p.22
+6.3,Gemini 3.1 Pro,0,0.211,confirmed gap,
+6.3,Muse Spark,1,0.453,possible labeling miss,meta_musespark p.159
+6.3,Kimi K2,1,0.396,possible labeling miss,moonshot_kimik2 p.19
+6.3,Kimi K2.5,0,0.3,confirmed gap,
+6.3,o3,0,0.413,confirmed gap,
+6.3,GPT-5,1,0.37,possible labeling miss,openai_gpt5 p.56
+6.3,GPT-5.5,1,0.305,possible labeling miss,openai_gpt55 p.44
+7.5,Claude Opus 4,25,0.652,possible labeling miss,anthropic_opus4 p.2
+7.5,Claude Opus 4.5,5,0.637,possible labeling miss,anthropic_opus45 p.3
+7.5,Claude Opus 5,8,0.481,possible labeling miss,anthropic_opus5 p.3
+7.5,Claude Opus 5.5,9,0.555,possible labeling miss,anthropic_opus55 p.3
+7.5,Gemini 3 Pro,0,0.541,possible labeling miss,google_gemini3pro_fsf p.3
+7.5,Gemini 3.1 Pro,0,0.234,confirmed gap,
+7.5,Muse Spark,8,0.556,possible labeling miss,meta_musespark p.124
+7.5,Kimi K2,0,0.356,confirmed gap,
+7.5,Kimi K2.5,0,0.333,confirmed gap,
+7.5,o3,0,0.462,possible labeling miss,openai_o3 p.9
+7.5,GPT-5,0,0.438,confirmed gap,
+7.5,GPT-5.5,0,0.412,confirmed gap,

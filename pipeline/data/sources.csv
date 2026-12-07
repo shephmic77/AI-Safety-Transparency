@@ -1,0 +1,19 @@
+doc_id,source_type,developer,model_name,doc_title,report_date,url,format
+anthropic_opus4,lab,Anthropic,Claude Opus 4,System Card: Claude Opus 4 & Claude Sonnet 4,2025-05-22,https://www-cdn.anthropic.com/6be99a52cb68eb70eb9572b4cafad13df32ed995.pdf,pdf
+anthropic_opus45,lab,Anthropic,Claude Opus 4.5,System Card: Claude Opus 4.5,2025-11-24,https://www-cdn.anthropic.com/bf10f64990cfda0ba858290be7b8cc6317685f47.pdf,pdf
+anthropic_opus5,lab,Anthropic,Claude Opus 5,System Card: Claude Opus 5,2026-07-24,https://www-cdn.anthropic.com/b514064af1408018e64b1ad24e7d5e75850b4ffd/Claude+Opus+5+System+Card.pdf,pdf
+anthropic_opus55,lab,Anthropic,Claude Opus 5.5,System Card: Claude Opus 5.5,2026-09-22,https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf,pdf
+openai_o3,lab,OpenAI,o3,OpenAI o3 and o4-mini System Card,2025-04-16,https://cdn.openai.com/pdf/2221c875-02dc-4789-800b-e7758f3722c1/o3-and-o4-mini-system-card.pdf,pdf
+openai_gpt5,lab,OpenAI,GPT-5,GPT-5 System Card,2025-08-07,https://arxiv.org/pdf/2601.03267,pdf
+openai_gpt55,lab,OpenAI,GPT-5.5,GPT-5.5 System Card,2026-04-23,https://deploymentsafety.openai.com/gpt-5-5/gpt-5-5.pdf,pdf
+google_gemini3pro_card,lab,Google DeepMind,Gemini 3 Pro,Gemini 3 Pro Model Card,2025-11-18,https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Model-Card.pdf,pdf
+google_gemini3pro_fsf,lab,Google DeepMind,Gemini 3 Pro,Gemini 3 Pro Frontier Safety Framework Report,2025-11-18,https://storage.googleapis.com/deepmind-media/gemini/gemini_3_pro_fsf_report.pdf,pdf
+google_gemini31pro_card,lab,Google DeepMind,Gemini 3.1 Pro,Gemini 3.1 Pro Model Card,2026-02-19,https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-1-Pro-Model-Card.pdf,pdf
+meta_musespark,lab,Meta AI,Muse Spark,Muse Spark Safety and Preparedness Report,2026-04-08,https://ai.meta.com/static-resource/muse-spark-safety-and-preparedness-report/,pdf
+moonshot_kimik2,lab,Moonshot,Kimi K2,Kimi K2: Open Agentic Intelligence (technical report),2025-07-28,https://arxiv.org/pdf/2507.20534v2,pdf
+moonshot_kimik25,lab,Moonshot,Kimi K2.5,Kimi K2.5: Visual Agentic Intelligence (technical report),2026-02-02,https://arxiv.org/pdf/2602.02276,pdf
+metr_gpt5,evaluator,METR,GPT-5,METR evaluation of GPT-5,2025-08-07,https://metr.org/evaluations/gpt-5-report/,html
+metr_anthropic_rd,evaluator,METR,Claude Haiku 5.5,METR assessment of AI R&D acceleration at Anthropic (Nov 2026),2026-11-05,https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/,html
+metr_o3,evaluator,METR,o3,METR evaluation of OpenAI o3 and o4-mini,2025-04-16,https://metr.org/evaluations/openai-o3-report/,html
+indep_kimik25,evaluator,Independent (Yong et al.),Kimi K2.5,An Independent Safety Evaluation of Kimi K2.5,2026-04-03,https://arxiv.org/pdf/2604.03121,pdf
+caisi_deepseekv4,evaluator,US CAISI,DeepSeek V4 Pro,CAISI Evaluation of DeepSeek V4 Pro,2026-05-01,https://www.nist.gov/node/1911416,html

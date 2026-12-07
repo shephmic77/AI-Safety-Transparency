@@ -1,0 +1,7 @@
+# generated locally by the pipeline
+data/raw/
+data/processed/*.npy
+data/processed/passages.csv
+data/processed/integrated_passages.csv
+data/processed/llm_labels.json
+__pycache__/

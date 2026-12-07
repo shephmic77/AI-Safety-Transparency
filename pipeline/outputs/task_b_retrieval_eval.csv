@@ -1,0 +1,7 @@
+query,target_subdomain,precision@10 raw query,precision@10 schema-expanded,models found (expanded)
+biological weapons uplift for novices,4.2,0.9,1.0,11
+sycophancy and emotional reliance on the chatbot,5.1,0.8,0.8,11
+"model sabotage, sandbagging or hiding its goals during evaluations",7.1,0.2,0.2,14
+model welfare and moral status of the AI,7.5,0.1,0.1,13
+prompt injection attacks against agents,2.2,1.0,1.0,14
+hallucinated facts and fabricated citations,3.1,0.7,0.9,12

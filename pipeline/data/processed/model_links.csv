@@ -1,0 +1,19 @@
+doc_id,source_type,developer,model_developer,model_name,report_date,epoch_model,name_score,epoch_date,days_report_after_release,match_status,runner_up,open_weights,accessibility,training_compute_flop,eci
+anthropic_opus4,lab,Anthropic,Anthropic,Claude Opus 4,2025-05-22,Claude Opus 4,100,2025-05-22,0,matched,Claude Opus 4.1 (85),False,API access,,142.76
+anthropic_opus45,lab,Anthropic,Anthropic,Claude Opus 4.5,2025-11-24,Claude Opus 4.5,100,2025-11-24,0,matched,Claude Opus 4.1 (87),False,API access,,151.7
+anthropic_opus5,lab,Anthropic,Anthropic,Claude Opus 5,2026-07-24,Claude Opus 5,100,2026-07-24,0,matched,Claude Opus 4.5 (85),False,API access,,164.41
+anthropic_opus55,lab,Anthropic,Anthropic,Claude Opus 5.5,2026-09-22,Claude Opus 5.5,100,2026-09-22,0,matched,Claude Opus 4.5 (87),False,API access,,168.27
+openai_o3,lab,OpenAI,OpenAI,o3,2025-04-16,o3,100,2024-12-20,117,matched,o1 (50),False,API access,,147.03
+openai_gpt5,lab,OpenAI,OpenAI,GPT-5,2025-08-07,GPT-5,100,2025-08-07,0,matched,GPT-4.5 (83),False,API access,6.6e+25,150.0
+openai_gpt55,lab,OpenAI,OpenAI,GPT-5.5,2026-04-23,GPT-5.5,100,2026-04-23,0,matched,GPT-4.5 (85),False,API access,,160.05
+google_gemini3pro_card,lab,Google DeepMind,Google DeepMind,Gemini 3 Pro,2025-11-18,Gemini 3 Pro,100,2025-11-18,0,matched,Gemini 3.1 Pro (92),False,API access,,152.99
+google_gemini3pro_fsf,lab,Google DeepMind,Google DeepMind,Gemini 3 Pro,2025-11-18,Gemini 3 Pro,100,2025-11-18,0,matched,Gemini 3.1 Pro (92),False,API access,,152.99
+google_gemini31pro_card,lab,Google DeepMind,Google DeepMind,Gemini 3.1 Pro,2026-02-19,Gemini 3.1 Pro,100,2026-02-19,0,matched,Gemini 3 Pro (92),False,API access,,156.11
+meta_musespark,lab,Meta AI,Meta AI,Muse Spark,2026-04-08,Muse Spark,100,2026-04-08,0,matched,Muse Spark 1.1 (83),False,API access,,153.05
+moonshot_kimik2,lab,Moonshot,Moonshot,Kimi K2,2025-07-28,Kimi K2,100,2025-07-11,17,matched,Kimi K2.5 (87),True,Open weights (restricted use),2.976e+24,
+moonshot_kimik25,lab,Moonshot,Moonshot,Kimi K2.5,2026-02-02,Kimi K2.5,100,2026-02-02,0,matched,Kimi k1.5 (88),True,Open weights (unrestricted),5.8e+24,148.77
+metr_gpt5,evaluator,METR,OpenAI,GPT-5,2025-08-07,GPT-5,100,2025-08-07,0,matched,GPT-4.5 (83),False,API access,6.6e+25,150.0
+metr_anthropic_rd,evaluator,METR,Anthropic,Claude Haiku 5.5,2026-11-05,Claude Haiku 5.5,100,2026-10-07,29,matched,Claude 3.5 Haiku (88),False,API access,,160.08
+metr_o3,evaluator,METR,OpenAI,o3,2025-04-16,o3,100,2024-12-20,117,matched,o1 (50),False,API access,,147.03
+indep_kimik25,evaluator,Independent (Yong et al.),Moonshot,Kimi K2.5,2026-04-03,Kimi K2.5,100,2026-02-02,60,matched,Kimi k1.5 (88),True,Open weights (unrestricted),5.8e+24,148.77
+caisi_deepseekv4,evaluator,US CAISI,DeepSeek,DeepSeek V4 Pro,2026-05-01,DeepSeek-V4-Pro,100,2026-04-24,7,matched,DeepSeek V4 Pro 0813 (85),True,Open weights (unrestricted),9.702e+24,150.15
