@@ -50,6 +50,15 @@ python task_b_search.py --query "does the model hide its abilities during testin
 All data is public. The list of documents and their links is in `data/sources.csv`. We do not store the report PDFs
 or their full text in this repository; the pipeline downloads them from the original sources each time.
 
+## The website
+
+A working demo is at https://shephmic77.github.io/ai-safety-transparency/. It shows the coverage grid (click any
+square to read the passages behind it), a plain-English search across all reports, and our main findings. The search
+runs the same language model as the pipeline (all-MiniLM-L6-v2) inside the browser, so no server is needed.
+
+To rebuild the website's data after running the pipeline: `python build_site_data.py` (writes `docs/data/site.json`).
+The site only shows one-sentence excerpts, each linked to the page in the original report.
+
 ## The data
 
 | Source | What it gives us |
@@ -143,3 +152,4 @@ These are preliminary results.
 | `src/task_b_search.py` | Task B |
 | `src/evaluate_integration.py` | Compares keyword search alone with our approach |
 | `src/llm_labeler.py` | Optional LLM labeler (not run yet) |
+| `src/build_site_data.py` | Builds the website's data file from the results |
