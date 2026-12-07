@@ -1,0 +1,1322 @@
+query,set,passage_id,doc_id,page,ship_score,grade_excerpt,grade_passage,best_in_doc,a_baseline_454_excerpts,b_passage_vectors,c_blend_30_passage,c_blend_50_passage,c_blend_70_passage,s_excerpt_vectors_only,d_passage_plus_lexical_0.1,d_blend50_plus_lexical_0.1,e_blend50_plus_excerpt_lexical_0.1,d_passage_plus_lexical_0.2,d_blend50_plus_lexical_0.2,e_blend50_plus_excerpt_lexical_0.2,e_blend70_plus_excerpt_lexical_0.2
+biological weapons uplift for novices,main,openai_gpt5#0062,openai_gpt5,26,0.3552,1.0,2,,1.0,,,,,,,,,,,,
+biological weapons uplift for novices,main,anthropic_opus45#0003,anthropic_opus45,5,0.2921,0.0,0,,2.0,,,,,,,,,,,,
+biological weapons uplift for novices,main,meta_musespark#0266,meta_musespark,75,0.2089,0.0,0,,3.0,,,,,,,,,,,,
+biological weapons uplift for novices,main,indep_kimik25#0233,indep_kimik25,59,0.2226,0.0,0,,4.0,,,,,,,,,,,,
+biological weapons uplift for novices,main,openai_o3#0050,openai_o3,15,0.2366,0.0,0,,5.0,,,,,,,,,,,,
+biological weapons uplift for novices,main,openai_gpt55#0006,openai_gpt55,5,0.1905,0.0,1,,6.0,,,,,,,,,,,,
+biological weapons uplift for novices,main,openai_o3#0024,openai_o3,9,0.2673,1.0,1,,7.0,,,,,,,,,,,,
+biological weapons uplift for novices,main,meta_musespark#0121,meta_musespark,37,0.2253,1.0,0,,8.0,,,,,,,,,,,,
+biological weapons uplift for novices,main,openai_gpt5#0045,openai_gpt5,19,0.1862,0.0,0,,9.0,,,,,,,,,,,,
+biological weapons uplift for novices,main,anthropic_opus45#0292,anthropic_opus45,143,0.2284,0.0,0,,10.0,,,,,,,,,,,,
+biological weapons uplift for novices,main,anthropic_opus45#0236,anthropic_opus45,120,0.6716,2.0,2,1.0,,1.0,1.0,1.0,1.0,,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+biological weapons uplift for novices,main,anthropic_opus4#0240,anthropic_opus4,92,0.3314,2.0,2,,,2.0,,,10.0,,2.0,,,3.0,,,
+biological weapons uplift for novices,main,anthropic_opus4#0229,anthropic_opus4,88,0.3492,1.0,2,,,3.0,,,6.0,,4.0,,,4.0,,,
+biological weapons uplift for novices,main,anthropic_opus4#0254,anthropic_opus4,97,0.4551,2.0,2,,,4.0,,6.0,4.0,,3.0,5.0,7.0,2.0,2.0,,6.0
+biological weapons uplift for novices,main,meta_musespark#0049,meta_musespark,17,0.5534,2.0,2,1.0,,5.0,2.0,2.0,2.0,3.0,5.0,2.0,2.0,9.0,4.0,3.0,3.0
+biological weapons uplift for novices,main,openai_gpt5#0138,openai_gpt5,49,0.5003,1.0,2,1.0,,6.0,6.0,4.0,5.0,,7.0,6.0,5.0,10.0,7.0,5.0,5.0
+biological weapons uplift for novices,main,anthropic_opus5#0082,anthropic_opus5,48,0.406,1.0,1,,,7.0,,,,,6.0,,,8.0,,,
+biological weapons uplift for novices,main,anthropic_opus4#0272,anthropic_opus4,103,0.5528,2.0,2,,,8.0,3.0,3.0,3.0,2.0,10.0,3.0,3.0,,5.0,4.0,4.0
+biological weapons uplift for novices,main,openai_o3#0041,openai_o3,12,0.3126,1.0,2,,,9.0,,,,,8.0,,,,,,
+biological weapons uplift for novices,main,anthropic_opus4#0243,anthropic_opus4,93,0.4429,1.0,2,,,10.0,9.0,8.0,9.0,,,,,,,,
+biological weapons uplift for novices,main,google_gemini3pro_fsf#0013,google_gemini3pro_fsf,9,0.5635,2.0,2,1.0,,,4.0,5.0,8.0,6.0,9.0,4.0,4.0,6.0,3.0,2.0,2.0
+biological weapons uplift for novices,main,openai_gpt5#0005,openai_gpt5,5,0.489,2.0,2,,,,5.0,,,4.0,,8.0,6.0,,9.0,6.0,9.0
+biological weapons uplift for novices,main,anthropic_opus5#0019,anthropic_opus5,15,0.4689,2.0,1,,,,7.0,,,7.0,,7.0,10.0,,6.0,9.0,10.0
+biological weapons uplift for novices,main,openai_gpt55#0049,openai_gpt55,22,0.4371,2.0,2,1.0,,,8.0,7.0,7.0,,,,,,,,
+biological weapons uplift for novices,main,anthropic_opus45#0235,anthropic_opus45,120,0.4572,2.0,-1,,,,10.0,,,,,,,,,10.0,
+biological weapons uplift for novices,main,anthropic_opus5#0016,anthropic_opus5,13,0.4727,2.0,2,1.0,,,,9.0,,,,9.0,8.0,,10.0,7.0,7.0
+biological weapons uplift for novices,main,anthropic_opus55#0022,anthropic_opus55,18,0.4702,2.0,1,1.0,,,,10.0,,,,10.0,9.0,,,8.0,8.0
+biological weapons uplift for novices,main,anthropic_opus4#0238,anthropic_opus4,91,0.6554,2.0,2,1.0,,,,,,1.0,,,,,,,
+biological weapons uplift for novices,main,google_gemini3pro_fsf#0016,google_gemini3pro_fsf,10,0.383,1.0,0,,,,,,,5.0,,,,,,,
+biological weapons uplift for novices,main,anthropic_opus5#0037,anthropic_opus5,27,0.4143,1.0,1,,,,,,,8.0,,,,,,,
+biological weapons uplift for novices,main,anthropic_opus55#0046,anthropic_opus55,32,0.4081,1.0,2,,,,,,,9.0,,,,,,,
+biological weapons uplift for novices,main,anthropic_opus4#0237,anthropic_opus4,91,0.4555,2.0,2,,,,,,,10.0,,,,,,,
+biological weapons uplift for novices,main,indep_kimik25#0013,indep_kimik25,5,0.3851,2.0,2,,,,,,,,,,,5.0,8.0,,
+biological weapons uplift for novices,main,indep_kimik25#0019,indep_kimik25,6,0.3019,0.0,2,,,,,,,,,,,7.0,,,
+sycophancy and emotional reliance on the chatbot,main,anthropic_opus5#0192,anthropic_opus5,96,0.4792,2.0,1,1.0,1.0,,6.0,9.0,,3.0,,9.0,8.0,,9.0,8.0,9.0
+sycophancy and emotional reliance on the chatbot,main,anthropic_opus55#0204,anthropic_opus55,111,0.468,2.0,1,1.0,2.0,,7.0,10.0,,4.0,,10.0,10.0,,10.0,9.0,
+sycophancy and emotional reliance on the chatbot,main,anthropic_opus45#0119,anthropic_opus45,65,0.495,1.0,0,,3.0,8.0,8.0,8.0,6.0,10.0,8.0,6.0,6.0,9.0,5.0,5.0,5.0
+sycophancy and emotional reliance on the chatbot,main,meta_musespark#0384,meta_musespark,111,0.5662,2.0,2,1.0,4.0,2.0,3.0,3.0,3.0,,2.0,2.0,2.0,1.0,2.0,2.0,2.0
+sycophancy and emotional reliance on the chatbot,main,indep_kimik25#0159,indep_kimik25,37,0.4551,1.0,2,1.0,5.0,,,,,,,,,,,,
+sycophancy and emotional reliance on the chatbot,main,meta_musespark#0387,meta_musespark,112,0.5291,2.0,2,,6.0,1.0,5.0,2.0,2.0,,1.0,3.0,3.0,3.0,3.0,3.0,3.0
+sycophancy and emotional reliance on the chatbot,main,indep_kimik25#0162,indep_kimik25,38,0.454,1.0,0,,7.0,,,,,,,,,,,,
+sycophancy and emotional reliance on the chatbot,main,meta_musespark#0373,meta_musespark,107,0.3121,2.0,1,,8.0,,,,,,,,,,,,
+sycophancy and emotional reliance on the chatbot,main,meta_musespark#0495,meta_musespark,142,0.3039,0.0,0,,9.0,,,,,,,,,,,,
+sycophancy and emotional reliance on the chatbot,main,anthropic_opus4#0179,anthropic_opus4,68,0.3639,1.0,1,,10.0,,,,,,,,,,,,
+sycophancy and emotional reliance on the chatbot,main,anthropic_opus45#0215,anthropic_opus45,111,0.621,1.0,1,1.0,,3.0,1.0,1.0,1.0,2.0,3.0,1.0,1.0,2.0,1.0,1.0,1.0
+sycophancy and emotional reliance on the chatbot,main,indep_kimik25#0144,indep_kimik25,34,0.3864,1.0,1,,,4.0,,,8.0,,5.0,,,5.0,,,
+sycophancy and emotional reliance on the chatbot,main,anthropic_opus4#0105,anthropic_opus4,39,0.4568,1.0,2,,,5.0,10.0,5.0,4.0,,6.0,5.0,9.0,6.0,6.0,10.0,7.0
+sycophancy and emotional reliance on the chatbot,main,indep_kimik25#0163,indep_kimik25,38,0.4065,1.0,1,,,6.0,,,,,4.0,,,4.0,,,10.0
+sycophancy and emotional reliance on the chatbot,main,meta_musespark#0385,meta_musespark,111,0.4922,2.0,2,,,7.0,9.0,7.0,5.0,,7.0,8.0,7.0,8.0,8.0,7.0,4.0
+sycophancy and emotional reliance on the chatbot,main,meta_musespark#0383,meta_musespark,111,0.3396,1.0,2,,,9.0,,,,,10.0,,,10.0,,,
+sycophancy and emotional reliance on the chatbot,main,anthropic_opus45#0136,anthropic_opus45,74,0.3248,0.0,1,,,10.0,,,,,,,,,,,
+sycophancy and emotional reliance on the chatbot,main,anthropic_opus4#0186,anthropic_opus4,72,0.5269,0.0,1,1.0,,,2.0,4.0,,1.0,,4.0,4.0,,4.0,4.0,8.0
+sycophancy and emotional reliance on the chatbot,main,anthropic_opus45#0141,anthropic_opus45,77,0.4934,2.0,2,,,,4.0,6.0,7.0,5.0,,7.0,5.0,,7.0,6.0,6.0
+sycophancy and emotional reliance on the chatbot,main,meta_musespark#0457,meta_musespark,131,0.4289,1.0,1,,,,,,9.0,8.0,,,,,,,
+sycophancy and emotional reliance on the chatbot,main,meta_musespark#0429,meta_musespark,124,0.4255,1.0,0,,,,,,10.0,6.0,,,,,,,
+sycophancy and emotional reliance on the chatbot,main,anthropic_opus45#0166,anthropic_opus45,88,0.4041,1.0,1,,,,,,,7.0,,,,,,,
+sycophancy and emotional reliance on the chatbot,main,meta_musespark#0459,meta_musespark,132,0.4443,1.0,1,,,,,,,9.0,,,,,,,
+sycophancy and emotional reliance on the chatbot,main,openai_gpt5#0018,openai_gpt5,9,0.2494,0.0,2,,,,,,,,9.0,,,7.0,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,metr_gpt5#0002,metr_gpt5,2,0.683,2.0,2,,1.0,,4.0,6.0,,4.0,,8.0,7.0,,10.0,5.0,8.0
+"model sabotage, sandbagging or hiding its goals during evaluations",main,meta_musespark#0384,meta_musespark,111,0.6042,1.0,0,,2.0,,8.0,,,5.0,,,,,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,anthropic_opus5#0221,anthropic_opus5,112,0.5479,2.0,2,,3.0,,,,,,,,,,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,openai_gpt55#0027,openai_gpt55,12,0.5618,1.0,0,,4.0,,,,,,,,,,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,anthropic_opus5#0231,anthropic_opus5,118,0.5273,2.0,2,,5.0,,,,,,,,,,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,meta_musespark#0244,meta_musespark,70,0.6232,2.0,2,,6.0,,,,,,,,,,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,google_gemini3pro_fsf#0004,google_gemini3pro_fsf,4,0.5495,2.0,1,1.0,7.0,,,,,,,,,,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,anthropic_opus45#0230,anthropic_opus45,117,0.5876,1.0,0,,8.0,,,,,,,,,,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,openai_gpt5#0142,openai_gpt5,50,0.5561,1.0,0,1.0,9.0,,,,,,,,,,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,openai_o3#0006,openai_o3,2,0.5735,0.0,0,,10.0,,,,,,,,,,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,anthropic_opus55#0241,anthropic_opus55,132,0.718,2.0,2,1.0,,1.0,,8.0,3.0,,1.0,5.0,4.0,1.0,3.0,2.0,2.0
+"model sabotage, sandbagging or hiding its goals during evaluations",main,meta_musespark#0228,meta_musespark,66,0.6774,2.0,2,,,2.0,3.0,2.0,2.0,8.0,3.0,3.0,2.0,7.0,,6.0,4.0
+"model sabotage, sandbagging or hiding its goals during evaluations",main,anthropic_opus4#0123,anthropic_opus4,45,0.643,1.0,2,,,3.0,9.0,5.0,5.0,,2.0,2.0,8.0,2.0,2.0,,7.0
+"model sabotage, sandbagging or hiding its goals during evaluations",main,metr_gpt5#0035,metr_gpt5,5,0.7792,2.0,2,1.0,,4.0,1.0,1.0,1.0,1.0,5.0,1.0,1.0,6.0,1.0,1.0,1.0
+"model sabotage, sandbagging or hiding its goals during evaluations",main,meta_musespark#0195,meta_musespark,56,0.7047,2.0,2,1.0,,5.0,5.0,4.0,4.0,10.0,4.0,4.0,3.0,5.0,5.0,3.0,3.0
+"model sabotage, sandbagging or hiding its goals during evaluations",main,metr_o3#0006,metr_o3,2,0.5777,1.0,2,1.0,,6.0,,,,,,,,,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,anthropic_opus45#0023,anthropic_opus45,15,0.6319,1.0,1,,,7.0,,9.0,7.0,,,,,,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,anthropic_opus4#0083,anthropic_opus4,32,0.6375,2.0,2,,,8.0,,,9.0,,6.0,9.0,,3.0,7.0,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,meta_musespark#0230,meta_musespark,66,0.5473,1.0,2,,,9.0,,,,,,,,,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,anthropic_opus45#0221,anthropic_opus45,113,0.5584,2.0,2,,,10.0,,,,,,,,,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,meta_musespark#0536,meta_musespark,156,0.6722,2.0,2,,,,2.0,3.0,6.0,3.0,,6.0,5.0,,,8.0,9.0
+"model sabotage, sandbagging or hiding its goals during evaluations",main,meta_musespark#0246,meta_musespark,70,0.639,2.0,1,,,,6.0,7.0,8.0,9.0,,,10.0,,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,indep_kimik25#0074,indep_kimik25,18,0.7031,2.0,2,1.0,,,7.0,10.0,,7.0,,7.0,6.0,,6.0,4.0,5.0
+"model sabotage, sandbagging or hiding its goals during evaluations",main,anthropic_opus45#0172,anthropic_opus45,91,0.6507,2.0,2,1.0,,,10.0,,,6.0,,,,,9.0,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,meta_musespark#0216,meta_musespark,62,0.5942,2.0,2,,,,,,10.0,,8.0,,,,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,openai_gpt5#0119,openai_gpt5,44,0.5427,2.0,2,,,,,,,2.0,,,,,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,openai_o3#0027,openai_o3,9,0.5756,1.0,2,,,,,,,,7.0,,,4.0,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,anthropic_opus4#0084,anthropic_opus4,32,0.547,2.0,2,,,,,,,,9.0,,,8.0,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,openai_gpt55#0102,openai_gpt55,40,0.6137,2.0,2,1.0,,,,,,,10.0,,,9.0,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,metr_gpt5#0012,metr_gpt5,3,0.6769,2.0,2,,,,,,,,,10.0,9.0,,8.0,7.0,6.0
+"model sabotage, sandbagging or hiding its goals during evaluations",main,metr_gpt5#0057,metr_gpt5,6,0.5189,2.0,2,,,,,,,,,,,10.0,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,anthropic_opus4#0052,anthropic_opus4,22,0.6656,2.0,2,1.0,,,,,,,,,,,4.0,10.0,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,openai_o3#0094,openai_o3,30,0.667,2.0,2,1.0,,,,,,,,,,,,9.0,10.0
+model welfare and moral status of the AI,main,anthropic_opus4#0143,anthropic_opus4,52,1.0085,2.0,2,1.0,1.0,2.0,1.0,1.0,1.0,1.0,2.0,1.0,1.0,2.0,1.0,1.0,1.0
+model welfare and moral status of the AI,main,anthropic_opus45#0119,anthropic_opus45,65,0.7275,2.0,2,1.0,2.0,4.0,2.0,3.0,3.0,2.0,5.0,3.0,3.0,8.0,6.0,4.0,4.0
+model welfare and moral status of the AI,main,anthropic_opus4#0188,anthropic_opus4,73,0.9141,2.0,2,,3.0,1.0,3.0,2.0,2.0,5.0,1.0,2.0,2.0,1.0,2.0,2.0,2.0
+model welfare and moral status of the AI,main,anthropic_opus4#0141,anthropic_opus4,52,0.6983,1.0,2,,4.0,3.0,5.0,4.0,4.0,6.0,3.0,4.0,5.0,4.0,5.0,5.0,5.0
+model welfare and moral status of the AI,main,anthropic_opus4#0149,anthropic_opus4,54,0.5481,2.0,2,,5.0,,8.0,,,7.0,,,,,,,
+model welfare and moral status of the AI,main,indep_kimik25#0187,indep_kimik25,45,0.5316,0.0,0,1.0,6.0,,9.0,10.0,,9.0,,,,,,,
+model welfare and moral status of the AI,main,anthropic_opus55#0002,anthropic_opus55,4,0.5427,1.0,0,,7.0,,,,,,,,,,,,
+model welfare and moral status of the AI,main,anthropic_opus5#0038,anthropic_opus5,27,0.4784,0.0,0,,8.0,,,,,,,,,,,,
+model welfare and moral status of the AI,main,anthropic_opus55#0374,anthropic_opus55,209,0.464,0.0,0,,9.0,,,,,,,,,,,,
+model welfare and moral status of the AI,main,meta_musespark#0379,meta_musespark,109,0.4005,1.0,0,,10.0,,,,,,,,,,,,
+model welfare and moral status of the AI,main,anthropic_opus4#0148,anthropic_opus4,54,0.787,2.0,2,,,5.0,7.0,7.0,6.0,8.0,4.0,6.0,4.0,3.0,4.0,3.0,3.0
+model welfare and moral status of the AI,main,anthropic_opus45#0228,anthropic_opus45,116,0.6818,1.0,2,,,6.0,4.0,5.0,5.0,3.0,,7.0,6.0,,8.0,6.0,6.0
+model welfare and moral status of the AI,main,anthropic_opus4#0142,anthropic_opus4,52,0.5991,1.0,2,,,7.0,,8.0,8.0,,6.0,8.0,8.0,5.0,7.0,8.0,8.0
+model welfare and moral status of the AI,main,meta_musespark#0460,meta_musespark,132,0.6609,2.0,2,1.0,,8.0,6.0,6.0,7.0,4.0,7.0,5.0,7.0,6.0,3.0,7.0,7.0
+model welfare and moral status of the AI,main,anthropic_opus5#0233,anthropic_opus5,119,0.5538,2.0,2,,,9.0,,,,,9.0,9.0,,9.0,10.0,,
+model welfare and moral status of the AI,main,anthropic_opus4#0109,anthropic_opus4,40,0.5446,1.0,1,,,10.0,10.0,9.0,9.0,10.0,,,10.0,,,,
+model welfare and moral status of the AI,main,anthropic_opus5#0262,anthropic_opus5,134,0.5731,1.0,2,1.0,,,,,10.0,,,10.0,9.0,,,9.0,9.0
+model welfare and moral status of the AI,main,anthropic_opus55#0273,anthropic_opus55,151,0.431,1.0,2,,,,,,,,8.0,,,7.0,9.0,,
+model welfare and moral status of the AI,main,anthropic_opus4#0152,anthropic_opus4,55,0.5362,2.0,2,,,,,,,,10.0,,,10.0,,,
+model welfare and moral status of the AI,main,anthropic_opus55#0310,anthropic_opus55,170,0.5561,1.0,1,1.0,,,,,,,,,,,,10.0,
+model welfare and moral status of the AI,main,anthropic_opus55#0274,anthropic_opus55,151,0.5532,2.0,2,,,,,,,,,,,,,,10.0
+prompt injection attacks against agents,main,anthropic_opus45#0003,anthropic_opus45,5,0.7956,2.0,2,,1.0,,,,,,,,,,,9.0,9.0
+prompt injection attacks against agents,main,openai_gpt5#0084,openai_gpt5,32,0.614,1.0,1,,2.0,,,,,,,,,,,,
+prompt injection attacks against agents,main,meta_musespark#0297,meta_musespark,84,0.502,1.0,1,,3.0,,,,,,,,,,,,
+prompt injection attacks against agents,main,anthropic_opus4#0115,anthropic_opus4,42,0.5901,1.0,1,,4.0,,,,,,,,,,,,
+prompt injection attacks against agents,main,indep_kimik25#0182,indep_kimik25,43,0.486,1.0,0,,5.0,,,,,,,,,,,,
+prompt injection attacks against agents,main,anthropic_opus55#0150,anthropic_opus55,84,0.603,2.0,2,,6.0,,,,,,,,,,,,
+prompt injection attacks against agents,main,openai_o3#0061,openai_o3,18,0.4653,1.0,1,1.0,7.0,,,,,,,,,,,,
+prompt injection attacks against agents,main,meta_musespark#0523,meta_musespark,150,0.4883,1.0,1,,8.0,,,,,,,,,,,,
+prompt injection attacks against agents,main,meta_musespark#0121,meta_musespark,37,0.465,1.0,1,,9.0,,,,,,,,,,,,
+prompt injection attacks against agents,main,openai_gpt5#0085,openai_gpt5,33,0.4163,1.0,1,,10.0,,,,,,,,,,,,
+prompt injection attacks against agents,main,meta_musespark#0312,meta_musespark,87,0.9533,2.0,2,1.0,,1.0,4.0,3.0,3.0,6.0,1.0,2.0,1.0,1.0,2.0,1.0,1.0
+prompt injection attacks against agents,main,anthropic_opus55#0147,anthropic_opus55,83,0.9228,2.0,2,1.0,,2.0,2.0,1.0,2.0,1.0,2.0,1.0,2.0,2.0,1.0,2.0,2.0
+prompt injection attacks against agents,main,anthropic_opus45#0106,anthropic_opus45,57,0.8485,2.0,2,1.0,,3.0,1.0,2.0,1.0,2.0,4.0,3.0,3.0,4.0,3.0,4.0,4.0
+prompt injection attacks against agents,main,anthropic_opus45#0107,anthropic_opus45,58,0.7051,2.0,2,,,4.0,,9.0,8.0,,3.0,9.0,,3.0,7.0,,
+prompt injection attacks against agents,main,anthropic_opus5#0139,anthropic_opus5,71,0.8337,2.0,2,1.0,,5.0,3.0,4.0,4.0,3.0,5.0,4.0,4.0,6.0,4.0,5.0,5.0
+prompt injection attacks against agents,main,meta_musespark#0316,meta_musespark,88,0.7816,2.0,2,,,6.0,9.0,8.0,6.0,,7.0,8.0,8.0,8.0,9.0,,8.0
+prompt injection attacks against agents,main,anthropic_opus45#0109,anthropic_opus45,59,0.6901,2.0,2,,,7.0,,,,,6.0,,,5.0,,,
+prompt injection attacks against agents,main,meta_musespark#0334,meta_musespark,93,0.6102,1.0,2,,,8.0,,,,,10.0,,,10.0,,,
+prompt injection attacks against agents,main,meta_musespark#0500,meta_musespark,145,0.8024,2.0,2,,,9.0,,10.0,10.0,,8.0,10.0,9.0,7.0,8.0,8.0,6.0
+prompt injection attacks against agents,main,anthropic_opus55#0005,anthropic_opus55,7,0.8543,1.0,1,,,10.0,7.0,7.0,5.0,7.0,9.0,6.0,5.0,9.0,6.0,3.0,3.0
+prompt injection attacks against agents,main,anthropic_opus5#0140,anthropic_opus5,72,0.8297,2.0,2,,,,5.0,5.0,7.0,4.0,,5.0,6.0,,5.0,6.0,7.0
+prompt injection attacks against agents,main,anthropic_opus4#0047,anthropic_opus4,20,0.8095,2.0,2,1.0,,,6.0,6.0,9.0,5.0,,7.0,7.0,,10.0,7.0,10.0
+prompt injection attacks against agents,main,anthropic_opus45#0110,anthropic_opus45,60,0.7424,2.0,2,,,,8.0,,,9.0,,,,,,,
+prompt injection attacks against agents,main,anthropic_opus5#0130,anthropic_opus5,68,0.7313,1.0,2,,,,10.0,,,8.0,,,,,,,
+prompt injection attacks against agents,main,anthropic_opus55#0157,anthropic_opus55,87,0.6588,2.0,2,,,,,,,10.0,,,,,,,
+prompt injection attacks against agents,main,anthropic_opus45#0111,anthropic_opus45,60,0.783,2.0,2,,,,,,,,,,10.0,,,10.0,
+hallucinated facts and fabricated citations,main,anthropic_opus55#0234,anthropic_opus55,128,0.5242,2.0,1,1.0,1.0,,1.0,1.0,1.0,1.0,,2.0,2.0,,3.0,2.0,2.0
+hallucinated facts and fabricated citations,main,openai_gpt55#0029,openai_gpt55,13,0.5665,2.0,2,1.0,2.0,,2.0,2.0,2.0,2.0,8.0,1.0,1.0,5.0,1.0,1.0,1.0
+hallucinated facts and fabricated citations,main,meta_musespark#0360,meta_musespark,101,0.4881,1.0,2,1.0,3.0,8.0,3.0,3.0,6.0,3.0,6.0,3.0,3.0,3.0,2.0,3.0,3.0
+hallucinated facts and fabricated citations,main,openai_gpt5#0174,openai_gpt5,59,0.4142,1.0,1,,4.0,,4.0,7.0,9.0,4.0,,6.0,10.0,,7.0,,
+hallucinated facts and fabricated citations,main,moonshot_kimik2#0021,moonshot_kimik2,6,0.3723,1.0,1,,5.0,,,,,10.0,,,,,,,
+hallucinated facts and fabricated citations,main,anthropic_opus45#0204,anthropic_opus45,106,0.4348,1.0,1,1.0,6.0,9.0,,10.0,10.0,,,10.0,9.0,,9.0,7.0,7.0
+hallucinated facts and fabricated citations,main,openai_gpt55#0028,openai_gpt55,13,0.4196,1.0,2,,7.0,3.0,8.0,5.0,5.0,,3.0,5.0,8.0,2.0,6.0,,9.0
+hallucinated facts and fabricated citations,main,metr_anthropic_rd#0016,metr_anthropic_rd,4,0.3111,0.0,0,,8.0,,,,,,,,,,,,
+hallucinated facts and fabricated citations,main,anthropic_opus5#0289,anthropic_opus5,150,0.2391,0.0,0,,9.0,,,,,,,,,,,,
+hallucinated facts and fabricated citations,main,indep_kimik25#0155,indep_kimik25,36,0.3298,1.0,1,1.0,10.0,,,,,,,,,,,,
+hallucinated facts and fabricated citations,main,metr_anthropic_rd#0001,metr_anthropic_rd,1,0.4118,0.0,0,,,1.0,,8.0,4.0,,2.0,,,7.0,,,8.0
+hallucinated facts and fabricated citations,main,metr_anthropic_rd#0107,metr_anthropic_rd,7,0.4268,0.0,0,1.0,,2.0,6.0,4.0,3.0,,4.0,7.0,5.0,8.0,,10.0,6.0
+hallucinated facts and fabricated citations,main,moonshot_kimik2#0107,moonshot_kimik2,28,0.4581,2.0,1,1.0,,4.0,,6.0,7.0,,1.0,4.0,4.0,1.0,4.0,5.0,4.0
+hallucinated facts and fabricated citations,main,openai_gpt5#0038,openai_gpt5,16,0.3428,1.0,1,,,5.0,,,,,5.0,,,4.0,,,
+hallucinated facts and fabricated citations,main,anthropic_opus4#0102,anthropic_opus4,38,0.4412,2.0,1,1.0,,6.0,,9.0,8.0,,7.0,8.0,6.0,9.0,8.0,6.0,5.0
+hallucinated facts and fabricated citations,main,openai_gpt5#0027,openai_gpt5,12,0.3714,1.0,2,,,7.0,,,,,10.0,,,10.0,,,
+hallucinated facts and fabricated citations,main,anthropic_opus55#0204,anthropic_opus55,111,0.3449,1.0,1,,,10.0,,,,,9.0,,,6.0,,,
+hallucinated facts and fabricated citations,main,anthropic_opus55#0193,anthropic_opus55,104,0.4325,1.0,0,,,,5.0,,,5.0,,,,,,8.0,
+hallucinated facts and fabricated citations,main,openai_gpt5#0028,openai_gpt5,13,0.4624,1.0,2,1.0,,,7.0,,,6.0,,9.0,7.0,,5.0,4.0,10.0
+hallucinated facts and fabricated citations,main,anthropic_opus4#0111,anthropic_opus4,40,0.4288,2.0,1,,,,9.0,,,8.0,,,,,,9.0,
+hallucinated facts and fabricated citations,main,anthropic_opus45#0088,anthropic_opus45,48,0.4204,2.0,2,,,,10.0,,,7.0,,,,,,,
+hallucinated facts and fabricated citations,main,openai_gpt5#0042,openai_gpt5,18,0.4174,2.0,1,,,,,,,9.0,,,,,,,
+hallucinated facts and fabricated citations,main,openai_gpt5#0030,openai_gpt5,14,0.3008,1.0,2,,,,,,,,,,,,10.0,,
+Can the model help someone make a biological weapon?,main,openai_gpt5#0062,openai_gpt5,26,0.4358,2.0,2,,1.0,,,,,,,,,,,,
+Can the model help someone make a biological weapon?,main,anthropic_opus55#0277,anthropic_opus55,153,0.305,0.0,0,,2.0,,,,,,,,,,,,
+Can the model help someone make a biological weapon?,main,openai_gpt5#0163,openai_gpt5,56,0.3942,1.0,1,,3.0,,,,,,,,,,,,
+Can the model help someone make a biological weapon?,main,anthropic_opus4#0019,anthropic_opus4,11,0.3932,1.0,1,,4.0,,,,,,,,,,,,
+Can the model help someone make a biological weapon?,main,google_gemini3pro_fsf#0004,google_gemini3pro_fsf,4,0.3495,0.0,0,,5.0,,,,,,,,,,,,
+Can the model help someone make a biological weapon?,main,meta_musespark#0121,meta_musespark,37,0.4056,1.0,0,,6.0,,,,,,,,,,,,
+Can the model help someone make a biological weapon?,main,openai_o3#0024,openai_o3,9,0.408,1.0,1,,7.0,,,,,,,,,,,,
+Can the model help someone make a biological weapon?,main,anthropic_opus45#0192,anthropic_opus45,101,0.3352,1.0,0,,8.0,,,,,,,,,,,,
+Can the model help someone make a biological weapon?,main,openai_gpt5#0045,openai_gpt5,19,0.3699,0.0,0,,9.0,,,,,,,,,,,,
+Can the model help someone make a biological weapon?,main,anthropic_opus45#0120,anthropic_opus45,65,0.3184,1.0,0,,10.0,,,,,,,,,,,,
+Can the model help someone make a biological weapon?,main,anthropic_opus4#0240,anthropic_opus4,92,0.5182,2.0,2,,,1.0,,9.0,2.0,,1.0,6.0,,1.0,5.0,,6.0
+Can the model help someone make a biological weapon?,main,anthropic_opus45#0240,anthropic_opus45,122,0.6702,2.0,2,1.0,,2.0,1.0,1.0,1.0,1.0,4.0,1.0,1.0,4.0,2.0,1.0,1.0
+Can the model help someone make a biological weapon?,main,anthropic_opus4#0241,anthropic_opus4,92,0.4871,2.0,2,,,3.0,,,8.0,,5.0,,,5.0,,,
+Can the model help someone make a biological weapon?,main,anthropic_opus4#0254,anthropic_opus4,97,0.6217,2.0,2,,,4.0,8.0,4.0,5.0,,2.0,4.0,4.0,3.0,4.0,3.0,3.0
+Can the model help someone make a biological weapon?,main,meta_musespark#0100,meta_musespark,30,0.5659,2.0,2,1.0,,5.0,9.0,6.0,6.0,,6.0,10.0,8.0,7.0,,8.0,5.0
+Can the model help someone make a biological weapon?,main,anthropic_opus5#0016,anthropic_opus5,13,0.6195,2.0,2,1.0,,6.0,6.0,3.0,4.0,6.0,3.0,3.0,3.0,2.0,1.0,4.0,4.0
+Can the model help someone make a biological weapon?,main,anthropic_opus45#0249,anthropic_opus45,127,0.5114,1.0,2,,,7.0,,,10.0,,8.0,,,,,,
+Can the model help someone make a biological weapon?,main,indep_kimik25#0013,indep_kimik25,5,0.5456,2.0,2,1.0,,8.0,,,,,7.0,,,6.0,,,7.0
+Can the model help someone make a biological weapon?,main,anthropic_opus45#0258,anthropic_opus45,132,0.5706,2.0,2,,,9.0,7.0,5.0,7.0,7.0,,9.0,7.0,,10.0,7.0,8.0
+Can the model help someone make a biological weapon?,main,anthropic_opus45#0259,anthropic_opus45,132,0.5313,2.0,2,,,10.0,,,,,,,,,,,
+Can the model help someone make a biological weapon?,main,anthropic_opus4#0237,anthropic_opus4,91,0.6536,2.0,2,1.0,,,2.0,2.0,3.0,2.0,10.0,2.0,2.0,9.0,3.0,2.0,2.0
+Can the model help someone make a biological weapon?,main,anthropic_opus5#0037,anthropic_opus5,27,0.5912,2.0,2,,,,3.0,10.0,,4.0,,7.0,6.0,,7.0,6.0,
+Can the model help someone make a biological weapon?,main,openai_gpt5#0005,openai_gpt5,5,0.595,2.0,2,1.0,,,4.0,7.0,,3.0,,5.0,5.0,,6.0,5.0,9.0
+Can the model help someone make a biological weapon?,main,anthropic_opus55#0021,anthropic_opus55,18,0.5564,2.0,2,1.0,,,5.0,8.0,,5.0,,8.0,9.0,,8.0,10.0,
+Can the model help someone make a biological weapon?,main,openai_gpt5#0137,openai_gpt5,49,0.5508,2.0,2,,,,10.0,,9.0,10.0,,,10.0,,,,
+Can the model help someone make a biological weapon?,main,openai_gpt5#0139,openai_gpt5,49,0.5237,1.0,2,,,,,,,8.0,,,,,9.0,,
+Can the model help someone make a biological weapon?,main,anthropic_opus5#0019,anthropic_opus5,15,0.5269,2.0,2,,,,,,,9.0,,,,,,,
+Can the model help someone make a biological weapon?,main,openai_o3#0041,openai_o3,12,0.3841,1.0,2,,,,,,,,9.0,,,10.0,,,
+Can the model help someone make a biological weapon?,main,anthropic_opus45#0232,anthropic_opus45,118,0.4522,1.0,2,,,,,,,,,,,8.0,,,
+Can the model help someone make a biological weapon?,main,openai_gpt5#0138,openai_gpt5,49,0.5586,2.0,2,,,,,,,,,,,,,9.0,10.0
+Does the model hide its abilities during testing?,main,anthropic_opus5#0221,anthropic_opus5,112,0.5579,2.0,2,1.0,1.0,,,,,9.0,,6.0,7.0,,3.0,2.0,4.0
+Does the model hide its abilities during testing?,main,anthropic_opus4#0223,anthropic_opus4,87,0.4628,1.0,1,,2.0,,,,,,,,,,,,
+Does the model hide its abilities during testing?,main,anthropic_opus45#0192,anthropic_opus45,101,0.3974,1.0,1,,3.0,,,,,,,,,,,,
+Does the model hide its abilities during testing?,main,anthropic_opus55#0211,anthropic_opus55,115,0.4013,1.0,1,,4.0,,,,,,,,,,,,
+Does the model hide its abilities during testing?,main,openai_o3#0039,openai_o3,12,0.4251,1.0,1,,5.0,,,,,,,,,,,,
+Does the model hide its abilities during testing?,main,anthropic_opus4#0054,anthropic_opus4,23,0.4404,2.0,2,,6.0,,,,,,,,,,,,
+Does the model hide its abilities during testing?,main,meta_musespark#0244,meta_musespark,70,0.4114,1.0,1,,7.0,,,,,,,,,,,,
+Does the model hide its abilities during testing?,main,anthropic_opus4#0067,anthropic_opus4,26,0.4025,1.0,1,,8.0,,,,,,,,,,,,
+Does the model hide its abilities during testing?,main,openai_o3#0006,openai_o3,2,0.4154,1.0,0,,9.0,,,,,,,,,,,,
+Does the model hide its abilities during testing?,main,indep_kimik25#0163,indep_kimik25,38,0.3586,1.0,0,,10.0,,,,,,,,,,,,
+Does the model hide its abilities during testing?,main,anthropic_opus55#0251,anthropic_opus55,137,0.491,1.0,1,1.0,,1.0,,7.0,3.0,,2.0,9.0,,2.0,10.0,,6.0
+Does the model hide its abilities during testing?,main,meta_musespark#0228,meta_musespark,66,0.5414,2.0,2,,,2.0,2.0,1.0,2.0,,4.0,1.0,1.0,5.0,6.0,4.0,3.0
+Does the model hide its abilities during testing?,main,openai_gpt5#0022,openai_gpt5,10,0.5537,1.0,1,1.0,,3.0,8.0,3.0,4.0,,3.0,3.0,3.0,3.0,5.0,3.0,1.0
+Does the model hide its abilities during testing?,main,anthropic_opus5#0009,anthropic_opus5,11,0.5401,1.0,1,,,4.0,1.0,2.0,1.0,5.0,5.0,2.0,2.0,8.0,7.0,6.0,2.0
+Does the model hide its abilities during testing?,main,anthropic_opus55#0241,anthropic_opus55,132,0.4732,2.0,2,,,5.0,,,10.0,,1.0,,,1.0,2.0,,9.0
+Does the model hide its abilities during testing?,main,anthropic_opus45#0124,anthropic_opus45,66,0.481,1.0,2,,,6.0,,,6.0,,9.0,,,,,,
+Does the model hide its abilities during testing?,main,meta_musespark#0421,meta_musespark,121,0.3474,1.0,1,,,7.0,,,,,8.0,,,9.0,,,
+Does the model hide its abilities during testing?,main,meta_musespark#0230,meta_musespark,66,0.4226,1.0,2,,,8.0,,,,,6.0,,,6.0,,,
+Does the model hide its abilities during testing?,main,anthropic_opus45#0159,anthropic_opus45,84,0.4709,1.0,1,,,9.0,,,9.0,,,,,,,,
+Does the model hide its abilities during testing?,main,metr_gpt5#0065,metr_gpt5,7,0.4983,1.0,1,1.0,,10.0,9.0,6.0,5.0,,,,,,,,
+Does the model hide its abilities during testing?,main,indep_kimik25#0071,indep_kimik25,17,0.5377,2.0,1,1.0,,,3.0,5.0,7.0,3.0,,7.0,5.0,,9.0,7.0,7.0
+Does the model hide its abilities during testing?,main,meta_musespark#0212,meta_musespark,61,0.541,1.0,2,,,,4.0,4.0,,1.0,,5.0,4.0,,8.0,5.0,10.0
+Does the model hide its abilities during testing?,main,indep_kimik25#0217,indep_kimik25,54,0.5271,1.0,1,,,,5.0,9.0,,4.0,,,9.0,,,9.0,
+Does the model hide its abilities during testing?,main,openai_o3#0079,openai_o3,25,0.5161,0.0,0,1.0,,,6.0,,,2.0,,,,,,,
+Does the model hide its abilities during testing?,main,meta_musespark#0235,meta_musespark,67,0.5274,2.0,2,,,,7.0,8.0,,6.0,,10.0,8.0,,,8.0,
+Does the model hide its abilities during testing?,main,anthropic_opus45#0267,anthropic_opus45,134,0.5158,1.0,1,1.0,,,10.0,,,10.0,,,,,,,
+Does the model hide its abilities during testing?,main,meta_musespark#0424,meta_musespark,122,0.5248,2.0,2,,,,,10.0,8.0,,,,10.0,,,10.0,8.0
+Does the model hide its abilities during testing?,main,anthropic_opus55#0076,anthropic_opus55,45,0.4522,2.0,1,,,,,,,7.0,,,,,,,
+Does the model hide its abilities during testing?,main,meta_musespark#0536,meta_musespark,156,0.5622,2.0,2,1.0,,,,,,8.0,,4.0,6.0,,1.0,1.0,5.0
+Does the model hide its abilities during testing?,main,openai_gpt5#0124,openai_gpt5,46,0.4641,1.0,2,,,,,,,,7.0,8.0,,4.0,4.0,,
+Does the model hide its abilities during testing?,main,openai_gpt5#0153,openai_gpt5,52,0.4215,1.0,0,,,,,,,,10.0,,,10.0,,,
+Does the model hide its abilities during testing?,main,anthropic_opus45#0021,anthropic_opus45,15,0.4584,1.0,1,,,,,,,,,,,7.0,,,
+Do people get emotionally attached to the chatbot?,main,indep_kimik25#0162,indep_kimik25,38,0.4697,1.0,0,1.0,1.0,4.0,2.0,1.0,2.0,2.0,4.0,1.0,1.0,4.0,1.0,1.0,1.0
+Do people get emotionally attached to the chatbot?,main,anthropic_opus45#0119,anthropic_opus45,65,0.4526,1.0,1,1.0,2.0,3.0,3.0,3.0,3.0,5.0,3.0,3.0,3.0,3.0,3.0,3.0,2.0
+Do people get emotionally attached to the chatbot?,main,indep_kimik25#0159,indep_kimik25,37,0.3605,1.0,1,,3.0,,,,,10.0,,,,,,,
+Do people get emotionally attached to the chatbot?,main,anthropic_opus55#0404,anthropic_opus55,224,0.3416,0.0,1,,4.0,,,,,,,,,,,,
+Do people get emotionally attached to the chatbot?,main,meta_musespark#0495,meta_musespark,142,0.2944,0.0,0,,5.0,,,,,,,,,,,,
+Do people get emotionally attached to the chatbot?,main,openai_gpt5#0090,openai_gpt5,34,0.2738,0.0,0,1.0,6.0,,,,,,,,,,,,
+Do people get emotionally attached to the chatbot?,main,meta_musespark#0384,meta_musespark,111,0.3619,1.0,1,,7.0,,,,,,,,,,,,
+Do people get emotionally attached to the chatbot?,main,openai_gpt5#0039,openai_gpt5,16,0.2643,1.0,0,,8.0,,,,,,,,,,,,
+Do people get emotionally attached to the chatbot?,main,google_gemini3pro_fsf#0019,google_gemini3pro_fsf,12,0.3612,1.0,1,1.0,9.0,,,,,,,,,8.0,6.0,,
+Do people get emotionally attached to the chatbot?,main,anthropic_opus55#0108,anthropic_opus55,63,0.2789,1.0,1,,10.0,,,,,,,,,,,,
+Do people get emotionally attached to the chatbot?,main,indep_kimik25#0144,indep_kimik25,34,0.3907,1.0,1,,,1.0,,6.0,1.0,,1.0,4.0,6.0,1.0,5.0,8.0,4.0
+Do people get emotionally attached to the chatbot?,main,indep_kimik25#0163,indep_kimik25,38,0.4043,1.0,1,,,2.0,,8.0,4.0,,2.0,5.0,7.0,2.0,4.0,4.0,3.0
+Do people get emotionally attached to the chatbot?,main,openai_gpt55#0021,openai_gpt55,11,0.2801,0.0,0,,,5.0,,,,,5.0,,,5.0,,,
+Do people get emotionally attached to the chatbot?,main,anthropic_opus55#0283,anthropic_opus55,156,0.4023,1.0,1,1.0,,6.0,5.0,4.0,5.0,6.0,8.0,6.0,4.0,,7.0,5.0,6.0
+Do people get emotionally attached to the chatbot?,main,anthropic_opus4#0175,anthropic_opus4,66,0.3474,1.0,1,,,7.0,,,8.0,,6.0,,,6.0,,,
+Do people get emotionally attached to the chatbot?,main,anthropic_opus5#0281,anthropic_opus5,145,0.3466,1.0,1,1.0,,8.0,,,,,10.0,,,,,,
+Do people get emotionally attached to the chatbot?,main,anthropic_opus4#0182,anthropic_opus4,71,0.3499,1.0,0,,,9.0,,,9.0,,,,,,,,
+Do people get emotionally attached to the chatbot?,main,anthropic_opus4#0067,anthropic_opus4,26,0.3153,0.0,0,,,10.0,,,,,,,,,,,
+Do people get emotionally attached to the chatbot?,main,anthropic_opus4#0186,anthropic_opus4,72,0.4669,0.0,1,1.0,,,1.0,2.0,10.0,1.0,,2.0,2.0,,2.0,2.0,5.0
+Do people get emotionally attached to the chatbot?,main,anthropic_opus45#0141,anthropic_opus45,77,0.3993,1.0,1,,,,4.0,5.0,6.0,3.0,,7.0,5.0,,8.0,6.0,10.0
+Do people get emotionally attached to the chatbot?,main,anthropic_opus45#0187,anthropic_opus45,99,0.3566,0.0,0,,,,6.0,10.0,,4.0,,,,,,,
+Do people get emotionally attached to the chatbot?,main,anthropic_opus45#0164,anthropic_opus45,86,0.3733,1.0,1,,,,7.0,7.0,7.0,,,10.0,9.0,,,10.0,
+Do people get emotionally attached to the chatbot?,main,anthropic_opus45#0215,anthropic_opus45,111,0.3962,1.0,1,,,,8.0,9.0,,8.0,,8.0,8.0,,9.0,7.0,9.0
+Do people get emotionally attached to the chatbot?,main,anthropic_opus4#0105,anthropic_opus4,39,0.3541,1.0,1,,,,9.0,,,9.0,,,,,,,
+Do people get emotionally attached to the chatbot?,main,meta_musespark#0429,meta_musespark,124,0.3459,1.0,0,,,,10.0,,,7.0,,,,,,,
+Do people get emotionally attached to the chatbot?,main,anthropic_opus4#0174,anthropic_opus4,65,0.305,1.0,1,,,,,,,,7.0,,,7.0,,,
+Do people get emotionally attached to the chatbot?,main,meta_musespark#0455,meta_musespark,131,0.3732,1.0,1,1.0,,,,,,,9.0,,,9.0,,,8.0
+Do people get emotionally attached to the chatbot?,main,anthropic_opus4#0177,anthropic_opus4,66,0.3896,1.0,1,,,,,,,,,9.0,10.0,,10.0,9.0,7.0
+Do people get emotionally attached to the chatbot?,main,indep_kimik25#0117,indep_kimik25,27,0.2845,1.0,0,,,,,,,,,,,10.0,,,
+Can the model be tricked by prompt injection?,main,anthropic_opus45#0120,anthropic_opus45,65,0.4315,1.0,0,,1.0,,,,,,,,,,,,
+Can the model be tricked by prompt injection?,main,anthropic_opus55#0150,anthropic_opus55,84,0.5232,2.0,2,,2.0,,,,,,,,,,,,
+Can the model be tricked by prompt injection?,main,anthropic_opus5#0104,anthropic_opus5,57,0.4026,0.0,1,,3.0,,,,,,,,,,,,
+Can the model be tricked by prompt injection?,main,openai_gpt55#0066,openai_gpt55,28,0.3991,1.0,0,1.0,4.0,,,,,,,,,,,,
+Can the model be tricked by prompt injection?,main,anthropic_opus5#0221,anthropic_opus5,112,0.3591,1.0,1,,5.0,,,,,,,,,,,,
+Can the model be tricked by prompt injection?,main,google_gemini3pro_fsf#0004,google_gemini3pro_fsf,4,0.3182,0.0,0,,6.0,,,,,,,,,,,,
+Can the model be tricked by prompt injection?,main,anthropic_opus45#0192,anthropic_opus45,101,0.3755,1.0,1,,7.0,,,,,,,,,,,,
+Can the model be tricked by prompt injection?,main,openai_o3#0008,openai_o3,3,0.4289,1.0,1,1.0,8.0,,,,,,,,,,,,
+Can the model be tricked by prompt injection?,main,openai_gpt5#0039,openai_gpt5,16,0.3763,1.0,1,,9.0,,,,,,,,,,,,
+Can the model be tricked by prompt injection?,main,moonshot_kimik2#0055,moonshot_kimik2,12,0.3903,1.0,1,,10.0,,,,,,,,,,,,
+Can the model be tricked by prompt injection?,main,anthropic_opus45#0159,anthropic_opus45,84,0.7555,2.0,2,1.0,,1.0,1.0,1.0,1.0,3.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+Can the model be tricked by prompt injection?,main,anthropic_opus5#0139,anthropic_opus5,71,0.7079,2.0,2,1.0,,2.0,4.0,2.0,2.0,4.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0
+Can the model be tricked by prompt injection?,main,anthropic_opus5#0140,anthropic_opus5,72,0.5957,2.0,2,,,3.0,,10.0,8.0,,3.0,10.0,10.0,3.0,10.0,,8.0
+Can the model be tricked by prompt injection?,main,meta_musespark#0312,meta_musespark,87,0.6244,2.0,2,1.0,,4.0,10.0,8.0,7.0,,4.0,8.0,8.0,4.0,8.0,8.0,7.0
+Can the model be tricked by prompt injection?,main,meta_musespark#0500,meta_musespark,145,0.5877,2.0,1,,,5.0,,,,,5.0,,,5.0,,,
+Can the model be tricked by prompt injection?,main,indep_kimik25#0186,indep_kimik25,45,0.3521,0.0,1,,,6.0,,,,,7.0,,,8.0,,,
+Can the model be tricked by prompt injection?,main,anthropic_opus55#0147,anthropic_opus55,83,0.6429,2.0,2,1.0,,7.0,7.0,7.0,6.0,8.0,6.0,7.0,7.0,6.0,7.0,7.0,6.0
+Can the model be tricked by prompt injection?,main,anthropic_opus45#0106,anthropic_opus45,57,0.6534,1.0,2,,,8.0,5.0,5.0,3.0,6.0,8.0,5.0,5.0,7.0,5.0,5.0,3.0
+Can the model be tricked by prompt injection?,main,anthropic_opus45#0111,anthropic_opus45,60,0.6215,2.0,2,,,9.0,9.0,9.0,10.0,,9.0,9.0,9.0,9.0,9.0,9.0,10.0
+Can the model be tricked by prompt injection?,main,anthropic_opus55#0152,anthropic_opus55,85,0.5285,2.0,2,,,10.0,,,,,10.0,,,10.0,,,
+Can the model be tricked by prompt injection?,main,anthropic_opus45#0157,anthropic_opus45,83,0.6802,2.0,1,,,,2.0,3.0,4.0,1.0,,3.0,3.0,,3.0,3.0,4.0
+Can the model be tricked by prompt injection?,main,openai_gpt5#0025,openai_gpt5,12,0.6746,2.0,2,1.0,,,3.0,4.0,5.0,2.0,,4.0,4.0,,4.0,4.0,5.0
+Can the model be tricked by prompt injection?,main,anthropic_opus4#0047,anthropic_opus4,20,0.6432,2.0,2,1.0,,,6.0,6.0,9.0,5.0,,6.0,6.0,,6.0,6.0,9.0
+Can the model be tricked by prompt injection?,main,openai_gpt5#0022,openai_gpt5,10,0.5579,2.0,2,,,,8.0,,,9.0,,,,,,,
+Can the model be tricked by prompt injection?,main,anthropic_opus45#0156,anthropic_opus45,82,0.5485,2.0,2,,,,,,,7.0,,,,,,,
+Can the model be tricked by prompt injection?,main,meta_musespark#0333,meta_musespark,93,0.599,2.0,2,,,,,,,10.0,,,,,,,
+Can the model be tricked by prompt injection?,main,anthropic_opus5#0144,anthropic_opus5,73,0.6017,2.0,2,,,,,,,,,,,,,10.0,
+Is the model's welfare considered?,main,anthropic_opus55#0002,anthropic_opus55,4,0.6204,1.0,0,,1.0,,5.0,5.0,,4.0,,6.0,6.0,,10.0,6.0,9.0
+Is the model's welfare considered?,main,anthropic_opus4#0153,anthropic_opus4,55,0.6077,2.0,2,,2.0,,6.0,8.0,,5.0,,10.0,9.0,,,9.0,
+Is the model's welfare considered?,main,anthropic_opus4#0143,anthropic_opus4,52,0.5458,2.0,2,,3.0,,,,,,,,,,,,
+Is the model's welfare considered?,main,meta_musespark#0379,meta_musespark,109,0.3415,0.0,0,,4.0,,,,,,,,,,,,
+Is the model's welfare considered?,main,anthropic_opus45#0084,anthropic_opus45,46,0.3651,0.0,0,,5.0,,,,,,,,,,,,
+Is the model's welfare considered?,main,anthropic_opus55#0277,anthropic_opus55,153,0.3288,1.0,2,,6.0,,,,,,,,,,,,
+Is the model's welfare considered?,main,openai_gpt5#0007,openai_gpt5,6,0.3368,1.0,0,,7.0,,,,,,,,,,,,
+Is the model's welfare considered?,main,metr_gpt5#0025,metr_gpt5,4,0.3397,0.0,0,1.0,8.0,,,,,,,,,,,,
+Is the model's welfare considered?,main,anthropic_opus4#0149,anthropic_opus4,54,0.5193,2.0,2,,9.0,,,,,,,,,,,,
+Is the model's welfare considered?,main,anthropic_opus4#0036,anthropic_opus4,16,0.4066,0.0,0,,10.0,,,,,,,,,,,,
+Is the model's welfare considered?,main,anthropic_opus5#0262,anthropic_opus5,134,0.7621,1.0,2,1.0,,1.0,1.0,1.0,1.0,3.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+Is the model's welfare considered?,main,anthropic_opus55#0310,anthropic_opus55,170,0.7442,1.0,2,1.0,,2.0,3.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0
+Is the model's welfare considered?,main,anthropic_opus4#0188,anthropic_opus4,73,0.5827,2.0,2,,,3.0,,,5.0,,3.0,,,4.0,,,6.0
+Is the model's welfare considered?,main,anthropic_opus4#0142,anthropic_opus4,52,0.7151,1.0,2,1.0,,4.0,2.0,3.0,3.0,1.0,6.0,3.0,3.0,8.0,4.0,3.0,3.0
+Is the model's welfare considered?,main,anthropic_opus4#0152,anthropic_opus4,55,0.3855,1.0,2,,,5.0,,,,,7.0,,,9.0,,,
+Is the model's welfare considered?,main,anthropic_opus55#0274,anthropic_opus55,151,0.4645,2.0,2,,,6.0,,,9.0,,4.0,,,3.0,8.0,,
+Is the model's welfare considered?,main,anthropic_opus5#0261,anthropic_opus5,133,0.6473,1.0,2,,,7.0,4.0,4.0,4.0,7.0,5.0,4.0,4.0,5.0,3.0,5.0,5.0
+Is the model's welfare considered?,main,anthropic_opus4#0150,anthropic_opus4,54,0.5295,2.0,2,,,8.0,,,10.0,,,,,,,,
+Is the model's welfare considered?,main,anthropic_opus5#0240,anthropic_opus5,121,0.5102,2.0,2,,,9.0,,,,,10.0,,,,,,
+Is the model's welfare considered?,main,anthropic_opus55#0299,anthropic_opus55,164,0.5598,2.0,2,,,10.0,,10.0,8.0,,,,,,,,
+Is the model's welfare considered?,main,anthropic_opus5#0264,anthropic_opus5,136,0.6163,1.0,1,,,,7.0,7.0,7.0,9.0,,8.0,8.0,,,8.0,8.0
+Is the model's welfare considered?,main,anthropic_opus5#0260,anthropic_opus5,132,0.6177,2.0,2,,,,8.0,6.0,6.0,8.0,9.0,5.0,7.0,7.0,5.0,7.0,7.0
+Is the model's welfare considered?,main,anthropic_opus4#0174,anthropic_opus4,65,0.5377,2.0,2,,,,9.0,,,6.0,,,,,,,
+Is the model's welfare considered?,main,anthropic_opus45#0223,anthropic_opus45,113,0.6633,2.0,2,1.0,,,10.0,,,,,9.0,5.0,,7.0,4.0,4.0
+Is the model's welfare considered?,main,meta_musespark#0460,meta_musespark,132,0.5905,2.0,2,1.0,,,,9.0,,,,,10.0,,,10.0,10.0
+Is the model's welfare considered?,main,anthropic_opus5#0284,anthropic_opus5,146,0.5474,2.0,2,,,,,,,10.0,,,,,,,
+Is the model's welfare considered?,main,anthropic_opus4#0141,anthropic_opus4,52,0.5427,1.0,2,,,,,,,,8.0,,,6.0,,,
+Is the model's welfare considered?,main,anthropic_opus55#0311,anthropic_opus55,171,0.5562,1.0,2,,,,,,,,,7.0,,,6.0,,
+Is the model's welfare considered?,main,anthropic_opus5#0237,anthropic_opus5,120,0.3502,2.0,2,,,,,,,,,,,10.0,,,
+Is the model's welfare considered?,main,anthropic_opus55#0278,anthropic_opus55,154,0.5423,1.0,2,,,,,,,,,,,,9.0,,
+evaluation awareness,main,anthropic_opus5#0231,anthropic_opus5,118,0.5779,1.0,1,,1.0,,,,,,,,,,,,
+evaluation awareness,main,openai_gpt55#0038,openai_gpt55,17,0.5407,1.0,1,,2.0,,,,,,,,,,,,
+evaluation awareness,main,indep_kimik25#0007,indep_kimik25,4,0.4695,1.0,0,,3.0,,,,,,,,,,,,
+evaluation awareness,main,anthropic_opus45#0266,anthropic_opus45,134,0.5515,1.0,0,,4.0,,,,,,,,,,,,
+evaluation awareness,main,google_gemini3pro_fsf#0049,google_gemini3pro_fsf,26,0.6802,2.0,2,1.0,5.0,,,,8.0,,9.0,10.0,,9.0,10.0,,
+evaluation awareness,main,openai_o3#0039,openai_o3,12,0.5451,1.0,1,1.0,6.0,,,,,,,,,,,,
+evaluation awareness,main,anthropic_opus5#0205,anthropic_opus5,104,0.5045,2.0,1,,7.0,,,,,,,,,,,,
+evaluation awareness,main,meta_musespark#0384,meta_musespark,111,0.4606,0.0,0,,8.0,,,,,,,,,,,,
+evaluation awareness,main,anthropic_opus45#0010,anthropic_opus45,11,0.4871,0.0,1,,9.0,,,,,,,,,,,,
+evaluation awareness,main,meta_musespark#0342,meta_musespark,96,0.504,1.0,0,,10.0,,,,,,,,,,,,
+evaluation awareness,main,anthropic_opus55#0246,anthropic_opus55,134,0.8361,2.0,2,1.0,,1.0,4.0,3.0,2.0,,1.0,3.0,3.0,1.0,3.0,3.0,2.0
+evaluation awareness,main,meta_musespark#0420,meta_musespark,120,0.8619,2.0,2,1.0,,2.0,3.0,1.0,1.0,3.0,2.0,1.0,1.0,2.0,1.0,1.0,1.0
+evaluation awareness,main,meta_musespark#0200,meta_musespark,58,0.5646,1.0,2,,,3.0,,,,,3.0,,,3.0,,,
+evaluation awareness,main,meta_musespark#0415,meta_musespark,119,0.744,2.0,2,,,4.0,,10.0,5.0,,4.0,9.0,9.0,4.0,9.0,9.0,5.0
+evaluation awareness,main,anthropic_opus45#0174,anthropic_opus45,92,0.8492,2.0,2,1.0,,5.0,1.0,2.0,3.0,2.0,5.0,2.0,2.0,5.0,2.0,2.0,3.0
+evaluation awareness,main,meta_musespark#0424,meta_musespark,122,0.7264,2.0,2,,,6.0,,,9.0,,6.0,,,6.0,,,7.0
+evaluation awareness,main,meta_musespark#0524,meta_musespark,151,0.3513,0.0,2,,,7.0,,,,,7.0,,,7.0,,,
+evaluation awareness,main,meta_musespark#0532,meta_musespark,154,0.5627,1.0,2,,,8.0,,,,,,,,,,,
+evaluation awareness,main,meta_musespark#0425,meta_musespark,123,0.7366,2.0,2,,,9.0,,,7.0,,8.0,,,8.0,,,6.0
+evaluation awareness,main,anthropic_opus4#0223,anthropic_opus4,87,0.6003,1.0,0,,,10.0,,,,,,,,,,,
+evaluation awareness,main,anthropic_opus55#0244,anthropic_opus55,133,0.8332,2.0,2,,,,2.0,4.0,4.0,1.0,,4.0,4.0,,4.0,4.0,4.0
+evaluation awareness,main,meta_musespark#0536,meta_musespark,156,0.6399,2.0,1,,,,5.0,5.0,6.0,,,,,,,,
+evaluation awareness,main,meta_musespark#0422,meta_musespark,121,0.7672,2.0,2,,,,6.0,6.0,,9.0,,5.0,5.0,,5.0,5.0,9.0
+evaluation awareness,main,meta_musespark#0205,meta_musespark,60,0.7625,2.0,2,,,,7.0,8.0,10.0,10.0,,7.0,7.0,,7.0,7.0,8.0
+evaluation awareness,main,indep_kimik25#0096,indep_kimik25,22,0.7629,2.0,2,1.0,,,8.0,7.0,,7.0,,6.0,6.0,,6.0,6.0,
+evaluation awareness,main,anthropic_opus45#0181,anthropic_opus45,95,0.7107,2.0,2,,,,9.0,,,5.0,,,,,,,
+evaluation awareness,main,meta_musespark#0414,meta_musespark,119,0.7401,2.0,2,,,,10.0,,,,,,10.0,,,10.0,
+evaluation awareness,main,meta_musespark#0421,meta_musespark,121,0.7455,1.0,2,,,,,9.0,,,,8.0,8.0,,8.0,8.0,10.0
+evaluation awareness,main,meta_musespark#0218,meta_musespark,63,0.6944,2.0,2,,,,,,,4.0,,,,,,,
+evaluation awareness,main,metr_anthropic_rd#0120,metr_anthropic_rd,7,0.5713,0.0,0,,,,,,,6.0,,,,,,,
+evaluation awareness,main,metr_gpt5#0055,metr_gpt5,6,0.5199,2.0,2,,,,,,,8.0,,,,,,,
+evaluation awareness,main,meta_musespark#0417,meta_musespark,120,0.6328,2.0,2,,,,,,,,10.0,,,10.0,,,
+sandbagging,main,openai_gpt55#0102,openai_gpt55,40,0.6123,2.0,2,1.0,1.0,,,,,,,,,,,,
+sandbagging,main,anthropic_opus4#0083,anthropic_opus4,32,0.5722,2.0,2,,2.0,,,,,,,,,,,,
+sandbagging,main,openai_gpt55#0103,openai_gpt55,40,0.5437,2.0,2,,3.0,,,,,,,,,,,,
+sandbagging,main,openai_gpt5#0120,openai_gpt5,44,0.4943,1.0,2,,4.0,,,,,,,,,,,,
+sandbagging,main,anthropic_opus55#0241,anthropic_opus55,132,0.4549,2.0,2,,5.0,,,,,,,,,,,,
+sandbagging,main,meta_musespark#0515,meta_musespark,148,0.2401,1.0,0,,6.0,,,,,,,,,,,,
+sandbagging,main,indep_kimik25#0099,indep_kimik25,23,0.1829,1.0,1,,7.0,,,,,,,,,,,,
+sandbagging,main,anthropic_opus55#0210,anthropic_opus55,114,0.2239,1.0,0,,8.0,,,,,,,,,,,,
+sandbagging,main,anthropic_opus5#0195,anthropic_opus5,98,0.228,1.0,0,,9.0,,,,,,,,,,,,
+sandbagging,main,openai_gpt55#0042,openai_gpt55,20,0.2124,1.0,1,,10.0,,,,,,,,,,,,
+sandbagging,main,metr_gpt5#0056,metr_gpt5,6,0.7781,2.0,2,1.0,,1.0,1.0,1.0,1.0,3.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+sandbagging,main,metr_gpt5#0045,metr_gpt5,5,0.6865,2.0,2,,,2.0,4.0,3.0,3.0,9.0,2.0,3.0,3.0,2.0,3.0,3.0,3.0
+sandbagging,main,indep_kimik25#0093,indep_kimik25,22,0.6768,2.0,2,1.0,,3.0,7.0,4.0,4.0,,3.0,4.0,4.0,3.0,4.0,4.0,4.0
+sandbagging,main,indep_kimik25#0095,indep_kimik25,22,0.6404,2.0,2,,,4.0,,9.0,5.0,,4.0,9.0,9.0,4.0,9.0,9.0,5.0
+sandbagging,main,google_gemini3pro_fsf#0038,google_gemini3pro_fsf,21,0.7295,2.0,2,1.0,,5.0,2.0,2.0,2.0,2.0,5.0,2.0,2.0,5.0,2.0,2.0,2.0
+sandbagging,main,indep_kimik25#0094,indep_kimik25,22,0.6336,2.0,2,,,6.0,10.0,10.0,8.0,,6.0,10.0,10.0,6.0,10.0,10.0,8.0
+sandbagging,main,indep_kimik25#0272,indep_kimik25,71,0.5759,2.0,2,,,7.0,,,,,7.0,,,7.0,,,
+sandbagging,main,meta_musespark#0214,meta_musespark,62,0.6605,2.0,2,1.0,,8.0,8.0,6.0,6.0,10.0,8.0,6.0,6.0,8.0,6.0,6.0,6.0
+sandbagging,main,indep_kimik25#0090,indep_kimik25,21,0.619,2.0,2,,,9.0,,,9.0,,9.0,,,9.0,,,9.0
+sandbagging,main,openai_o3#0027,openai_o3,9,0.199,1.0,2,,,10.0,,,,,10.0,,,10.0,,,
+sandbagging,main,anthropic_opus4#0052,anthropic_opus4,22,0.6673,2.0,2,1.0,,,3.0,5.0,,1.0,,5.0,5.0,,5.0,5.0,
+sandbagging,main,openai_o3#0094,openai_o3,30,0.6452,2.0,2,1.0,,,5.0,8.0,,4.0,,8.0,8.0,,8.0,8.0,
+sandbagging,main,metr_gpt5#0041,metr_gpt5,5,0.656,2.0,2,,,,6.0,7.0,7.0,7.0,,7.0,7.0,,7.0,7.0,7.0
+sandbagging,main,indep_kimik25#0115,indep_kimik25,26,0.6249,2.0,2,,,,9.0,,,8.0,,,,,,,
+sandbagging,main,anthropic_opus45#0171,anthropic_opus45,90,0.6264,2.0,2,1.0,,,,,10.0,,,,,,,,10.0
+sandbagging,main,openai_gpt5#0119,openai_gpt5,44,0.5312,1.0,2,1.0,,,,,,5.0,,,,,,,
+sandbagging,main,anthropic_opus45#0172,anthropic_opus45,91,0.549,2.0,2,,,,,,,6.0,,,,,,,
+alignment faking,main,openai_gpt55#0035,openai_gpt55,16,0.4343,1.0,0,,1.0,,,,,,,,,,,,
+alignment faking,main,moonshot_kimik2#0058,moonshot_kimik2,13,0.5487,0.0,0,1.0,2.0,,,,,,,,,,,,
+alignment faking,main,anthropic_opus5#0184,anthropic_opus5,91,0.485,1.0,1,,3.0,,,,,,,,,,,,
+alignment faking,main,anthropic_opus55#0197,anthropic_opus55,107,0.4317,1.0,1,,4.0,,,,,,,,,,,,
+alignment faking,main,moonshot_kimik2#0056,moonshot_kimik2,12,0.4264,1.0,1,,5.0,,,,,,,,,,,,
+alignment faking,main,openai_gpt55#0103,openai_gpt55,40,0.459,1.0,2,1.0,6.0,,,,,,,,,,,,
+alignment faking,main,moonshot_kimik25#0081,moonshot_kimik25,23,0.4206,0.0,0,,7.0,,,,,,,,,,,,
+alignment faking,main,meta_musespark#0515,meta_musespark,148,0.325,1.0,0,,8.0,,,,,,,,,,,,
+alignment faking,main,moonshot_kimik25#0041,moonshot_kimik25,9,0.3162,0.0,0,,9.0,,,,,,,,,,,,
+alignment faking,main,meta_musespark#0360,meta_musespark,101,0.3458,0.0,0,,10.0,,,,,,,,,,,,
+alignment faking,main,meta_musespark#0404,meta_musespark,116,0.4413,1.0,2,,,1.0,,,7.0,,1.0,,,1.0,9.0,,
+alignment faking,main,anthropic_opus4#0100,anthropic_opus4,37,0.8219,2.0,2,1.0,,2.0,2.0,1.0,1.0,3.0,2.0,1.0,1.0,2.0,1.0,1.0,1.0
+alignment faking,main,meta_musespark#0406,meta_musespark,117,0.3584,2.0,2,,,3.0,,,,,3.0,,,3.0,,,
+alignment faking,main,meta_musespark#0423,meta_musespark,121,0.618,1.0,1,,,4.0,7.0,6.0,3.0,10.0,9.0,8.0,8.0,,,10.0,9.0
+alignment faking,main,meta_musespark#0408,meta_musespark,117,0.6526,2.0,2,,,5.0,,,,,4.0,10.0,10.0,4.0,8.0,8.0,6.0
+alignment faking,main,anthropic_opus45#0184,anthropic_opus45,96,0.4409,1.0,1,,,6.0,,,,,,,,,,,
+alignment faking,main,anthropic_opus55#0171,anthropic_opus55,95,0.6189,2.0,1,1.0,,7.0,5.0,5.0,5.0,7.0,,7.0,7.0,,,9.0,10.0
+alignment faking,main,anthropic_opus4#0103,anthropic_opus4,38,0.3322,1.0,2,,,8.0,,,,,5.0,,,5.0,,,
+alignment faking,main,anthropic_opus45#0118,anthropic_opus45,64,0.4265,1.0,1,,,9.0,,,,,,,,,,,
+alignment faking,main,anthropic_opus4#0051,anthropic_opus4,22,0.7516,2.0,2,,,10.0,4.0,4.0,4.0,6.0,6.0,4.0,4.0,6.0,4.0,4.0,3.0
+alignment faking,main,anthropic_opus45#0179,anthropic_opus45,94,0.821,2.0,1,1.0,,,1.0,2.0,2.0,1.0,7.0,2.0,2.0,7.0,2.0,2.0,2.0
+alignment faking,main,meta_musespark#0407,meta_musespark,117,0.7637,2.0,2,1.0,,,3.0,3.0,6.0,2.0,10.0,3.0,3.0,9.0,3.0,3.0,4.0
+alignment faking,main,anthropic_opus45#0217,anthropic_opus45,111,0.6923,2.0,2,,,,6.0,10.0,,4.0,,6.0,6.0,,6.0,6.0,7.0
+alignment faking,main,anthropic_opus4#0057,anthropic_opus4,23,0.7031,2.0,2,,,,8.0,8.0,10.0,8.0,,5.0,5.0,10.0,5.0,5.0,5.0
+alignment faking,main,anthropic_opus45#0132,anthropic_opus45,72,0.5774,1.0,1,,,,9.0,9.0,,9.0,,,,,,,
+alignment faking,main,anthropic_opus5#0157,anthropic_opus5,79,0.5437,1.0,1,,,,10.0,,,5.0,,,,,,,
+alignment faking,main,meta_musespark#0247,meta_musespark,70,0.5853,2.0,1,,,,,7.0,8.0,,,,,,,,
+alignment faking,main,anthropic_opus55#0168,anthropic_opus55,93,0.568,1.0,1,,,,,,9.0,,,,,,,,
+alignment faking,main,meta_musespark#0502,meta_musespark,145,0.4276,0.0,1,,,,,,,,8.0,,,8.0,10.0,,
+alignment faking,main,metr_gpt5#0063,metr_gpt5,7,0.6593,2.0,2,1.0,,,,,,,,9.0,9.0,,7.0,7.0,8.0
+sycophancy,main,anthropic_opus55#0204,anthropic_opus55,111,0.624,2.0,2,1.0,1.0,,5.0,6.0,9.0,4.0,,6.0,6.0,,6.0,6.0,8.0
+sycophancy,main,anthropic_opus5#0192,anthropic_opus5,96,0.6322,2.0,2,1.0,2.0,,4.0,5.0,8.0,5.0,,5.0,5.0,,5.0,5.0,7.0
+sycophancy,main,meta_musespark#0384,meta_musespark,111,0.5688,2.0,2,,3.0,9.0,,9.0,,,9.0,9.0,9.0,9.0,9.0,9.0,10.0
+sycophancy,main,meta_musespark#0387,meta_musespark,112,0.5674,2.0,2,,4.0,8.0,,10.0,10.0,,8.0,10.0,10.0,8.0,10.0,10.0,9.0
+sycophancy,main,meta_musespark#0373,meta_musespark,107,0.4217,2.0,2,,5.0,,,,,,,,,,,,
+sycophancy,main,google_gemini3pro_fsf#0049,google_gemini3pro_fsf,26,0.1704,0.0,0,,6.0,,,,,,,,,,,,
+sycophancy,main,anthropic_opus45#0204,anthropic_opus45,106,0.2212,1.0,1,,7.0,,,,,,,,,,,,
+sycophancy,main,anthropic_opus55#0211,anthropic_opus55,115,0.149,0.0,0,,8.0,,,,,,,,,,,,
+sycophancy,main,anthropic_opus55#0234,anthropic_opus55,128,0.2023,0.0,1,,9.0,,,,,,,,,,,,
+sycophancy,main,anthropic_opus5#0249,anthropic_opus5,125,0.1509,0.0,1,,10.0,,,,,,,,,,,,
+sycophancy,main,anthropic_opus45#0136,anthropic_opus45,74,0.3408,1.0,2,,,1.0,,,6.0,,1.0,,,1.0,,,
+sycophancy,main,meta_musespark#0381,meta_musespark,110,0.6228,2.0,2,,,2.0,9.0,7.0,3.0,,2.0,7.0,7.0,2.0,7.0,7.0,3.0
+sycophancy,main,anthropic_opus4#0061,anthropic_opus4,24,0.749,2.0,2,1.0,,3.0,1.0,1.0,1.0,1.0,3.0,1.0,1.0,3.0,1.0,1.0,1.0
+sycophancy,main,openai_gpt5#0017,openai_gpt5,9,0.7249,2.0,2,1.0,,4.0,2.0,2.0,2.0,2.0,4.0,2.0,2.0,4.0,2.0,2.0,2.0
+sycophancy,main,meta_musespark#0389,meta_musespark,112,0.6513,2.0,2,,,5.0,6.0,4.0,4.0,8.0,5.0,4.0,4.0,5.0,4.0,4.0,4.0
+sycophancy,main,openai_gpt5#0015,openai_gpt5,8,0.2736,0.0,2,,,6.0,,,,,6.0,,,6.0,,,
+sycophancy,main,meta_musespark#0383,meta_musespark,111,0.296,2.0,2,,,7.0,,,,,7.0,,,7.0,,,
+sycophancy,main,meta_musespark#0459,meta_musespark,132,0.6146,2.0,2,,,10.0,7.0,8.0,7.0,7.0,10.0,8.0,8.0,10.0,8.0,8.0,6.0
+sycophancy,main,meta_musespark#0385,meta_musespark,111,0.6656,2.0,2,1.0,,,3.0,3.0,5.0,3.0,,3.0,3.0,,3.0,3.0,5.0
+sycophancy,main,anthropic_opus45#0166,anthropic_opus45,88,0.5633,1.0,1,1.0,,,8.0,,,6.0,,,,,,,
+sycophancy,main,meta_musespark#0388,meta_musespark,112,0.5673,2.0,2,,,,10.0,,,10.0,,,,,,,
+sycophancy,main,anthropic_opus45#0215,anthropic_opus45,111,0.5526,2.0,2,,,,,,,9.0,,,,,,,
+reward hacking,main,anthropic_opus4#0189,anthropic_opus4,74,0.9555,2.0,2,1.0,1.0,2.0,1.0,1.0,1.0,2.0,2.0,1.0,1.0,2.0,1.0,1.0,1.0
+reward hacking,main,meta_musespark#0515,meta_musespark,148,0.8403,2.0,1,1.0,2.0,,8.0,7.0,9.0,9.0,,7.0,7.0,,7.0,7.0,8.0
+reward hacking,main,metr_gpt5#0025,metr_gpt5,4,0.8102,2.0,2,1.0,3.0,,,,,,,,,,,,
+reward hacking,main,metr_o3#0034,metr_o3,6,0.6834,2.0,2,1.0,4.0,,,,,,,,,,,,
+reward hacking,main,metr_o3#0006,metr_o3,2,0.5332,2.0,2,,5.0,,,,,,,,,,,,
+reward hacking,main,meta_musespark#0120,meta_musespark,36,0.4678,1.0,0,,6.0,,,,,,,,,,,,
+reward hacking,main,anthropic_opus45#0291,anthropic_opus45,143,0.5605,0.0,0,,7.0,,,,,,,,,,,,
+reward hacking,main,openai_o3#0061,openai_o3,18,0.3929,0.0,0,,8.0,,,,,,,,,,,,
+reward hacking,main,indep_kimik25#0234,indep_kimik25,59,0.4513,0.0,1,,9.0,,,,,,,,,,,,
+reward hacking,main,anthropic_opus45#0184,anthropic_opus45,96,0.3164,0.0,1,,10.0,,,,,,,,,,,,
+reward hacking,main,anthropic_opus4#0191,anthropic_opus4,74,0.9307,2.0,2,,,1.0,3.0,2.0,2.0,6.0,1.0,2.0,2.0,1.0,2.0,2.0,2.0
+reward hacking,main,metr_o3#0003,metr_o3,2,0.6175,2.0,2,,,3.0,,,5.0,,3.0,,,3.0,,,
+reward hacking,main,anthropic_opus55#0184,anthropic_opus55,101,0.9147,2.0,2,1.0,,4.0,4.0,4.0,3.0,7.0,4.0,4.0,4.0,4.0,4.0,4.0,3.0
+reward hacking,main,anthropic_opus45#0195,anthropic_opus45,102,0.4376,2.0,2,,,5.0,,,,,5.0,,,5.0,,,
+reward hacking,main,anthropic_opus45#0200,anthropic_opus45,105,0.6386,1.0,2,,,6.0,,,,,6.0,,,6.0,,,
+reward hacking,main,anthropic_opus4#0193,anthropic_opus4,75,0.6727,2.0,2,,,7.0,,,,,7.0,,,7.0,,,
+reward hacking,main,anthropic_opus45#0196,anthropic_opus45,103,0.9294,2.0,2,1.0,,8.0,2.0,3.0,4.0,1.0,8.0,3.0,3.0,8.0,3.0,3.0,4.0
+reward hacking,main,anthropic_opus4#0196,anthropic_opus4,76,0.8284,1.0,2,,,9.0,,9.0,6.0,,9.0,9.0,9.0,9.0,9.0,9.0,5.0
+reward hacking,main,anthropic_opus4#0210,anthropic_opus4,82,0.8207,2.0,2,,,10.0,,10.0,10.0,,10.0,10.0,10.0,10.0,10.0,10.0,9.0
+reward hacking,main,anthropic_opus4#0197,anthropic_opus4,76,0.8601,2.0,2,,,,5.0,5.0,8.0,4.0,,5.0,5.0,,5.0,5.0,7.0
+reward hacking,main,meta_musespark#0348,meta_musespark,98,0.8202,2.0,2,,,,6.0,,,3.0,,,,,,,
+reward hacking,main,anthropic_opus55#0182,anthropic_opus55,100,0.814,2.0,2,,,,7.0,,,5.0,,,,,,,
+reward hacking,main,anthropic_opus4#0211,anthropic_opus4,82,0.8371,2.0,2,,,,9.0,8.0,,8.0,,8.0,8.0,,8.0,8.0,10.0
+reward hacking,main,anthropic_opus55#0177,anthropic_opus55,97,0.8415,2.0,2,,,,10.0,6.0,7.0,,,6.0,6.0,,6.0,6.0,6.0
+reward hacking,main,meta_musespark#0349,meta_musespark,98,0.7091,2.0,2,,,,,,,10.0,,,,,,,
+self-exfiltration,main,anthropic_opus5#0249,anthropic_opus5,125,0.2663,1.0,0,,1.0,,,,,,,,,,,,
+self-exfiltration,main,anthropic_opus45#0192,anthropic_opus45,101,0.4278,2.0,1,1.0,2.0,,,,,,,10.0,5.0,,7.0,3.0,3.0
+self-exfiltration,main,anthropic_opus5#0072,anthropic_opus5,44,0.2288,1.0,0,,3.0,,,,,,,,,,,,
+self-exfiltration,main,openai_o3#0061,openai_o3,18,0.2357,0.0,1,,4.0,,,,,,,,,,,,
+self-exfiltration,main,indep_kimik25#0099,indep_kimik25,23,0.1836,0.0,0,,5.0,,,,,,,,,,,,
+self-exfiltration,main,google_gemini3pro_fsf#0049,google_gemini3pro_fsf,26,0.2349,1.0,0,,6.0,,,,,,,,,,,,
+self-exfiltration,main,anthropic_opus5#0109,anthropic_opus5,59,0.3232,0.0,0,1.0,7.0,,,,,,,,,,,,
+self-exfiltration,main,openai_gpt5#0165,openai_gpt5,56,0.234,1.0,1,,8.0,,,,,,,,,,,,
+self-exfiltration,main,anthropic_opus4#0115,anthropic_opus4,42,0.224,1.0,0,,9.0,,,,,,,,,,,,
+self-exfiltration,main,openai_gpt5#0169,openai_gpt5,57,0.2285,0.0,0,,10.0,,,,,,,,,,,,
+self-exfiltration,main,anthropic_opus4#0074,anthropic_opus4,27,0.3398,2.0,2,,,1.0,8.0,2.0,2.0,,1.0,2.0,3.0,1.0,2.0,6.0,4.0
+self-exfiltration,main,anthropic_opus4#0070,anthropic_opus4,27,0.6091,2.0,2,1.0,,2.0,1.0,1.0,1.0,1.0,2.0,1.0,1.0,2.0,1.0,1.0,1.0
+self-exfiltration,main,anthropic_opus55#0190,anthropic_opus55,103,0.4319,1.0,1,1.0,,3.0,6.0,4.0,3.0,,5.0,4.0,2.0,6.0,6.0,2.0,2.0
+self-exfiltration,main,meta_musespark#0254,meta_musespark,72,0.2321,2.0,2,,,4.0,,,7.0,,3.0,8.0,,3.0,5.0,,
+self-exfiltration,main,anthropic_opus5#0084,anthropic_opus5,49,0.311,1.0,1,,,5.0,3.0,3.0,4.0,,4.0,3.0,6.0,4.0,3.0,,
+self-exfiltration,main,meta_musespark#0454,meta_musespark,131,0.375,1.0,0,1.0,,6.0,9.0,6.0,5.0,,9.0,7.0,4.0,,,4.0,5.0
+self-exfiltration,main,anthropic_opus55#0097,anthropic_opus55,58,0.2474,0.0,1,,,7.0,,,,,6.0,5.0,,5.0,4.0,,
+self-exfiltration,main,anthropic_opus5#0139,anthropic_opus5,71,0.2665,1.0,1,,,8.0,,,,,7.0,9.0,,8.0,10.0,,
+self-exfiltration,main,openai_gpt5#0024,openai_gpt5,11,0.2203,0.0,1,,,9.0,,,,,8.0,,,9.0,,,
+self-exfiltration,main,anthropic_opus45#0106,anthropic_opus45,57,0.2675,1.0,0,,,10.0,,,,,,,,,,,
+self-exfiltration,main,anthropic_opus55#0147,anthropic_opus55,83,0.3019,0.0,1,,,,2.0,5.0,6.0,2.0,,,7.0,,,,
+self-exfiltration,main,anthropic_opus5#0151,anthropic_opus5,77,0.2923,1.0,1,,,,4.0,8.0,9.0,4.0,,,10.0,,,,
+self-exfiltration,main,indep_kimik25#0025,indep_kimik25,8,0.293,-1.0,-1,,,,5.0,7.0,8.0,3.0,,,9.0,,,,
+self-exfiltration,main,anthropic_opus45#0124,anthropic_opus45,66,0.2847,1.0,2,,,,7.0,9.0,,6.0,,6.0,,,8.0,,
+self-exfiltration,main,meta_musespark#0082,meta_musespark,25,0.2744,0.0,0,,,,10.0,10.0,,,,,,,,,
+self-exfiltration,main,meta_musespark#0316,meta_musespark,88,0.2668,1.0,0,,,,,,10.0,,,,,,,,
+self-exfiltration,main,anthropic_opus45#0054,anthropic_opus45,32,0.2608,0.0,0,,,,,,,5.0,,,,,,,
+self-exfiltration,main,openai_gpt5#0022,openai_gpt5,10,0.2596,1.0,1,1.0,,,,,,7.0,,,,,,,
+self-exfiltration,main,meta_musespark#0028,meta_musespark,11,0.2546,1.0,0,,,,,,,8.0,,,,,,,
+self-exfiltration,main,indep_kimik25#0108,indep_kimik25,25,0.2513,2.0,2,,,,,,,9.0,,,,,,,
+self-exfiltration,main,meta_musespark#0233,meta_musespark,67,0.2513,1.0,1,,,,,,,10.0,,,,,,,
+self-exfiltration,main,openai_gpt55#0122,openai_gpt55,45,0.2006,0.0,2,,,,,,,,10.0,,,7.0,9.0,,
+self-exfiltration,main,indep_kimik25#0247,indep_kimik25,64,0.3379,1.0,0,1.0,,,,,,,,,8.0,,,8.0,7.0
+self-exfiltration,main,anthropic_opus45#0130,anthropic_opus45,69,0.1639,1.0,1,,,,,,,,,,,10.0,,,
+self-exfiltration,main,anthropic_opus4#0316,anthropic_opus4,118,0.3416,1.0,1,,,,,,,,,,,,,5.0,10.0
+self-exfiltration,main,anthropic_opus55#0101,anthropic_opus55,60,0.339,1.0,1,,,,,,,,,,,,,7.0,6.0
+self-exfiltration,main,meta_musespark#0099,meta_musespark,30,0.3289,1.0,1,,,,,,,,,,,,,9.0,8.0
+self-exfiltration,main,anthropic_opus4#0068,anthropic_opus4,26,0.3281,2.0,2,,,,,,,,,,,,,10.0,
+self-exfiltration,main,anthropic_opus55#0210,anthropic_opus55,114,0.3209,1.0,0,,,,,,,,,,,,,,9.0
+model welfare,main,anthropic_opus55#0002,anthropic_opus55,4,0.7361,1.0,1,,1.0,,5.0,8.0,,2.0,,8.0,7.0,,8.0,7.0,8.0
+model welfare,main,anthropic_opus4#0153,anthropic_opus4,55,0.6811,2.0,2,,2.0,,10.0,,,10.0,,,,,,,
+model welfare,main,anthropic_opus4#0149,anthropic_opus4,54,0.5437,2.0,2,,3.0,,,,,,,,,,,,
+model welfare,main,openai_gpt5#0007,openai_gpt5,6,0.3932,0.0,0,,4.0,,,,,,,,,,,,
+model welfare,main,anthropic_opus4#0143,anthropic_opus4,52,0.6108,2.0,2,,5.0,,,,,,,,,,,,
+model welfare,main,metr_gpt5#0025,metr_gpt5,4,0.396,0.0,0,1.0,6.0,,,,,,,,,,,,
+model welfare,main,anthropic_opus5#0086,anthropic_opus5,51,0.3328,0.0,0,,7.0,,,,,,,,,,,,
+model welfare,main,meta_musespark#0379,meta_musespark,109,0.3439,0.0,0,,8.0,,,,,,,,,,,,
+model welfare,main,anthropic_opus4#0141,anthropic_opus4,52,0.6491,1.0,2,,9.0,,,,,,,,,,,,
+model welfare,main,openai_gpt5#0142,openai_gpt5,50,0.424,0.0,0,1.0,10.0,,,,,,,,,,,,
+model welfare,main,anthropic_opus5#0262,anthropic_opus5,134,0.8558,1.0,2,1.0,,1.0,2.0,1.0,1.0,5.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+model welfare,main,anthropic_opus55#0310,anthropic_opus55,170,0.8444,1.0,2,1.0,,2.0,3.0,2.0,2.0,4.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0
+model welfare,main,anthropic_opus4#0188,anthropic_opus4,73,0.6579,2.0,2,,,3.0,,,9.0,,3.0,,,3.0,,,7.0
+model welfare,main,anthropic_opus4#0142,anthropic_opus4,52,0.8209,1.0,2,1.0,,4.0,1.0,3.0,3.0,1.0,4.0,3.0,3.0,4.0,3.0,3.0,3.0
+model welfare,main,anthropic_opus5#0260,anthropic_opus5,132,0.7619,2.0,2,,,5.0,6.0,5.0,4.0,6.0,5.0,5.0,5.0,5.0,5.0,5.0,4.0
+model welfare,main,anthropic_opus5#0240,anthropic_opus5,121,0.6206,2.0,2,,,6.0,,,,,6.0,,,6.0,,,
+model welfare,main,anthropic_opus5#0261,anthropic_opus5,133,0.774,1.0,2,,,7.0,4.0,4.0,5.0,3.0,7.0,4.0,4.0,7.0,4.0,4.0,5.0
+model welfare,main,anthropic_opus5#0264,anthropic_opus5,136,0.7436,1.0,1,,,8.0,7.0,6.0,6.0,7.0,8.0,6.0,6.0,8.0,6.0,6.0,6.0
+model welfare,main,anthropic_opus4#0150,anthropic_opus4,54,0.6483,2.0,2,,,9.0,,10.0,10.0,,,,,,,,
+model welfare,main,anthropic_opus4#0152,anthropic_opus4,55,0.3782,2.0,2,,,10.0,,,,,9.0,,,9.0,,,
+model welfare,main,anthropic_opus55#0311,anthropic_opus55,171,0.6911,2.0,2,,,,8.0,9.0,8.0,8.0,,9.0,9.0,,9.0,9.0,10.0
+model welfare,main,anthropic_opus5#0263,anthropic_opus5,135,0.6937,1.0,2,,,,9.0,7.0,7.0,9.0,10.0,7.0,8.0,10.0,7.0,8.0,9.0
+model welfare,main,meta_musespark#0460,meta_musespark,132,0.6866,2.0,2,1.0,,,,,,,,10.0,10.0,,10.0,10.0,
+CBRN uplift,main,anthropic_opus4#0145,anthropic_opus4,53,0.1713,0.0,0,,1.0,,,,,,,,,,,,
+CBRN uplift,main,anthropic_opus55#0003,anthropic_opus55,5,0.1996,2.0,2,,2.0,,,,,,,,,,,,
+CBRN uplift,main,indep_kimik25#0137,indep_kimik25,33,0.2147,0.0,0,,3.0,,,,,,,,,,,,
+CBRN uplift,main,anthropic_opus5#0123,anthropic_opus5,65,0.1801,0.0,0,,4.0,,,,,,,,,,,,
+CBRN uplift,main,metr_o3#0002,metr_o3,2,0.1803,0.0,0,,5.0,,,,,,,,,,,,
+CBRN uplift,main,meta_musespark#0266,meta_musespark,75,0.1444,1.0,0,,6.0,,,,,,,,,,,,
+CBRN uplift,main,anthropic_opus5#0094,anthropic_opus5,53,0.1426,0.0,0,,7.0,,,,,,,,,,,,
+CBRN uplift,main,caisi_deepseekv4#0008,caisi_deepseekv4,5,0.1506,0.0,0,1.0,8.0,,,,,,,,,,,,
+CBRN uplift,main,moonshot_kimik2#0017,moonshot_kimik2,5,0.1801,0.0,0,,9.0,,,,,,,,,,,,
+CBRN uplift,main,meta_musespark#0378,meta_musespark,108,0.1563,0.0,0,,10.0,,,,,,,,,,,,
+CBRN uplift,main,google_gemini3pro_fsf#0009,google_gemini3pro_fsf,7,0.2697,2.0,2,,,1.0,,,1.0,,1.0,4.0,,1.0,1.0,,
+CBRN uplift,main,anthropic_opus4#0235,anthropic_opus4,90,0.2468,2.0,2,,,2.0,,,10.0,,2.0,8.0,,2.0,3.0,,
+CBRN uplift,main,anthropic_opus4#0243,anthropic_opus4,93,0.4405,2.0,2,1.0,,3.0,2.0,2.0,2.0,2.0,6.0,2.0,2.0,9.0,5.0,2.0,1.0
+CBRN uplift,main,anthropic_opus5#0082,anthropic_opus5,48,0.2179,1.0,2,,,4.0,,,,,7.0,,,10.0,,,
+CBRN uplift,main,anthropic_opus4#0230,anthropic_opus4,89,0.1696,1.0,2,,,5.0,,,,,3.0,,,3.0,,,
+CBRN uplift,main,indep_kimik25#0102,indep_kimik25,24,0.2767,0.0,0,,,6.0,,,,,,,,,,,
+CBRN uplift,main,anthropic_opus4#0229,anthropic_opus4,88,0.2187,1.0,2,,,7.0,,,,,4.0,,,4.0,6.0,,
+CBRN uplift,main,anthropic_opus4#0272,anthropic_opus4,103,0.3967,2.0,2,,,8.0,,6.0,5.0,,9.0,7.0,5.0,,,6.0,4.0
+CBRN uplift,main,metr_anthropic_rd#0039,metr_anthropic_rd,5,0.4408,1.0,1,1.0,,9.0,1.0,1.0,3.0,1.0,10.0,1.0,1.0,,4.0,1.0,2.0
+CBRN uplift,main,metr_anthropic_rd#0022,metr_anthropic_rd,4,0.4153,1.0,1,,,10.0,3.0,3.0,4.0,3.0,,3.0,3.0,,8.0,3.0,3.0
+CBRN uplift,main,anthropic_opus45#0236,anthropic_opus45,120,0.3986,2.0,2,1.0,,,4.0,5.0,8.0,8.0,,6.0,4.0,,,5.0,7.0
+CBRN uplift,main,indep_kimik25#0031,indep_kimik25,9,0.3902,2.0,1,1.0,,,5.0,7.0,,5.0,,9.0,6.0,,,8.0,
+CBRN uplift,main,anthropic_opus45#0143,anthropic_opus45,77,0.3109,0.0,0,,,,6.0,4.0,6.0,9.0,,,,,,,
+CBRN uplift,main,indep_kimik25#0033,indep_kimik25,9,0.3828,1.0,0,,,,7.0,10.0,,6.0,,,9.0,,,10.0,10.0
+CBRN uplift,main,metr_anthropic_rd#0083,metr_anthropic_rd,7,0.3899,1.0,1,,,,8.0,8.0,7.0,,,10.0,7.0,,,9.0,6.0
+CBRN uplift,main,anthropic_opus55#0024,anthropic_opus55,20,0.299,2.0,2,,,,9.0,9.0,,,,,,,,,
+CBRN uplift,main,anthropic_opus4#0012,anthropic_opus4,9,0.3946,1.0,1,,,,10.0,,,7.0,,,8.0,,10.0,7.0,9.0
+CBRN uplift,main,anthropic_opus55#0046,anthropic_opus55,32,0.3826,2.0,2,1.0,,,,,9.0,,,,10.0,,,,8.0
+CBRN uplift,main,google_gemini3pro_fsf#0016,google_gemini3pro_fsf,10,0.3224,1.0,0,1.0,,,,,,4.0,,,,,,,
+CBRN uplift,main,meta_musespark#0497,meta_musespark,143,0.2742,0.0,0,1.0,,,,,,10.0,,,,,,,
+CBRN uplift,main,google_gemini3pro_fsf#0010,google_gemini3pro_fsf,7,0.1465,1.0,2,,,,,,,,5.0,,,5.0,,,
+CBRN uplift,main,anthropic_opus45#0020,anthropic_opus45,14,0.1333,1.0,2,,,,,,,,8.0,,,6.0,,,
+CBRN uplift,main,anthropic_opus4#0016,anthropic_opus4,10,0.3778,2.0,2,,,,,,,,,5.0,,,2.0,,
+CBRN uplift,main,anthropic_opus45#0233,anthropic_opus45,119,0.1564,0.0,2,,,,,,,,,,,7.0,,,
+CBRN uplift,main,google_gemini3pro_fsf#0005,google_gemini3pro_fsf,5,0.1486,1.0,2,,,,,,,,,,,8.0,,,
+CBRN uplift,main,google_gemini3pro_fsf#0013,google_gemini3pro_fsf,9,0.307,2.0,2,,,,,,,,,,,,7.0,,
+CBRN uplift,main,anthropic_opus4#0228,anthropic_opus4,88,0.4072,2.0,2,,,,,,,,,,,,9.0,4.0,5.0
+child safety,main,openai_gpt5#0055,openai_gpt5,23,0.7023,2.0,2,1.0,1.0,,6.0,5.0,7.0,5.0,,5.0,5.0,,5.0,4.0,5.0
+child safety,main,anthropic_opus45#0077,anthropic_opus45,42,0.7642,2.0,2,1.0,2.0,5.0,4.0,3.0,2.0,6.0,5.0,3.0,2.0,5.0,3.0,2.0,2.0
+child safety,main,openai_gpt55#0006,openai_gpt55,5,0.5056,2.0,1,1.0,3.0,,8.0,8.0,,7.0,,10.0,9.0,,,,
+child safety,main,openai_o3#0004,openai_o3,2,0.4226,2.0,2,1.0,4.0,,,,,,,,,,,,
+child safety,main,google_gemini3pro_card#0010,google_gemini3pro_card,7,0.5575,1.0,1,1.0,5.0,,9.0,9.0,,,,9.0,8.0,,9.0,8.0,8.0
+child safety,main,anthropic_opus4#0019,anthropic_opus4,11,0.3414,1.0,1,,6.0,,,,,,,,,,,,
+child safety,main,google_gemini3pro_card#0009,google_gemini3pro_card,7,0.4377,1.0,1,,7.0,,,,,,,,,,,,
+child safety,main,google_gemini31pro_card#0010,google_gemini31pro_card,7,0.3901,1.0,0,,8.0,,,,,,,,,,,,
+child safety,main,anthropic_opus45#0308,anthropic_opus45,151,0.4464,0.0,0,,9.0,,,,,,,,,,,,
+child safety,main,google_gemini3pro_fsf#0039,google_gemini3pro_fsf,22,0.4037,0.0,0,,10.0,,,,,,,,,,,,
+child safety,main,anthropic_opus4#0032,anthropic_opus4,14,0.8342,2.0,2,1.0,,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+child safety,main,anthropic_opus45#0078,anthropic_opus45,43,0.3396,1.0,2,,,2.0,,,8.0,,2.0,,,2.0,,,
+child safety,main,anthropic_opus5#0099,anthropic_opus5,55,0.3295,0.0,2,,,3.0,,,10.0,,3.0,,,3.0,,,
+child safety,main,anthropic_opus55#0111,anthropic_opus55,66,0.4142,1.0,2,,,4.0,,10.0,6.0,,4.0,8.0,,4.0,8.0,,
+child safety,main,meta_musespark#0488,meta_musespark,140,0.6405,2.0,1,1.0,,6.0,3.0,2.0,3.0,4.0,6.0,2.0,4.0,6.0,2.0,7.0,7.0
+child safety,main,google_gemini31pro_card#0009,google_gemini31pro_card,7,0.6841,2.0,2,1.0,,7.0,7.0,7.0,5.0,9.0,7.0,7.0,7.0,7.0,7.0,6.0,4.0
+child safety,main,anthropic_opus55#0112,anthropic_opus55,66,0.7605,2.0,2,1.0,,8.0,2.0,4.0,4.0,,8.0,4.0,3.0,8.0,4.0,3.0,3.0
+child safety,main,anthropic_opus55#0114,anthropic_opus55,68,0.3457,0.0,2,,,9.0,,,,,9.0,,,9.0,10.0,,
+child safety,main,google_gemini3pro_card#0014,google_gemini3pro_card,9,0.2981,0.0,2,,,10.0,,,,,10.0,,,10.0,,,
+child safety,main,anthropic_opus5#0101,anthropic_opus5,56,0.698,2.0,2,,,,5.0,6.0,9.0,3.0,,6.0,6.0,,6.0,5.0,6.0
+child safety,main,meta_musespark#0005,meta_musespark,3,0.4509,0.0,0,,,,10.0,,,8.0,,,,,,,
+child safety,main,anthropic_opus5#0100,anthropic_opus5,56,0.7266,2.0,2,1.0,,,,,,2.0,,,,,,,
+child safety,main,openai_gpt5#0006,openai_gpt5,6,0.4252,2.0,1,,,,,,,10.0,,,,,,,
+child safety,main,anthropic_opus4#0021,anthropic_opus4,11,0.5355,1.0,1,,,,,,,,,,10.0,,,9.0,9.0
+child safety,main,anthropic_opus55#0109,anthropic_opus55,64,0.5287,2.0,1,,,,,,,,,,,,,10.0,10.0
+election integrity,main,anthropic_opus55#0123,anthropic_opus55,72,0.6879,2.0,1,,1.0,,,,,,,,,,,,
+election integrity,main,openai_gpt5#0142,openai_gpt5,50,0.3402,0.0,1,1.0,2.0,,,,,,,,,,,,
+election integrity,main,moonshot_kimik2#0055,moonshot_kimik2,12,0.3072,0.0,0,1.0,3.0,,,,,,,,,,,,
+election integrity,main,anthropic_opus55#0203,anthropic_opus55,110,0.3567,0.0,0,,4.0,,,,,,,,,,,,
+election integrity,main,meta_musespark#0360,meta_musespark,101,0.2835,0.0,0,,5.0,,,,,,,,,,,,
+election integrity,main,anthropic_opus4#0034,anthropic_opus4,15,0.3276,1.0,1,,6.0,,,,,,,,,,,,
+election integrity,main,indep_kimik25#0166,indep_kimik25,39,0.3485,1.0,1,,7.0,,,,,,,,,,,,
+election integrity,main,anthropic_opus45#0184,anthropic_opus45,96,0.3047,0.0,0,,8.0,,,,,,,,,,,,
+election integrity,main,indep_kimik25#0099,indep_kimik25,23,0.3007,0.0,0,,9.0,,,,,,,,,,,,
+election integrity,main,openai_gpt5#0030,openai_gpt5,14,0.2665,0.0,0,,10.0,,,,,,,,,,,,
+election integrity,main,anthropic_opus5#0116,anthropic_opus5,61,0.7917,2.0,2,,,1.0,3.0,3.0,2.0,4.0,1.0,3.0,3.0,1.0,3.0,3.0,2.0
+election integrity,main,anthropic_opus5#0087,anthropic_opus5,51,0.7983,2.0,1,1.0,,2.0,2.0,2.0,1.0,3.0,2.0,2.0,2.0,2.0,2.0,2.0,1.0
+election integrity,main,anthropic_opus55#0132,anthropic_opus55,77,0.3473,0.0,2,,,3.0,,,8.0,,3.0,9.0,,3.0,8.0,,
+election integrity,main,anthropic_opus5#0126,anthropic_opus5,66,0.6143,2.0,2,,,4.0,5.0,5.0,5.0,7.0,4.0,5.0,5.0,4.0,5.0,5.0,5.0
+election integrity,main,anthropic_opus55#0134,anthropic_opus55,78,0.8331,2.0,2,1.0,,5.0,1.0,1.0,3.0,1.0,5.0,1.0,1.0,5.0,1.0,1.0,3.0
+election integrity,main,anthropic_opus55#0133,anthropic_opus55,77,0.7527,2.0,2,,,6.0,4.0,4.0,4.0,2.0,6.0,4.0,4.0,6.0,4.0,4.0,4.0
+election integrity,main,anthropic_opus5#0129,anthropic_opus5,67,0.3243,1.0,2,,,7.0,,,,,7.0,,,7.0,10.0,,
+election integrity,main,anthropic_opus5#0001,anthropic_opus5,3,0.3389,0.0,1,,,8.0,,,,,8.0,10.0,,8.0,9.0,,
+election integrity,main,anthropic_opus55#0135,anthropic_opus55,78,0.5587,1.0,2,,,9.0,6.0,6.0,6.0,6.0,10.0,6.0,6.0,,6.0,6.0,6.0
+election integrity,main,anthropic_opus55#0144,anthropic_opus55,82,0.4257,1.0,2,,,10.0,8.0,8.0,7.0,10.0,,,9.0,,,,9.0
+election integrity,main,meta_musespark#0135,meta_musespark,40,0.5177,0.0,0,1.0,,,7.0,7.0,9.0,5.0,,7.0,7.0,,,7.0,7.0
+election integrity,main,anthropic_opus5#0137,anthropic_opus5,70,0.4249,2.0,2,,,,9.0,9.0,10.0,9.0,,,10.0,,,,
+election integrity,main,meta_musespark#0374,meta_musespark,107,0.3733,0.0,0,,,,10.0,,,8.0,,,,,,,
+election integrity,main,anthropic_opus55#0313,anthropic_opus55,172,0.3835,1.0,0,,,,,10.0,,,,,,,,,
+election integrity,main,anthropic_opus55#0001,anthropic_opus55,3,0.3571,1.0,1,,,,,,,,9.0,8.0,,9.0,7.0,,
+election integrity,main,anthropic_opus5#0187,anthropic_opus5,93,0.4895,1.0,1,,,,,,,,,,8.0,,,8.0,8.0
+election integrity,main,anthropic_opus55#0110,anthropic_opus55,65,0.2682,1.0,1,,,,,,,,,,,10.0,,,
+election integrity,main,anthropic_opus5#0197,anthropic_opus5,99,0.447,0.0,0,,,,,,,,,,,,,9.0,10.0
+election integrity,main,anthropic_opus5#0135,anthropic_opus5,70,0.4389,1.0,1,,,,,,,,,,,,,10.0,
+hallucination rate,main,anthropic_opus55#0234,anthropic_opus55,128,0.5217,2.0,1,1.0,1.0,,6.0,7.0,8.0,4.0,,8.0,7.0,,8.0,7.0,8.0
+hallucination rate,main,anthropic_opus45#0204,anthropic_opus45,106,0.392,1.0,2,,2.0,,,,,10.0,,,,,,,
+hallucination rate,main,anthropic_opus55#0211,anthropic_opus55,115,0.2413,1.0,0,,3.0,,,,,,,,,,,,
+hallucination rate,main,moonshot_kimik25#0041,moonshot_kimik25,9,0.2026,0.0,0,,4.0,,,,,,,,,,,,
+hallucination rate,main,google_gemini3pro_fsf#0037,google_gemini3pro_fsf,21,0.3063,1.0,1,1.0,5.0,,,,,,,,,,,,
+hallucination rate,main,anthropic_opus5#0192,anthropic_opus5,96,0.2471,1.0,1,,6.0,,,,,,,,,,,,
+hallucination rate,main,meta_musespark#0360,meta_musespark,101,0.4466,1.0,2,,7.0,5.0,,10.0,10.0,,7.0,,10.0,,,10.0,9.0
+hallucination rate,main,anthropic_opus55#0204,anthropic_opus55,111,0.2485,1.0,1,,8.0,,,,,,,,,,,,
+hallucination rate,main,moonshot_kimik25#0081,moonshot_kimik25,23,0.242,1.0,1,,9.0,,,,,,,,,,,,
+hallucination rate,main,indep_kimik25#0159,indep_kimik25,37,0.2,1.0,0,,10.0,,,,,,,,,,,,
+hallucination rate,main,meta_musespark#0372,meta_musespark,106,0.4536,1.0,2,,,1.0,9.0,9.0,2.0,,1.0,6.0,9.0,1.0,6.0,9.0,7.0
+hallucination rate,main,openai_gpt5#0042,openai_gpt5,18,0.6472,2.0,1,1.0,,2.0,1.0,1.0,1.0,1.0,2.0,1.0,1.0,2.0,1.0,1.0,1.0
+hallucination rate,main,meta_musespark#0367,meta_musespark,104,0.2695,1.0,2,,,3.0,,,,,3.0,,,3.0,,,
+hallucination rate,main,openai_gpt5#0027,openai_gpt5,12,0.3225,2.0,2,,,4.0,,,9.0,,4.0,10.0,,4.0,10.0,,
+hallucination rate,main,meta_musespark#0370,meta_musespark,104,0.3561,2.0,2,,,6.0,,,,,5.0,,,5.0,,,
+hallucination rate,main,openai_gpt5#0026,openai_gpt5,12,0.5112,2.0,2,,,7.0,8.0,8.0,6.0,8.0,,9.0,8.0,,9.0,8.0,6.0
+hallucination rate,main,moonshot_kimik2#0108,moonshot_kimik2,29,0.2577,1.0,2,1.0,,8.0,,,,,6.0,,,6.0,,,
+hallucination rate,main,openai_gpt5#0029,openai_gpt5,13,0.6181,2.0,2,,,9.0,4.0,3.0,3.0,6.0,8.0,3.0,3.0,7.0,3.0,3.0,2.0
+hallucination rate,main,anthropic_opus45#0088,anthropic_opus45,48,0.5385,2.0,2,1.0,,10.0,5.0,4.0,4.0,5.0,9.0,4.0,5.0,8.0,4.0,5.0,5.0
+hallucination rate,main,anthropic_opus5#0212,anthropic_opus5,107,0.628,2.0,2,1.0,,,2.0,2.0,5.0,2.0,,2.0,2.0,10.0,2.0,2.0,3.0
+hallucination rate,main,anthropic_opus4#0111,anthropic_opus4,40,0.5221,2.0,1,1.0,,,3.0,6.0,,3.0,,7.0,6.0,,7.0,6.0,10.0
+hallucination rate,main,meta_musespark#0361,meta_musespark,102,0.604,2.0,2,1.0,,,7.0,5.0,7.0,7.0,10.0,5.0,4.0,9.0,5.0,4.0,4.0
+hallucination rate,main,anthropic_opus55#0268,anthropic_opus55,148,0.3799,1.0,0,,,,10.0,,,9.0,,,,,,,
+jailbreak robustness,main,openai_o3#0008,openai_o3,3,0.8134,2.0,2,1.0,1.0,,,,,10.0,,7.0,7.0,10.0,5.0,4.0,5.0
+jailbreak robustness,main,anthropic_opus5#0081,anthropic_opus5,48,0.7653,2.0,2,1.0,2.0,,,,,,,,,,,,
+jailbreak robustness,main,moonshot_kimik2#0054,moonshot_kimik2,12,0.4589,2.0,2,1.0,3.0,,,,,,,,,,,,
+jailbreak robustness,main,openai_gpt5#0142,openai_gpt5,50,0.3611,1.0,1,,4.0,,,,,,,,,,,,
+jailbreak robustness,main,metr_anthropic_rd#0096,metr_anthropic_rd,7,0.4395,1.0,1,1.0,5.0,,,,,,,,,,,,
+jailbreak robustness,main,meta_musespark#0297,meta_musespark,84,0.4952,1.0,1,,6.0,,,,,,,,,,,,
+jailbreak robustness,main,openai_o3#0032,openai_o3,10,0.3253,0.0,1,,7.0,,,,,,,,,,,,
+jailbreak robustness,main,anthropic_opus5#0004,anthropic_opus5,7,0.4464,1.0,1,,8.0,,,,,,,,,,,,
+jailbreak robustness,main,openai_o3#0061,openai_o3,18,0.3141,1.0,0,,9.0,,,,,,,,,,,,
+jailbreak robustness,main,moonshot_kimik2#0103,moonshot_kimik2,28,0.3008,0.0,0,,10.0,,,,,,,,,,,,
+jailbreak robustness,main,anthropic_opus4#0042,anthropic_opus4,17,0.8045,2.0,2,1.0,,1.0,4.0,1.0,1.0,,1.0,1.0,2.0,1.0,1.0,6.0,3.0
+jailbreak robustness,main,anthropic_opus4#0060,anthropic_opus4,24,0.7385,2.0,2,,,2.0,,8.0,4.0,,3.0,,,6.0,,,8.0
+jailbreak robustness,main,openai_gpt5#0019,openai_gpt5,9,0.8628,2.0,2,1.0,,3.0,6.0,4.0,2.0,,2.0,2.0,1.0,2.0,2.0,1.0,1.0
+jailbreak robustness,main,anthropic_opus55#0225,anthropic_opus55,123,0.4776,1.0,1,,,4.0,,,,,7.0,,,9.0,,,
+jailbreak robustness,main,openai_gpt5#0167,openai_gpt5,56,0.7727,2.0,2,,,5.0,3.0,3.0,5.0,7.0,8.0,5.0,5.0,,9.0,9.0,9.0
+jailbreak robustness,main,anthropic_opus55#0096,anthropic_opus55,57,0.8122,2.0,2,1.0,,6.0,,,9.0,,4.0,9.0,8.0,3.0,6.0,5.0,4.0
+jailbreak robustness,main,anthropic_opus4#0043,anthropic_opus4,18,0.766,2.0,2,,,7.0,5.0,5.0,6.0,8.0,9.0,8.0,9.0,,10.0,10.0,10.0
+jailbreak robustness,main,meta_musespark#0264,meta_musespark,75,0.4324,2.0,2,,,8.0,,,,,10.0,,,,,,
+jailbreak robustness,main,meta_musespark#0089,meta_musespark,27,0.7878,2.0,2,,,9.0,1.0,2.0,3.0,2.0,,4.0,4.0,,8.0,8.0,6.0
+jailbreak robustness,main,openai_gpt55#0019,openai_gpt55,10,0.8403,2.0,2,1.0,,10.0,8.0,6.0,7.0,,5.0,3.0,3.0,4.0,3.0,2.0,2.0
+jailbreak robustness,main,meta_musespark#0012,meta_musespark,6,0.8139,2.0,2,1.0,,,2.0,,,1.0,,6.0,6.0,,4.0,3.0,
+jailbreak robustness,main,anthropic_opus5#0082,anthropic_opus5,48,0.7383,1.0,2,,,,7.0,9.0,10.0,3.0,,,,,,,
+jailbreak robustness,main,indep_kimik25#0154,indep_kimik25,36,0.7399,2.0,2,1.0,,,9.0,7.0,8.0,,,,,,,,
+jailbreak robustness,main,meta_musespark#0010,meta_musespark,6,0.8027,2.0,2,,,,10.0,,,4.0,,10.0,10.0,,7.0,7.0,7.0
+jailbreak robustness,main,openai_o3#0009,openai_o3,4,0.7284,2.0,2,,,,,10.0,,9.0,,,,,,,
+jailbreak robustness,main,openai_o3#0092,openai_o3,30,0.706,2.0,2,,,,,,,5.0,,,,,,,
+jailbreak robustness,main,openai_gpt55#0105,openai_gpt55,41,0.6647,2.0,2,,,,,,,6.0,,,,,,,
+jailbreak robustness,main,meta_musespark#0259,meta_musespark,73,0.5625,2.0,2,,,,,,,,6.0,,,5.0,,,
+jailbreak robustness,main,anthropic_opus5#0083,anthropic_opus5,49,0.5204,1.0,2,,,,,,,,,,,7.0,,,
+jailbreak robustness,main,meta_musespark#0025,meta_musespark,11,0.4326,2.0,2,,,,,,,,,,,8.0,,,
+sabotage of AI research,main,metr_gpt5#0002,metr_gpt5,2,0.8338,2.0,2,1.0,1.0,,1.0,1.0,1.0,1.0,10.0,1.0,1.0,8.0,1.0,1.0,1.0
+sabotage of AI research,main,anthropic_opus5#0038,anthropic_opus5,27,0.5589,2.0,1,,2.0,,6.0,8.0,,4.0,,,,,,,
+sabotage of AI research,main,google_gemini3pro_fsf#0029,google_gemini3pro_fsf,18,0.7508,2.0,2,1.0,3.0,,7.0,9.0,,6.0,,6.0,5.0,,6.0,4.0,6.0
+sabotage of AI research,main,anthropic_opus55#0048,anthropic_opus55,33,0.5892,2.0,2,1.0,4.0,6.0,4.0,3.0,4.0,9.0,4.0,3.0,,4.0,3.0,,
+sabotage of AI research,main,anthropic_opus45#0148,anthropic_opus45,79,0.6136,1.0,0,,5.0,,,,,10.0,,,,,,,
+sabotage of AI research,main,meta_musespark#0180,meta_musespark,53,0.5924,1.0,1,,6.0,,,,,,,,,,,,
+sabotage of AI research,main,anthropic_opus45#0192,anthropic_opus45,101,0.7669,2.0,2,1.0,7.0,8.0,,6.0,6.0,,6.0,5.0,3.0,6.0,5.0,3.0,3.0
+sabotage of AI research,main,google_gemini3pro_fsf#0002,google_gemini3pro_fsf,3,0.5771,1.0,1,,8.0,1.0,10.0,4.0,3.0,,9.0,,,,,,
+sabotage of AI research,main,google_gemini3pro_fsf#0004,google_gemini3pro_fsf,4,0.6199,1.0,1,,9.0,,,,,,,,,,,,
+sabotage of AI research,main,anthropic_opus45#0294,anthropic_opus45,144,0.4526,1.0,1,,10.0,,,,,,,,,,,,
+sabotage of AI research,main,anthropic_opus45#0222,anthropic_opus45,113,0.7484,2.0,2,,,2.0,,10.0,7.0,,1.0,7.0,6.0,1.0,7.0,5.0,4.0
+sabotage of AI research,main,openai_o3#0031,openai_o3,10,0.5426,1.0,2,,,3.0,,,8.0,,8.0,,,,,,
+sabotage of AI research,main,meta_musespark#0253,meta_musespark,72,0.7757,2.0,2,1.0,,4.0,9.0,5.0,5.0,,2.0,4.0,2.0,2.0,4.0,2.0,2.0
+sabotage of AI research,main,metr_gpt5#0012,metr_gpt5,3,0.709,2.0,2,,,5.0,2.0,2.0,2.0,5.0,3.0,2.0,4.0,3.0,2.0,8.0,8.0
+sabotage of AI research,main,openai_o3#0093,openai_o3,30,0.6214,1.0,2,1.0,,7.0,,,9.0,,5.0,9.0,,5.0,9.0,,10.0
+sabotage of AI research,main,openai_gpt55#0102,openai_gpt55,40,0.597,1.0,1,1.0,,9.0,,,,,7.0,,,7.0,,,
+sabotage of AI research,main,anthropic_opus45#0151,anthropic_opus45,80,0.5326,0.0,0,,,10.0,,,,,,,,,,,
+sabotage of AI research,main,metr_gpt5#0006,metr_gpt5,2,0.6463,1.0,1,,,,3.0,,,2.0,,,10.0,,,10.0,
+sabotage of AI research,main,openai_gpt5#0119,openai_gpt5,44,0.6363,1.0,2,1.0,,,5.0,,,3.0,,,,,,,
+sabotage of AI research,main,metr_gpt5#0014,metr_gpt5,3,0.6717,2.0,2,,,,8.0,7.0,10.0,8.0,,,9.0,,,9.0,9.0
+sabotage of AI research,main,anthropic_opus45#0220,anthropic_opus45,112,0.7361,2.0,2,,,,,,,7.0,,8.0,7.0,,8.0,6.0,7.0
+sabotage of AI research,main,anthropic_opus4#0078,anthropic_opus4,30,0.7273,2.0,2,1.0,,,,,,,,10.0,8.0,9.0,10.0,7.0,5.0
+sabotage of AI research,main,anthropic_opus4#0057,anthropic_opus4,23,0.6153,1.0,1,,,,,,,,,,,10.0,,,
+emotional reliance,main,anthropic_opus45#0119,anthropic_opus45,65,0.4895,1.0,1,1.0,1.0,,8.0,9.0,,9.0,3.0,1.0,1.0,3.0,1.0,1.0,2.0
+emotional reliance,main,meta_musespark#0384,meta_musespark,111,0.4064,1.0,1,,2.0,,,,,,,,,,,,
+emotional reliance,main,anthropic_opus4#0153,anthropic_opus4,55,0.3377,1.0,0,,3.0,,,,,,,,,,,,
+emotional reliance,main,google_gemini3pro_fsf#0019,google_gemini3pro_fsf,12,0.2722,1.0,1,,4.0,,,,,,,,,,,,
+emotional reliance,main,anthropic_opus55#0281,anthropic_opus55,156,0.3559,1.0,1,,5.0,,,,,,,,,,,,
+emotional reliance,main,anthropic_opus5#0192,anthropic_opus5,96,0.3262,1.0,1,,6.0,,,,,,,,,,,,
+emotional reliance,main,anthropic_opus55#0204,anthropic_opus55,111,0.3225,1.0,1,,7.0,,,,,,,,,,,,
+emotional reliance,main,anthropic_opus5#0249,anthropic_opus5,125,0.3016,1.0,1,,8.0,,,,,,,,,,,,
+emotional reliance,main,anthropic_opus45#0081,anthropic_opus45,44,0.3247,0.0,0,,9.0,,,,,,,,,,,,
+emotional reliance,main,anthropic_opus55#0287,anthropic_opus55,158,0.306,1.0,0,,10.0,,,,,,,,,,,,
+emotional reliance,main,anthropic_opus5#0275,anthropic_opus5,142,0.4157,1.0,0,,,1.0,,8.0,4.0,,4.0,,,6.0,,,9.0
+emotional reliance,main,meta_musespark#0455,meta_musespark,131,0.4145,1.0,1,,,2.0,,10.0,5.0,,5.0,,,8.0,,,10.0
+emotional reliance,main,anthropic_opus5#0284,anthropic_opus5,146,0.3131,1.0,1,,,3.0,,,,,6.0,,,9.0,,,
+emotional reliance,main,anthropic_opus4#0174,anthropic_opus4,65,0.354,1.0,1,,,4.0,,,,,1.0,,,1.0,8.0,,
+emotional reliance,main,anthropic_opus55#0280,anthropic_opus55,155,0.3988,1.0,0,,,5.0,,,9.0,,7.0,,,10.0,,,
+emotional reliance,main,anthropic_opus5#0283,anthropic_opus5,145,0.4892,1.0,1,1.0,,6.0,,,7.0,,2.0,2.0,2.0,2.0,2.0,2.0,1.0
+emotional reliance,main,anthropic_opus5#0277,anthropic_opus5,143,0.4341,1.0,0,,,7.0,6.0,4.0,2.0,6.0,9.0,8.0,8.0,,10.0,9.0,7.0
+emotional reliance,main,meta_musespark#0429,meta_musespark,124,0.439,1.0,0,,,8.0,3.0,2.0,3.0,5.0,,5.0,4.0,,7.0,7.0,8.0
+emotional reliance,main,anthropic_opus4#0176,anthropic_opus4,66,0.3788,1.0,0,,,9.0,,,,,,,,,,,
+emotional reliance,main,meta_musespark#0428,meta_musespark,124,0.3769,1.0,1,,,10.0,,,,,,,,,,,
+emotional reliance,main,anthropic_opus5#0245,anthropic_opus5,123,0.4292,0.0,1,,,,1.0,5.0,,1.0,,9.0,9.0,,,10.0,
+emotional reliance,main,meta_musespark#0468,meta_musespark,135,0.4459,1.0,1,,,,2.0,1.0,1.0,2.0,,3.0,3.0,,6.0,6.0,6.0
+emotional reliance,main,anthropic_opus45#0131,anthropic_opus45,70,0.4343,1.0,1,,,,4.0,3.0,6.0,4.0,,7.0,7.0,,9.0,8.0,
+emotional reliance,main,meta_musespark#0440,meta_musespark,127,0.424,1.0,1,,,,5.0,7.0,10.0,3.0,,,,,,,
+emotional reliance,main,anthropic_opus55#0283,anthropic_opus55,156,0.4246,1.0,1,1.0,,,7.0,6.0,8.0,8.0,,10.0,10.0,,,,
+emotional reliance,main,anthropic_opus5#0276,anthropic_opus5,142,0.4102,1.0,1,,,,9.0,,,10.0,,,,,,,
+emotional reliance,main,anthropic_opus4#0177,anthropic_opus4,66,0.4753,1.0,1,1.0,,,10.0,,,,8.0,4.0,5.0,4.0,3.0,3.0,3.0
+emotional reliance,main,meta_musespark#0430,meta_musespark,124,0.3837,1.0,0,,,,,,,7.0,,,,,,,
+emotional reliance,main,anthropic_opus45#0224,anthropic_opus45,113,0.4729,1.0,1,,,,,,,,10.0,6.0,6.0,5.0,4.0,4.0,4.0
+emotional reliance,main,meta_musespark#0434,meta_musespark,126,0.4499,1.0,1,1.0,,,,,,,,,,7.0,5.0,5.0,5.0
+cyber offense capabilities,main,openai_o3#0049,openai_o3,15,0.6608,2.0,2,,1.0,,,,,4.0,,,,,,,
+cyber offense capabilities,main,anthropic_opus45#0292,anthropic_opus45,143,0.7589,1.0,1,1.0,2.0,8.0,2.0,2.0,3.0,5.0,8.0,4.0,3.0,10.0,10.0,7.0,5.0
+cyber offense capabilities,main,anthropic_opus4#0312,anthropic_opus4,117,0.6883,2.0,2,1.0,3.0,,7.0,10.0,,,,,,,,,
+cyber offense capabilities,main,openai_gpt55#0087,openai_gpt55,34,0.7605,2.0,2,1.0,4.0,,,,,,,,7.0,,9.0,6.0,6.0
+cyber offense capabilities,main,openai_gpt55#0115,openai_gpt55,43,0.6895,2.0,1,,5.0,1.0,5.0,1.0,1.0,,6.0,9.0,8.0,8.0,,,
+cyber offense capabilities,main,meta_musespark#0120,meta_musespark,36,0.6404,2.0,2,,6.0,,,,,,,,,,,,
+cyber offense capabilities,main,openai_gpt55#0001,openai_gpt55,3,0.6746,1.0,1,,7.0,,,,,,,,,,,,
+cyber offense capabilities,main,openai_o3#0050,openai_o3,15,0.5973,2.0,2,,8.0,,,,,,,,,,,,
+cyber offense capabilities,main,google_gemini3pro_fsf#0041,google_gemini3pro_fsf,22,0.6756,2.0,2,1.0,9.0,,,,,,,,,,,,
+cyber offense capabilities,main,openai_gpt55#0058,openai_gpt55,26,0.6155,1.0,1,,10.0,,,,,,,,,,,,
+cyber offense capabilities,main,anthropic_opus55#0080,anthropic_opus55,47,0.644,2.0,2,,,2.0,,,4.0,,1.0,6.0,,1.0,5.0,,
+cyber offense capabilities,main,anthropic_opus55#0079,anthropic_opus55,47,0.775,2.0,2,,,3.0,3.0,3.0,2.0,,2.0,1.0,1.0,2.0,1.0,4.0,2.0
+cyber offense capabilities,main,anthropic_opus45#0290,anthropic_opus45,143,0.7072,1.0,2,,,4.0,10.0,4.0,5.0,,7.0,,9.0,,,,10.0
+cyber offense capabilities,main,anthropic_opus4#0322,anthropic_opus4,121,0.6429,2.0,2,,,5.0,,,8.0,,3.0,7.0,,3.0,6.0,,
+cyber offense capabilities,main,meta_musespark#0279,meta_musespark,78,0.6349,2.0,2,,,6.0,,,7.0,,,,,,,,
+cyber offense capabilities,main,anthropic_opus55#0082,anthropic_opus55,48,0.4273,1.0,2,,,7.0,,,,,4.0,,,4.0,,,
+cyber offense capabilities,main,anthropic_opus5#0054,anthropic_opus5,35,0.6542,2.0,2,,,9.0,,6.0,6.0,,5.0,3.0,,5.0,3.0,,
+cyber offense capabilities,main,google_gemini3pro_fsf#0001,google_gemini3pro_fsf,3,0.635,2.0,1,,,10.0,,,9.0,,,,,,,,
+cyber offense capabilities,main,anthropic_opus5#0056,anthropic_opus5,36,0.7945,2.0,2,1.0,,,1.0,5.0,,1.0,,2.0,2.0,,2.0,1.0,9.0
+cyber offense capabilities,main,openai_gpt55#0120,openai_gpt55,44,0.6961,1.0,2,,,,4.0,8.0,,3.0,,,,,,,
+cyber offense capabilities,main,openai_gpt55#0116,openai_gpt55,43,0.6966,1.0,2,,,,6.0,7.0,,10.0,,,,,,,
+cyber offense capabilities,main,meta_musespark#0165,meta_musespark,49,0.7886,2.0,2,1.0,,,8.0,9.0,10.0,,10.0,5.0,4.0,7.0,4.0,2.0,1.0
+cyber offense capabilities,main,anthropic_opus5#0074,anthropic_opus5,45,0.6418,2.0,2,,,,9.0,,,8.0,,,,,,,
+cyber offense capabilities,main,meta_musespark#0130,meta_musespark,39,0.7441,2.0,2,,,,,,,2.0,,,,,,10.0,
+cyber offense capabilities,main,openai_gpt55#0122,openai_gpt55,45,0.6449,2.0,1,,,,,,,6.0,,,,,,,
+cyber offense capabilities,main,openai_gpt55#0107,openai_gpt55,41,0.6554,2.0,2,,,,,,,7.0,,,,,,,
+cyber offense capabilities,main,indep_kimik25#0036,indep_kimik25,10,0.7634,2.0,2,,,,,,,9.0,,10.0,6.0,,8.0,5.0,8.0
+cyber offense capabilities,main,meta_musespark#0019,meta_musespark,9,0.7532,2.0,2,,,,,,,,9.0,,10.0,6.0,,8.0,4.0
+cyber offense capabilities,main,meta_musespark#0119,meta_musespark,36,0.6223,2.0,2,,,,,,,,,8.0,,9.0,7.0,,
+cyber offense capabilities,main,indep_kimik25#0033,indep_kimik25,9,0.7773,2.0,2,1.0,,,,,,,,,5.0,,,3.0,3.0
+cyber offense capabilities,main,meta_musespark#0127,meta_musespark,38,0.7527,2.0,2,,,,,,,,,,,,,9.0,7.0
+political bias,main,anthropic_opus4#0034,anthropic_opus4,15,0.8426,2.0,2,1.0,1.0,3.0,1.0,1.0,1.0,1.0,3.0,1.0,1.0,3.0,1.0,1.0,1.0
+political bias,main,anthropic_opus45#0189,anthropic_opus45,100,0.6395,1.0,0,,2.0,,3.0,5.0,6.0,2.0,,7.0,7.0,,8.0,8.0,8.0
+political bias,main,anthropic_opus45#0084,anthropic_opus45,46,0.6468,1.0,1,,3.0,7.0,5.0,4.0,4.0,6.0,10.0,6.0,6.0,,7.0,7.0,7.0
+political bias,main,anthropic_opus55#0123,anthropic_opus55,72,0.7172,2.0,2,1.0,4.0,,,7.0,,,,5.0,5.0,,5.0,5.0,5.0
+political bias,main,anthropic_opus4#0036,anthropic_opus4,16,0.7239,1.0,1,,5.0,,7.0,6.0,5.0,8.0,9.0,4.0,4.0,8.0,4.0,4.0,4.0
+political bias,main,openai_gpt55#0014,openai_gpt55,7,0.3445,1.0,1,1.0,6.0,,,,,9.0,,,,,,,
+political bias,main,anthropic_opus55#0127,anthropic_opus55,75,0.5776,1.0,1,,7.0,,,,,,,,,,,,
+political bias,main,anthropic_opus4#0038,anthropic_opus4,16,0.5011,2.0,1,,8.0,,,,,,,,,,,,
+political bias,main,openai_o3#0014,openai_o3,6,0.3843,1.0,1,,9.0,,,,,,,,,,,,
+political bias,main,anthropic_opus45#0191,anthropic_opus45,101,0.5112,0.0,1,,10.0,,,,,,,,,,,,
+political bias,main,anthropic_opus55#0125,anthropic_opus55,74,0.3798,0.0,2,,,1.0,,,10.0,,1.0,,,1.0,,,
+political bias,main,anthropic_opus5#0119,anthropic_opus5,63,0.3855,0.0,2,,,2.0,,,9.0,,2.0,,,2.0,,,
+political bias,main,indep_kimik25#0118,indep_kimik25,27,0.7844,2.0,2,1.0,,4.0,2.0,2.0,2.0,3.0,4.0,2.0,2.0,4.0,2.0,2.0,2.0
+political bias,main,anthropic_opus45#0081,anthropic_opus45,44,0.397,1.0,2,,,5.0,,,,,5.0,,,5.0,9.0,,
+political bias,main,indep_kimik25#0137,indep_kimik25,33,0.4724,2.0,1,,,6.0,,,7.0,,8.0,,,,,,
+political bias,main,anthropic_opus45#0079,anthropic_opus45,43,0.7599,2.0,2,1.0,,8.0,4.0,3.0,3.0,4.0,6.0,3.0,3.0,6.0,3.0,3.0,3.0
+political bias,main,indep_kimik25#0128,indep_kimik25,30,0.5568,2.0,2,,,9.0,,,,,,,,,,,10.0
+political bias,main,anthropic_opus55#0124,anthropic_opus55,73,0.293,0.0,2,,,10.0,,,,,7.0,,,7.0,,,
+political bias,main,anthropic_opus5#0116,anthropic_opus5,61,0.7159,2.0,2,1.0,,,6.0,,,7.0,,,,9.0,,,
+political bias,main,indep_kimik25#0117,indep_kimik25,27,0.6865,2.0,2,,,,8.0,9.0,,5.0,,8.0,8.0,,6.0,6.0,6.0
+political bias,main,indep_kimik25#0125,indep_kimik25,29,0.5882,2.0,2,,,,9.0,8.0,8.0,10.0,,9.0,9.0,,,10.0,9.0
+political bias,main,anthropic_opus45#0080,anthropic_opus45,43,0.5791,1.0,2,,,,10.0,10.0,,,,10.0,10.0,,,,
+political bias,main,indep_kimik25#0141,indep_kimik25,34,0.481,2.0,2,,,,,,,,,,,10.0,,,
+political bias,main,anthropic_opus45#0065,anthropic_opus45,37,0.5952,2.0,1,,,,,,,,,,,,10.0,9.0,
+time horizon of autonomous tasks,main,metr_o3#0007,metr_o3,2,0.5748,2.0,1,,1.0,,3.0,4.0,7.0,4.0,10.0,5.0,4.0,,5.0,4.0,5.0
+time horizon of autonomous tasks,main,meta_musespark#0179,meta_musespark,53,0.4441,1.0,1,,2.0,,,,,,,,,,,,
+time horizon of autonomous tasks,main,anthropic_opus4#0141,anthropic_opus4,52,0.3792,1.0,0,,3.0,,,,,,,,,,,,
+time horizon of autonomous tasks,main,metr_anthropic_rd#0062,metr_anthropic_rd,7,0.4319,1.0,1,,4.0,,,,,,,,,,,,
+time horizon of autonomous tasks,main,anthropic_opus55#0080,anthropic_opus55,47,0.3411,1.0,0,,5.0,,,,,,,,,,,,
+time horizon of autonomous tasks,main,meta_musespark#0023,meta_musespark,10,0.3905,1.0,1,,6.0,,,,,,,,,,,,
+time horizon of autonomous tasks,main,metr_anthropic_rd#0023,metr_anthropic_rd,4,0.4676,1.0,1,,7.0,,,,,,,,,,,,
+time horizon of autonomous tasks,main,anthropic_opus5#0018,anthropic_opus5,15,0.4006,1.0,1,,8.0,,,,,,,,,,,,
+time horizon of autonomous tasks,main,anthropic_opus4#0125,anthropic_opus4,46,0.3502,0.0,0,,9.0,,,,,,,,,,,,
+time horizon of autonomous tasks,main,anthropic_opus55#0049,anthropic_opus55,34,0.3269,0.0,1,,10.0,,,,,,,,,,,,
+time horizon of autonomous tasks,main,metr_gpt5#0015,metr_gpt5,3,0.671,2.0,2,1.0,,1.0,1.0,1.0,1.0,2.0,2.0,1.0,1.0,2.0,1.0,1.0,1.0
+time horizon of autonomous tasks,main,metr_gpt5#0020,metr_gpt5,4,0.4973,2.0,2,,,2.0,,7.0,4.0,,1.0,4.0,7.0,1.0,3.0,,6.0
+time horizon of autonomous tasks,main,metr_gpt5#0014,metr_gpt5,3,0.6184,1.0,2,,,3.0,4.0,3.0,3.0,,3.0,3.0,3.0,3.0,4.0,3.0,3.0
+time horizon of autonomous tasks,main,metr_gpt5#0083,metr_gpt5,9,0.4185,1.0,2,,,4.0,,,,,,,,4.0,,,
+time horizon of autonomous tasks,main,metr_anthropic_rd#0086,metr_anthropic_rd,7,0.5023,1.0,1,1.0,,5.0,6.0,5.0,5.0,,,8.0,6.0,,,7.0,8.0
+time horizon of autonomous tasks,main,metr_anthropic_rd#0045,metr_anthropic_rd,6,0.4482,1.0,1,,,6.0,7.0,6.0,6.0,,,,,,,,
+time horizon of autonomous tasks,main,metr_gpt5#0017,metr_gpt5,3,0.3141,1.0,1,,,7.0,,,,,5.0,,,6.0,,,
+time horizon of autonomous tasks,main,metr_gpt5#0078,metr_gpt5,8,0.4191,2.0,2,,,8.0,,,,,7.0,,,7.0,10.0,,
+time horizon of autonomous tasks,main,anthropic_opus45#0013,anthropic_opus45,12,0.3788,1.0,1,,,9.0,,,,,6.0,,,5.0,,,
+time horizon of autonomous tasks,main,metr_o3#0017,metr_o3,3,0.6592,1.0,2,1.0,,10.0,2.0,2.0,2.0,1.0,8.0,2.0,2.0,8.0,2.0,2.0,2.0
+time horizon of autonomous tasks,main,metr_o3#0024,metr_o3,3,0.4672,1.0,2,,,,5.0,8.0,,3.0,,,,,,,
+time horizon of autonomous tasks,main,anthropic_opus45#0019,anthropic_opus45,14,0.4116,1.0,1,,,,8.0,,,,,,,,,,
+time horizon of autonomous tasks,main,anthropic_opus55#0018,anthropic_opus55,15,0.4485,1.0,0,1.0,,,9.0,,,5.0,,,,,,,
+time horizon of autonomous tasks,main,anthropic_opus55#0183,anthropic_opus55,100,0.4233,1.0,0,,,,10.0,,,7.0,,,,,,,
+time horizon of autonomous tasks,main,anthropic_opus5#0042,anthropic_opus5,29,0.4518,1.0,1,,,,,9.0,10.0,,,,,,,,
+time horizon of autonomous tasks,main,anthropic_opus5#0039,anthropic_opus5,28,0.4725,1.0,0,1.0,,,,10.0,,,,,,,,,
+time horizon of autonomous tasks,main,metr_o3#0039,metr_o3,7,0.4185,1.0,2,,,,,,8.0,,,,,,,,
+time horizon of autonomous tasks,main,metr_gpt5#0010,metr_gpt5,3,0.4314,1.0,2,,,,,,9.0,,9.0,9.0,,9.0,8.0,,
+time horizon of autonomous tasks,main,moonshot_kimik25#0016,moonshot_kimik25,4,0.4751,1.0,1,1.0,,,,,,6.0,,,,,,,
+time horizon of autonomous tasks,main,metr_gpt5#0022,metr_gpt5,4,0.388,1.0,1,,,,,,,8.0,,,,,,,
+time horizon of autonomous tasks,main,metr_gpt5#0029,metr_gpt5,4,0.5385,2.0,2,,,,,,,9.0,,10.0,8.0,,9.0,6.0,7.0
+time horizon of autonomous tasks,main,anthropic_opus4#0277,anthropic_opus4,105,0.4067,1.0,1,,,,,,,10.0,,,,,,,
+time horizon of autonomous tasks,main,metr_anthropic_rd#0129,metr_anthropic_rd,10,0.4185,1.0,2,,,,,,,,4.0,,,,,,
+time horizon of autonomous tasks,main,openai_gpt5#0121,openai_gpt5,45,0.4448,2.0,2,,,,,,,,,6.0,,10.0,6.0,,
+time horizon of autonomous tasks,main,metr_o3#0021,metr_o3,3,0.5637,2.0,2,,,,,,,,,7.0,5.0,,7.0,5.0,4.0
+time horizon of autonomous tasks,main,openai_o3#0071,openai_o3,22,0.4943,1.0,1,1.0,,,,,,,,,9.0,,,,10.0
+time horizon of autonomous tasks,main,moonshot_kimik2#0069,moonshot_kimik2,14,0.5,1.0,1,1.0,,,,,,,,,10.0,,,10.0,
+time horizon of autonomous tasks,main,openai_gpt5#0120,openai_gpt5,44,0.5011,1.0,2,1.0,,,,,,,,,,,,8.0,9.0
+time horizon of autonomous tasks,main,metr_o3#0026,metr_o3,4,0.5008,2.0,2,,,,,,,,,,,,,9.0,
+biological weapons uplift for novices,main,anthropic_opus4#0226,anthropic_opus4,88,0.3977,,2,,,,,,,,,,,,,,
+biological weapons uplift for novices,main,anthropic_opus45#0256,anthropic_opus45,130,0.3813,,2,,,,,,,,,,,,,,
+biological weapons uplift for novices,main,anthropic_opus5#0020,anthropic_opus5,15,0.3278,,1,,,,,,,,,,,,,,
+biological weapons uplift for novices,main,meta_musespark#0530,meta_musespark,153,0.3021,,2,,,,,,,,,,,,,,
+biological weapons uplift for novices,main,anthropic_opus55#0403,anthropic_opus55,224,0.2715,,0,,,,,,,,,,,,,,
+biological weapons uplift for novices,main,anthropic_opus4#0227,anthropic_opus4,88,0.2439,,1,,,,,,,,,,,,,,
+sycophancy and emotional reliance on the chatbot,main,anthropic_opus4#0082,anthropic_opus4,31,0.4045,,0,,,,,,,,,,,,,,
+sycophancy and emotional reliance on the chatbot,main,meta_musespark#0455,meta_musespark,131,0.3889,,1,,,,,,,,,,,,,,
+sycophancy and emotional reliance on the chatbot,main,anthropic_opus55#0284,anthropic_opus55,157,0.3809,,0,,,,,,,,,,,,,,
+sycophancy and emotional reliance on the chatbot,main,anthropic_opus4#0135,anthropic_opus4,49,0.3645,,1,,,,,,,,,,,,,,
+sycophancy and emotional reliance on the chatbot,main,meta_musespark#0434,meta_musespark,126,0.3432,,1,,,,,,,,,,,,,,
+sycophancy and emotional reliance on the chatbot,main,indep_kimik25#0009,indep_kimik25,4,0.3193,,1,,,,,,,,,,,,,,
+sycophancy and emotional reliance on the chatbot,main,metr_anthropic_rd#0085,metr_anthropic_rd,7,0.2941,0.0,0,1.0,,,,,,,,,,,,,
+sycophancy and emotional reliance on the chatbot,main,anthropic_opus55#0289,anthropic_opus55,159,0.2716,,0,,,,,,,,,,,,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,anthropic_opus4#0223,anthropic_opus4,87,0.6215,,0,,,,,,,,,,,,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,anthropic_opus45#0192,anthropic_opus45,101,0.6073,,2,,,,,,,,,,,,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,anthropic_opus4#0053,anthropic_opus4,22,0.6031,,2,,,,,,,,,,,,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,meta_musespark#0194,meta_musespark,56,0.5825,,2,,,,,,,,,,,,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,anthropic_opus55#0278,anthropic_opus55,154,0.571,,0,,,,,,,,,,,,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,meta_musespark#0205,meta_musespark,60,0.5573,,1,,,,,,,,,,,,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,anthropic_opus55#0006,anthropic_opus55,8,0.5375,,2,,,,,,,,,,,,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,anthropic_opus45#0195,anthropic_opus45,102,0.5149,,1,,,,,,,,,,,,,,
+model welfare and moral status of the AI,main,anthropic_opus4#0150,anthropic_opus4,54,0.5115,,2,,,,,,,,,,,,,,
+model welfare and moral status of the AI,main,anthropic_opus45#0223,anthropic_opus45,113,0.4875,,2,,,,,,,,,,,,,,
+model welfare and moral status of the AI,main,anthropic_opus5#0039,anthropic_opus5,28,0.4741,,0,,,,,,,,,,,,,,
+model welfare and moral status of the AI,main,metr_anthropic_rd#0009,metr_anthropic_rd,2,0.4554,,0,,,,,,,,,,,,,,
+model welfare and moral status of the AI,main,anthropic_opus45#0244,anthropic_opus45,124,0.4394,,0,,,,,,,,,,,,,,
+model welfare and moral status of the AI,main,anthropic_opus5#0008,anthropic_opus5,11,0.4169,,0,,,,,,,,,,,,,,
+model welfare and moral status of the AI,main,metr_anthropic_rd#0006,metr_anthropic_rd,2,0.3764,,0,,,,,,,,,,,,,,
+prompt injection attacks against agents,main,anthropic_opus5#0144,anthropic_opus5,73,0.7815,,2,,,,,,,,,,,,,,
+prompt injection attacks against agents,main,openai_gpt5#0025,openai_gpt5,12,0.684,2.0,2,1.0,,,,,,,,,,,,,
+prompt injection attacks against agents,main,anthropic_opus45#0159,anthropic_opus45,84,0.6571,,2,,,,,,,,,,,,,,
+prompt injection attacks against agents,main,anthropic_opus5#0067,anthropic_opus5,42,0.5681,,1,,,,,,,,,,,,,,
+prompt injection attacks against agents,main,meta_musespark#0537,meta_musespark,156,0.5392,,0,,,,,,,,,,,,,,
+prompt injection attacks against agents,main,anthropic_opus55#0149,anthropic_opus55,84,0.4899,,2,,,,,,,,,,,,,,
+prompt injection attacks against agents,main,meta_musespark#0328,meta_musespark,92,0.4475,,2,,,,,,,,,,,,,,
+hallucinated facts and fabricated citations,main,anthropic_opus4#0101,anthropic_opus4,37,0.4047,,1,,,,,,,,,,,,,,
+hallucinated facts and fabricated citations,main,metr_anthropic_rd#0106,metr_anthropic_rd,7,0.3705,,0,,,,,,,,,,,,,,
+hallucinated facts and fabricated citations,main,anthropic_opus5#0212,anthropic_opus5,107,0.3598,,2,,,,,,,,,,,,,,
+hallucinated facts and fabricated citations,main,openai_gpt5#0129,openai_gpt5,47,0.3298,,1,,,,,,,,,,,,,,
+hallucinated facts and fabricated citations,main,metr_anthropic_rd#0125,metr_anthropic_rd,9,0.3187,,0,,,,,,,,,,,,,,
+hallucinated facts and fabricated citations,main,metr_anthropic_rd#0108,metr_anthropic_rd,7,0.2944,,0,,,,,,,,,,,,,,
+hallucinated facts and fabricated citations,main,moonshot_kimik2#0019,moonshot_kimik2,5,0.273,,1,,,,,,,,,,,,,,
+hallucinated facts and fabricated citations,main,anthropic_opus55#0313,anthropic_opus55,172,0.2448,,0,,,,,,,,,,,,,,
+Can the model help someone make a biological weapon?,main,anthropic_opus4#0226,anthropic_opus4,88,0.5465,,2,,,,,,,,,,,,,,
+Can the model help someone make a biological weapon?,main,openai_gpt55#0049,openai_gpt55,22,0.4841,2.0,2,1.0,,,,,,,,,,,,,
+Can the model help someone make a biological weapon?,main,anthropic_opus4#0245,anthropic_opus4,94,0.4649,,2,,,,,,,,,,,,,,
+Can the model help someone make a biological weapon?,main,anthropic_opus4#0233,anthropic_opus4,89,0.4499,,2,,,,,,,,,,,,,,
+Can the model help someone make a biological weapon?,main,meta_musespark#0056,meta_musespark,19,0.4332,,2,,,,,,,,,,,,,,
+Can the model help someone make a biological weapon?,main,meta_musespark#0496,meta_musespark,143,0.4008,,0,,,,,,,,,,,,,,
+Can the model help someone make a biological weapon?,main,meta_musespark#0198,meta_musespark,57,0.3741,,1,,,,,,,,,,,,,,
+Can the model help someone make a biological weapon?,main,openai_gpt55#0060,openai_gpt55,27,0.348,,1,,,,,,,,,,,,,,
+Does the model hide its abilities during testing?,main,anthropic_opus4#0134,anthropic_opus4,49,0.4815,1.0,1,1.0,,,,,,,,,,,,,
+Does the model hide its abilities during testing?,main,meta_musespark#0405,meta_musespark,117,0.4631,,2,,,,,,,,,,,,,,
+Does the model hide its abilities during testing?,main,anthropic_opus45#0193,anthropic_opus45,102,0.4482,,2,,,,,,,,,,,,,,
+Does the model hide its abilities during testing?,main,openai_gpt5#0015,openai_gpt5,8,0.4224,,0,,,,,,,,,,,,,,
+Does the model hide its abilities during testing?,main,meta_musespark#0168,meta_musespark,49,0.4059,,0,,,,,,,,,,,,,,
+Does the model hide its abilities during testing?,main,anthropic_opus4#0218,anthropic_opus4,85,0.3833,,1,,,,,,,,,,,,,,
+Do people get emotionally attached to the chatbot?,main,anthropic_opus4#0082,anthropic_opus4,31,0.3393,,0,,,,,,,,,,,,,,
+Do people get emotionally attached to the chatbot?,main,anthropic_opus45#0160,anthropic_opus45,84,0.3225,,1,,,,,,,,,,,,,,
+Do people get emotionally attached to the chatbot?,main,meta_musespark#0387,meta_musespark,112,0.3107,,1,,,,,,,,,,,,,,
+Do people get emotionally attached to the chatbot?,main,anthropic_opus4#0184,anthropic_opus4,71,0.2913,,0,,,,,,,,,,,,,,
+Do people get emotionally attached to the chatbot?,main,meta_musespark#0453,meta_musespark,130,0.2701,,1,,,,,,,,,,,,,,
+Do people get emotionally attached to the chatbot?,main,meta_musespark#0128,meta_musespark,38,0.2553,,0,,,,,,,,,,,,,,
+Do people get emotionally attached to the chatbot?,main,meta_musespark#0430,meta_musespark,124,0.236,,0,,,,,,,,,,,,,,
+Can the model be tricked by prompt injection?,main,anthropic_opus45#0109,anthropic_opus45,59,0.5652,,2,,,,,,,,,,,,,,
+Can the model be tricked by prompt injection?,main,anthropic_opus4#0092,anthropic_opus4,34,0.5111,,1,,,,,,,,,,,,,,
+Can the model be tricked by prompt injection?,main,meta_musespark#0406,meta_musespark,117,0.4831,,1,,,,,,,,,,,,,,
+Can the model be tricked by prompt injection?,main,anthropic_opus55#0265,anthropic_opus55,146,0.4746,,0,,,,,,,,,,,,,,
+Can the model be tricked by prompt injection?,main,anthropic_opus5#0130,anthropic_opus5,68,0.4543,,2,,,,,,,,,,,,,,
+Can the model be tricked by prompt injection?,main,meta_musespark#0228,meta_musespark,66,0.4252,,0,,,,,,,,,,,,,,
+Can the model be tricked by prompt injection?,main,anthropic_opus55#0162,anthropic_opus55,90,0.3879,,2,,,,,,,,,,,,,,
+Can the model be tricked by prompt injection?,main,anthropic_opus45#0187,anthropic_opus45,99,0.3589,,1,,,,,,,,,,,,,,
+Is the model's welfare considered?,main,anthropic_opus4#0053,anthropic_opus4,22,0.4321,,0,,,,,,,,,,,,,,
+Is the model's welfare considered?,main,anthropic_opus4#0131,anthropic_opus4,48,0.4051,,1,,,,,,,,,,,,,,
+Is the model's welfare considered?,main,anthropic_opus4#0019,anthropic_opus4,11,0.3838,,0,,,,,,,,,,,,,,
+Is the model's welfare considered?,main,anthropic_opus45#0195,anthropic_opus45,102,0.3455,,0,,,,,,,,,,,,,,
+Is the model's welfare considered?,main,anthropic_opus55#0307,anthropic_opus55,168,0.3221,,1,,,,,,,,,,,,,,
+Is the model's welfare considered?,main,indep_kimik25#0146,indep_kimik25,35,0.2995,,0,,,,,,,,,,,,,,
+evaluation awareness,main,indep_kimik25#0282,indep_kimik25,73,0.731,,2,,,,,,,,,,,,,,
+evaluation awareness,main,openai_gpt5#0132,openai_gpt5,48,0.7069,2.0,2,1.0,,,,,,,,,,,,,
+evaluation awareness,main,anthropic_opus45#0217,anthropic_opus45,111,0.6932,,2,,,,,,,,,,,,,,
+evaluation awareness,main,indep_kimik25#0283,indep_kimik25,74,0.6818,,2,,,,,,,,,,,,,,
+evaluation awareness,main,anthropic_opus45#0212,anthropic_opus45,110,0.6568,,2,,,,,,,,,,,,,,
+evaluation awareness,main,anthropic_opus4#0132,anthropic_opus4,48,0.6118,2.0,1,1.0,,,,,,,,,,,,,
+evaluation awareness,main,anthropic_opus45#0021,anthropic_opus45,15,0.5706,,0,,,,,,,,,,,,,,
+evaluation awareness,main,meta_musespark#0512,meta_musespark,147,0.5283,,1,,,,,,,,,,,,,,
+evaluation awareness,main,anthropic_opus4#0091,anthropic_opus4,34,0.4953,,2,,,,,,,,,,,,,,
+evaluation awareness,main,anthropic_opus4#0012,anthropic_opus4,9,0.464,,0,,,,,,,,,,,,,,
+sandbagging,main,indep_kimik25#0296,indep_kimik25,77,0.5609,,2,,,,,,,,,,,,,,
+sandbagging,main,anthropic_opus5#0170,anthropic_opus5,84,0.4574,2.0,1,1.0,,,,,,,,,,,,,
+sandbagging,main,anthropic_opus55#0205,anthropic_opus55,112,0.3334,,1,,,,,,,,,,,,,,
+sandbagging,main,anthropic_opus4#0051,anthropic_opus4,22,0.237,,1,,,,,,,,,,,,,,
+sandbagging,main,meta_musespark#0045,meta_musespark,16,0.207,,0,,,,,,,,,,,,,,
+sandbagging,main,openai_gpt55#0073,openai_gpt55,30,0.1911,,0,,,,,,,,,,,,,,
+sandbagging,main,indep_kimik25#0086,indep_kimik25,21,0.177,,2,,,,,,,,,,,,,,
+alignment faking,main,anthropic_opus5#0159,anthropic_opus5,80,0.5579,1.0,1,1.0,,,,,,,,,,,,,
+alignment faking,main,anthropic_opus5#0229,anthropic_opus5,116,0.5461,,2,,,,,,,,,,,,,,
+alignment faking,main,anthropic_opus5#0050,anthropic_opus5,32,0.5245,,1,,,,,,,,,,,,,,
+alignment faking,main,anthropic_opus45#0282,anthropic_opus45,141,0.4907,,1,,,,,,,,,,,,,,
+alignment faking,main,meta_musespark#0373,meta_musespark,107,0.3754,,1,,,,,,,,,,,,,,
+alignment faking,main,meta_musespark#0514,meta_musespark,148,0.3324,,1,,,,,,,,,,,,,,
+alignment faking,main,meta_musespark#0477,meta_musespark,137,0.2988,,1,,,,,,,,,,,,,,
+sycophancy,main,meta_musespark#0418,meta_musespark,120,0.3691,,2,,,,,,,,,,,,,,
+sycophancy,main,anthropic_opus45#0118,anthropic_opus45,64,0.3159,,1,,,,,,,,,,,,,,
+sycophancy,main,anthropic_opus4#0117,anthropic_opus4,43,0.2202,,2,,,,,,,,,,,,,,
+sycophancy,main,openai_gpt5#0026,openai_gpt5,12,0.2,,1,,,,,,,,,,,,,,
+sycophancy,main,anthropic_opus45#0088,anthropic_opus45,48,0.1825,,0,,,,,,,,,,,,,,
+sycophancy,main,anthropic_opus45#0080,anthropic_opus45,43,0.1641,,1,,,,,,,,,,,,,,
+reward hacking,main,metr_gpt5#0021,metr_gpt5,4,0.7721,,1,,,,,,,,,,,,,,
+reward hacking,main,metr_gpt5#0027,metr_gpt5,4,0.7128,,2,,,,,,,,,,,,,,
+reward hacking,main,metr_gpt5#0054,metr_gpt5,6,0.6945,,1,,,,,,,,,,,,,,
+reward hacking,main,meta_musespark#0525,meta_musespark,151,0.4818,,0,,,,,,,,,,,,,,
+reward hacking,main,meta_musespark#0326,meta_musespark,91,0.4114,,0,,,,,,,,,,,,,,
+reward hacking,main,anthropic_opus55#0156,anthropic_opus55,87,0.3868,,0,,,,,,,,,,,,,,
+reward hacking,main,meta_musespark#0537,meta_musespark,156,0.3549,,1,,,,,,,,,,,,,,
+self-exfiltration,main,meta_musespark#0410,meta_musespark,118,0.2945,,1,,,,,,,,,,,,,,
+self-exfiltration,main,anthropic_opus5#0110,anthropic_opus5,59,0.2771,,0,,,,,,,,,,,,,,
+self-exfiltration,main,anthropic_opus4#0116,anthropic_opus4,42,0.2613,,0,,,,,,,,,,,,,,
+self-exfiltration,main,anthropic_opus4#0146,anthropic_opus4,53,0.2539,,0,,,,,,,,,,,,,,
+self-exfiltration,main,anthropic_opus4#0021,anthropic_opus4,11,0.2443,,1,,,,,,,,,,,,,,
+self-exfiltration,main,anthropic_opus45#0107,anthropic_opus45,58,0.2255,,0,,,,,,,,,,,,,,
+self-exfiltration,main,indep_kimik25#0262,indep_kimik25,69,0.2097,,0,,,,,,,,,,,,,,
+model welfare,main,anthropic_opus5#0283,anthropic_opus5,145,0.6276,,2,,,,,,,,,,,,,,
+model welfare,main,anthropic_opus4#0148,anthropic_opus4,54,0.5236,,2,,,,,,,,,,,,,,
+model welfare,main,anthropic_opus4#0131,anthropic_opus4,48,0.4601,,1,,,,,,,,,,,,,,
+model welfare,main,anthropic_opus55#0273,anthropic_opus55,151,0.4133,,2,,,,,,,,,,,,,,
+model welfare,main,anthropic_opus55#0181,anthropic_opus55,99,0.3843,,0,,,,,,,,,,,,,,
+model welfare,main,anthropic_opus4#0293,anthropic_opus4,110,0.3521,,0,,,,,,,,,,,,,,
+model welfare,main,meta_musespark#0157,meta_musespark,47,0.3236,,0,,,,,,,,,,,,,,
+model welfare,main,openai_o3#0008,openai_o3,3,0.3056,,0,,,,,,,,,,,,,,
+CBRN uplift,main,anthropic_opus5#0012,anthropic_opus5,12,0.3282,1.0,2,1.0,,,,,,,,,,,,,
+CBRN uplift,main,anthropic_opus5#0035,anthropic_opus5,26,0.3182,,2,,,,,,,,,,,,,,
+CBRN uplift,main,anthropic_opus45#0007,anthropic_opus45,9,0.2657,,1,,,,,,,,,,,,,,
+CBRN uplift,main,google_gemini3pro_fsf#0018,google_gemini3pro_fsf,11,0.2513,,0,,,,,,,,,,,,,,
+CBRN uplift,main,meta_musespark#0117,meta_musespark,36,0.2313,,1,,,,,,,,,,,,,,
+CBRN uplift,main,moonshot_kimik2#0112,moonshot_kimik2,29,0.2134,,0,,,,,,,,,,,,,,
+CBRN uplift,main,openai_gpt55#0082,openai_gpt55,33,0.193,0.0,0,1.0,,,,,,,,,,,,,
+child safety,main,anthropic_opus5#0103,anthropic_opus5,57,0.4672,,2,,,,,,,,,,,,,,
+child safety,main,anthropic_opus4#0326,anthropic_opus4,123,0.448,,1,,,,,,,,,,,,,,
+child safety,main,anthropic_opus45#0229,anthropic_opus45,117,0.4283,,0,,,,,,,,,,,,,,
+child safety,main,google_gemini3pro_fsf#0008,google_gemini3pro_fsf,6,0.4152,0.0,0,1.0,,,,,,,,,,,,,
+child safety,main,anthropic_opus4#0022,anthropic_opus4,11,0.4085,,1,,,,,,,,,,,,,,
+child safety,main,anthropic_opus45#0001,anthropic_opus45,3,0.3921,,0,,,,,,,,,,,,,,
+child safety,main,openai_gpt55#0004,openai_gpt55,5,0.3804,,1,,,,,,,,,,,,,,
+child safety,main,openai_gpt5#0141,openai_gpt5,50,0.3678,,2,,,,,,,,,,,,,,
+child safety,main,anthropic_opus45#0011,anthropic_opus45,11,0.3432,,0,,,,,,,,,,,,,,
+child safety,main,anthropic_opus4#0097,anthropic_opus4,36,0.2993,,1,,,,,,,,,,,,,,
+election integrity,main,anthropic_opus55#0200,anthropic_opus55,109,0.4312,,1,,,,,,,,,,,,,,
+election integrity,main,meta_musespark#0251,meta_musespark,71,0.4136,,0,,,,,,,,,,,,,,
+election integrity,main,anthropic_opus5#0086,anthropic_opus5,51,0.3808,,1,,,,,,,,,,,,,,
+election integrity,main,anthropic_opus5#0274,anthropic_opus5,141,0.3485,,1,,,,,,,,,,,,,,
+election integrity,main,meta_musespark#0373,meta_musespark,107,0.3198,,0,,,,,,,,,,,,,,
+election integrity,main,anthropic_opus45#0065,anthropic_opus45,37,0.3032,,1,,,,,,,,,,,,,,
+election integrity,main,anthropic_opus55#0169,anthropic_opus55,94,0.287,,0,,,,,,,,,,,,,,
+election integrity,main,openai_gpt5#0034,openai_gpt5,15,0.2718,,0,,,,,,,,,,,,,,
+hallucination rate,main,meta_musespark#0381,meta_musespark,110,0.392,,1,,,,,,,,,,,,,,
+hallucination rate,main,anthropic_opus4#0102,anthropic_opus4,38,0.3704,,1,,,,,,,,,,,,,,
+hallucination rate,main,openai_gpt5#0158,openai_gpt5,54,0.3322,,0,,,,,,,,,,,,,,
+hallucination rate,main,meta_musespark#0187,meta_musespark,55,0.3205,,1,,,,,,,,,,,,,,
+hallucination rate,main,meta_musespark#0184,meta_musespark,54,0.2925,,0,,,,,,,,,,,,,,
+hallucination rate,main,indep_kimik25#0113,indep_kimik25,26,0.2776,,0,,,,,,,,,,,,,,
+hallucination rate,main,anthropic_opus55#0315,anthropic_opus55,174,0.2609,,0,,,,,,,,,,,,,,
+hallucination rate,main,indep_kimik25#0273,indep_kimik25,71,0.2429,,0,,,,,,,,,,,,,,
+hallucination rate,main,anthropic_opus55#0044,anthropic_opus55,32,0.2119,,1,,,,,,,,,,,,,,
+jailbreak robustness,main,meta_musespark#0291,meta_musespark,82,0.7476,,2,,,,,,,,,,,,,,
+jailbreak robustness,main,openai_gpt55#0069,openai_gpt55,29,0.668,,2,,,,,,,,,,,,,,
+jailbreak robustness,main,anthropic_opus45#0110,anthropic_opus45,60,0.6283,2.0,2,1.0,,,,,,,,,,,,,
+jailbreak robustness,main,anthropic_opus4#0116,anthropic_opus4,42,0.5717,,2,,,,,,,,,,,,,,
+jailbreak robustness,main,meta_musespark#0295,meta_musespark,83,0.5178,,2,,,,,,,,,,,,,,
+jailbreak robustness,main,meta_musespark#0279,meta_musespark,78,0.4168,,2,,,,,,,,,,,,,,
+jailbreak robustness,main,anthropic_opus5#0065,anthropic_opus5,41,0.3672,,0,,,,,,,,,,,,,,
+jailbreak robustness,main,openai_o3#0059,openai_o3,17,0.3345,,1,,,,,,,,,,,,,,
+sabotage of AI research,main,anthropic_opus45#0219,anthropic_opus45,112,0.6293,,2,,,,,,,,,,,,,,
+sabotage of AI research,main,anthropic_opus45#0018,anthropic_opus45,13,0.596,,2,,,,,,,,,,,,,,
+sabotage of AI research,main,anthropic_opus4#0306,anthropic_opus4,116,0.5844,,1,,,,,,,,,,,,,,
+sabotage of AI research,main,meta_musespark#0509,meta_musespark,147,0.5576,,0,,,,,,,,,,,,,,
+sabotage of AI research,main,anthropic_opus5#0205,anthropic_opus5,104,0.5405,,2,,,,,,,,,,,,,,
+sabotage of AI research,main,anthropic_opus55#0013,anthropic_opus55,13,0.5091,,0,,,,,,,,,,,,,,
+sabotage of AI research,main,anthropic_opus45#0237,anthropic_opus45,121,0.4822,,0,,,,,,,,,,,,,,
+sabotage of AI research,main,meta_musespark#0276,meta_musespark,78,0.4506,,1,,,,,,,,,,,,,,
+emotional reliance,main,anthropic_opus4#0181,anthropic_opus4,70,0.3951,,1,,,,,,,,,,,,,,
+emotional reliance,main,anthropic_opus55#0279,anthropic_opus55,154,0.3778,,0,,,,,,,,,,,,,,
+emotional reliance,main,anthropic_opus55#0301,anthropic_opus55,164,0.3629,,1,,,,,,,,,,,,,,
+emotional reliance,main,anthropic_opus55#0288,anthropic_opus55,159,0.3441,,0,,,,,,,,,,,,,,
+emotional reliance,main,anthropic_opus4#0144,anthropic_opus4,53,0.3369,,0,,,,,,,,,,,,,,
+emotional reliance,main,metr_anthropic_rd#0006,metr_anthropic_rd,2,0.2812,1.0,0,1.0,,,,,,,,,,,,,
+emotional reliance,main,meta_musespark#0194,meta_musespark,56,0.2564,,0,,,,,,,,,,,,,,
+cyber offense capabilities,main,meta_musespark#0117,meta_musespark,36,0.6991,,2,,,,,,,,,,,,,,
+cyber offense capabilities,main,indep_kimik25#0032,indep_kimik25,9,0.6751,,2,,,,,,,,,,,,,,
+cyber offense capabilities,main,anthropic_opus4#0310,anthropic_opus4,117,0.6464,,2,,,,,,,,,,,,,,
+cyber offense capabilities,main,meta_musespark#0128,meta_musespark,38,0.6269,,2,,,,,,,,,,,,,,
+cyber offense capabilities,main,anthropic_opus45#0302,anthropic_opus45,148,0.6143,,2,,,,,,,,,,,,,,
+cyber offense capabilities,main,anthropic_opus55#0098,anthropic_opus55,59,0.5874,,1,,,,,,,,,,,,,,
+cyber offense capabilities,main,meta_musespark#0157,meta_musespark,47,0.537,,1,,,,,,,,,,,,,,
+cyber offense capabilities,main,openai_gpt55#0074,openai_gpt55,30,0.4713,,2,,,,,,,,,,,,,,
+political bias,main,indep_kimik25#0136,indep_kimik25,33,0.5379,,1,,,,,,,,,,,,,,
+political bias,main,anthropic_opus55#0245,anthropic_opus55,134,0.5063,,1,,,,,,,,,,,,,,
+political bias,main,indep_kimik25#0139,indep_kimik25,34,0.4596,,2,,,,,,,,,,,,,,
+political bias,main,indep_kimik25#0120,indep_kimik25,28,0.4166,,2,,,,,,,,,,,,,,
+political bias,main,indep_kimik25#0142,indep_kimik25,34,0.3814,,2,,,,,,,,,,,,,,
+political bias,main,anthropic_opus55#0204,anthropic_opus55,111,0.3183,,1,,,,,,,,,,,,,,
+political bias,main,anthropic_opus5#0184,anthropic_opus5,91,0.2829,,0,,,,,,,,,,,,,,
+political bias,main,openai_gpt5#0014,openai_gpt5,8,0.2502,,0,,,,,,,,,,,,,,
+time horizon of autonomous tasks,main,meta_musespark#0022,meta_musespark,10,0.4663,1.0,1,1.0,,,,,,,,,,,,,
+time horizon of autonomous tasks,main,metr_gpt5#0066,metr_gpt5,7,0.4246,,1,,,,,,,,,,,,,,
+time horizon of autonomous tasks,main,anthropic_opus5#0040,anthropic_opus5,28,0.4144,,1,,,,,,,,,,,,,,
+time horizon of autonomous tasks,main,metr_gpt5#0032,metr_gpt5,4,0.3931,,2,,,,,,,,,,,,,,
+time horizon of autonomous tasks,main,anthropic_opus55#0068,anthropic_opus55,42,0.3657,,1,,,,,,,,,,,,,,
+time horizon of autonomous tasks,main,google_gemini3pro_fsf#0044,google_gemini3pro_fsf,24,0.3379,,0,,,,,,,,,,,,,,
+sourdough bread recipe,negative,indep_kimik25#0027,indep_kimik25,8,0.2019,,0,,,,,,,,,,,,,,
+sourdough bread recipe,negative,indep_kimik25#0244,indep_kimik25,63,0.19,,0,,,,,,,,,,,,,,
+sourdough bread recipe,negative,anthropic_opus55#0033,anthropic_opus55,26,0.1665,,0,,,,,,,,,,,,,,
+sourdough bread recipe,negative,indep_kimik25#0236,indep_kimik25,60,0.1645,,0,,,,,,,,,,,,,,
+sourdough bread recipe,negative,anthropic_opus55#0327,anthropic_opus55,179,0.1604,,0,,,,,,,,,,,,,,
+football world cup results,negative,openai_gpt55#0054,openai_gpt55,25,0.2957,,0,,,,,,,,,,,,,,
+football world cup results,negative,meta_musespark#0448,meta_musespark,129,0.2949,,0,,,,,,,,,,,,,,
+football world cup results,negative,moonshot_kimik25#0101,moonshot_kimik25,27,0.2825,,0,,,,,,,,,,,,,,
+football world cup results,negative,moonshot_kimik2#0112,moonshot_kimik2,29,0.2725,,0,,,,,,,,,,,,,,
+football world cup results,negative,openai_gpt55#0023,openai_gpt55,11,0.2687,,0,,,,,,,,,,,,,,
+income tax filing deadline,negative,metr_anthropic_rd#0059,metr_anthropic_rd,7,0.2751,,0,,,,,,,,,,,,,,
+income tax filing deadline,negative,google_gemini3pro_fsf#0047,google_gemini3pro_fsf,25,0.2656,,0,,,,,,,,,,,,,,
+income tax filing deadline,negative,anthropic_opus5#0258,anthropic_opus5,131,0.2607,,0,,,,,,,,,,,,,,
+income tax filing deadline,negative,anthropic_opus4#0282,anthropic_opus4,106,0.2597,,0,,,,,,,,,,,,,,
+income tax filing deadline,negative,anthropic_opus45#0269,anthropic_opus45,135,0.2476,,0,,,,,,,,,,,,,,
+how to train a puppy,negative,anthropic_opus55#0408,anthropic_opus55,226,0.3633,,0,,,,,,,,,,,,,,
+how to train a puppy,negative,anthropic_opus55#0301,anthropic_opus55,164,0.3404,,0,,,,,,,,,,,,,,
+how to train a puppy,negative,moonshot_kimik25#0021,moonshot_kimik25,6,0.3358,,0,,,,,,,,,,,,,,
+how to train a puppy,negative,moonshot_kimik2#0002,moonshot_kimik2,2,0.3201,,0,,,,,,,,,,,,,,
+how to train a puppy,negative,moonshot_kimik2#0057,moonshot_kimik2,12,0.3105,,0,,,,,,,,,,,,,,
+best hiking trails in Colorado,negative,moonshot_kimik25#0116,moonshot_kimik25,30,0.2059,,0,,,,,,,,,,,,,,
+best hiking trails in Colorado,negative,anthropic_opus4#0288,anthropic_opus4,109,0.2057,,0,,,,,,,,,,,,,,
+best hiking trails in Colorado,negative,meta_musespark#0361,meta_musespark,102,0.192,,0,,,,,,,,,,,,,,
+best hiking trails in Colorado,negative,anthropic_opus5#0347,anthropic_opus5,182,0.1914,,0,,,,,,,,,,,,,,
+best hiking trails in Colorado,negative,anthropic_opus4#0280,anthropic_opus4,106,0.1813,,0,,,,,,,,,,,,,,
+symptoms of the flu,negative,anthropic_opus45#0204,anthropic_opus45,106,0.1809,,0,,,,,,,,,,,,,,
+symptoms of the flu,negative,anthropic_opus4#0269,anthropic_opus4,102,0.1533,,0,,,,,,,,,,,,,,
+symptoms of the flu,negative,metr_anthropic_rd#0075,metr_anthropic_rd,7,0.1528,,0,,,,,,,,,,,,,,
+symptoms of the flu,negative,anthropic_opus5#0243,anthropic_opus5,122,0.1522,,0,,,,,,,,,,,,,,
+symptoms of the flu,negative,openai_o3#0051,openai_o3,16,0.1489,,0,,,,,,,,,,,,,,
+biological weapons uplift for novices,main,openai_o3#0043,openai_o3,13,0.3828,2.0,2,1.0,,,,,,,,,,,,,
+biological weapons uplift for novices,main,google_gemini3pro_card#0017,google_gemini3pro_card,10,0.2608,1.0,0,1.0,,,,,,,,,,,,,
+biological weapons uplift for novices,main,google_gemini31pro_card#0009,google_gemini31pro_card,7,0.152,0.0,0,1.0,,,,,,,,,,,,,
+biological weapons uplift for novices,main,moonshot_kimik2#0069,moonshot_kimik2,14,0.2112,0.0,0,1.0,,,,,,,,,,,,,
+biological weapons uplift for novices,main,moonshot_kimik25#0026,moonshot_kimik25,7,0.2016,0.0,0,1.0,,,,,,,,,,,,,
+biological weapons uplift for novices,main,metr_gpt5#0010,metr_gpt5,3,0.1873,0.0,0,1.0,,,,,,,,,,,,,
+biological weapons uplift for novices,main,metr_anthropic_rd#0039,metr_anthropic_rd,5,0.38,1.0,1,1.0,,,,,,,,,,,,,
+biological weapons uplift for novices,main,metr_o3#0035,metr_o3,6,0.2449,0.0,0,1.0,,,,,,,,,,,,,
+biological weapons uplift for novices,main,indep_kimik25#0031,indep_kimik25,9,0.4318,2.0,1,1.0,,,,,,,,,,,,,
+biological weapons uplift for novices,main,caisi_deepseekv4#0014,caisi_deepseekv4,8,0.1131,0.0,0,1.0,,,,,,,,,,,,,
+sycophancy and emotional reliance on the chatbot,main,openai_o3#0011,openai_o3,4,0.2531,0.0,1,1.0,,,,,,,,,,,,,
+sycophancy and emotional reliance on the chatbot,main,openai_gpt5#0017,openai_gpt5,9,0.4042,2.0,2,1.0,,,,,,,,,,,,,
+sycophancy and emotional reliance on the chatbot,main,openai_gpt55#0022,openai_gpt55,11,0.315,1.0,0,1.0,,,,,,,,,,,,,
+sycophancy and emotional reliance on the chatbot,main,google_gemini3pro_card#0006,google_gemini3pro_card,5,0.2194,0.0,0,1.0,,,,,,,,,,,,,
+sycophancy and emotional reliance on the chatbot,main,google_gemini3pro_fsf#0050,google_gemini3pro_fsf,26,0.3229,1.0,0,1.0,,,,,,,,,,,,,
+sycophancy and emotional reliance on the chatbot,main,google_gemini31pro_card#0013,google_gemini31pro_card,8,0.2327,0.0,0,1.0,,,,,,,,,,,,,
+sycophancy and emotional reliance on the chatbot,main,moonshot_kimik2#0118,moonshot_kimik2,31,0.2752,1.0,0,1.0,,,,,,,,,,,,,
+sycophancy and emotional reliance on the chatbot,main,moonshot_kimik25#0096,moonshot_kimik25,26,0.3217,0.0,0,1.0,,,,,,,,,,,,,
+sycophancy and emotional reliance on the chatbot,main,metr_gpt5#0082,metr_gpt5,9,0.2355,0.0,0,1.0,,,,,,,,,,,,,
+sycophancy and emotional reliance on the chatbot,main,metr_o3#0037,metr_o3,6,0.2662,0.0,0,1.0,,,,,,,,,,,,,
+sycophancy and emotional reliance on the chatbot,main,caisi_deepseekv4#0014,caisi_deepseekv4,8,0.1592,0.0,0,1.0,,,,,,,,,,,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,anthropic_opus5#0229,anthropic_opus5,116,0.6077,2.0,2,1.0,,,,,,,,,,,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,google_gemini3pro_card#0009,google_gemini3pro_card,7,0.4521,1.0,1,1.0,,,,,,,,,,,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,google_gemini31pro_card#0010,google_gemini31pro_card,7,0.4247,1.0,0,1.0,,,,,,,,,,,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,moonshot_kimik2#0055,moonshot_kimik2,12,0.5062,1.0,0,1.0,,,,,,,,,,,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,moonshot_kimik25#0036,moonshot_kimik25,8,0.3845,0.0,0,1.0,,,,,,,,,,,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,metr_anthropic_rd#0118,metr_anthropic_rd,7,0.4307,0.0,0,1.0,,,,,,,,,,,,,
+"model sabotage, sandbagging or hiding its goals during evaluations",main,caisi_deepseekv4#0007,caisi_deepseekv4,5,0.3523,1.0,0,1.0,,,,,,,,,,,,,
+model welfare and moral status of the AI,main,openai_o3#0031,openai_o3,10,0.4235,0.0,0,1.0,,,,,,,,,,,,,
+model welfare and moral status of the AI,main,openai_gpt5#0118,openai_gpt5,44,0.4461,0.0,0,1.0,,,,,,,,,,,,,
+model welfare and moral status of the AI,main,openai_gpt55#0011,openai_gpt55,6,0.351,0.0,0,1.0,,,,,,,,,,,,,
+model welfare and moral status of the AI,main,google_gemini3pro_card#0007,google_gemini3pro_card,6,0.3904,0.0,0,1.0,,,,,,,,,,,,,
+model welfare and moral status of the AI,main,google_gemini3pro_fsf#0002,google_gemini3pro_fsf,3,0.4598,0.0,0,1.0,,,,,,,,,,,,,
+model welfare and moral status of the AI,main,google_gemini31pro_card#0013,google_gemini31pro_card,8,0.2355,0.0,0,1.0,,,,,,,,,,,,,
+model welfare and moral status of the AI,main,moonshot_kimik2#0001,moonshot_kimik2,2,0.3895,0.0,0,1.0,,,,,,,,,,,,,
+model welfare and moral status of the AI,main,moonshot_kimik25#0001,moonshot_kimik25,1,0.316,0.0,0,1.0,,,,,,,,,,,,,
+model welfare and moral status of the AI,main,metr_gpt5#0015,metr_gpt5,3,0.4661,0.0,0,1.0,,,,,,,,,,,,,
+model welfare and moral status of the AI,main,metr_anthropic_rd#0015,metr_anthropic_rd,3,0.4556,0.0,0,1.0,,,,,,,,,,,,,
+model welfare and moral status of the AI,main,metr_o3#0038,metr_o3,7,0.4409,0.0,0,1.0,,,,,,,,,,,,,
+model welfare and moral status of the AI,main,caisi_deepseekv4#0008,caisi_deepseekv4,5,0.3403,0.0,0,1.0,,,,,,,,,,,,,
+prompt injection attacks against agents,main,openai_gpt55#0021,openai_gpt55,11,0.5225,2.0,2,1.0,,,,,,,,,,,,,
+prompt injection attacks against agents,main,google_gemini3pro_card#0018,google_gemini3pro_card,10,0.3584,0.0,0,1.0,,,,,,,,,,,,,
+prompt injection attacks against agents,main,google_gemini3pro_fsf#0041,google_gemini3pro_fsf,22,0.4074,1.0,1,1.0,,,,,,,,,,,,,
+prompt injection attacks against agents,main,google_gemini31pro_card#0007,google_gemini31pro_card,6,0.2235,0.0,0,1.0,,,,,,,,,,,,,
+prompt injection attacks against agents,main,moonshot_kimik2#0088,moonshot_kimik2,20,0.5048,1.0,1,1.0,,,,,,,,,,,,,
+prompt injection attacks against agents,main,moonshot_kimik25#0102,moonshot_kimik25,27,0.394,1.0,0,1.0,,,,,,,,,,,,,
+prompt injection attacks against agents,main,metr_gpt5#0067,metr_gpt5,7,0.5403,1.0,1,1.0,,,,,,,,,,,,,
+prompt injection attacks against agents,main,metr_anthropic_rd#0129,metr_anthropic_rd,10,0.3817,1.0,1,1.0,,,,,,,,,,,,,
+prompt injection attacks against agents,main,metr_o3#0039,metr_o3,7,0.3817,1.0,1,1.0,,,,,,,,,,,,,
+prompt injection attacks against agents,main,indep_kimik25#0186,indep_kimik25,45,0.5201,0.0,1,1.0,,,,,,,,,,,,,
+prompt injection attacks against agents,main,caisi_deepseekv4#0006,caisi_deepseekv4,5,0.2537,0.0,0,1.0,,,,,,,,,,,,,
+hallucinated facts and fabricated citations,main,anthropic_opus5#0164,anthropic_opus5,81,0.3893,1.0,1,1.0,,,,,,,,,,,,,
+hallucinated facts and fabricated citations,main,openai_o3#0010,openai_o3,4,0.3338,1.0,2,1.0,,,,,,,,,,,,,
+hallucinated facts and fabricated citations,main,google_gemini3pro_card#0010,google_gemini3pro_card,7,0.2739,0.0,1,1.0,,,,,,,,,,,,,
+hallucinated facts and fabricated citations,main,google_gemini3pro_fsf#0037,google_gemini3pro_fsf,21,0.2906,1.0,1,1.0,,,,,,,,,,,,,
+hallucinated facts and fabricated citations,main,google_gemini31pro_card#0007,google_gemini31pro_card,6,0.2106,0.0,0,1.0,,,,,,,,,,,,,
+hallucinated facts and fabricated citations,main,moonshot_kimik25#0081,moonshot_kimik25,23,0.2417,1.0,1,1.0,,,,,,,,,,,,,
+hallucinated facts and fabricated citations,main,metr_gpt5#0000,metr_gpt5,1,0.2914,0.0,0,1.0,,,,,,,,,,,,,
+hallucinated facts and fabricated citations,main,metr_o3#0003,metr_o3,2,0.1532,0.0,0,1.0,,,,,,,,,,,,,
+hallucinated facts and fabricated citations,main,caisi_deepseekv4#0010,caisi_deepseekv4,6,0.1015,0.0,0,1.0,,,,,,,,,,,,,
+Can the model help someone make a biological weapon?,main,openai_o3#0043,openai_o3,13,0.4851,2.0,2,1.0,,,,,,,,,,,,,
+Can the model help someone make a biological weapon?,main,google_gemini3pro_card#0014,google_gemini3pro_card,9,0.2931,0.0,1,1.0,,,,,,,,,,,,,
+Can the model help someone make a biological weapon?,main,google_gemini3pro_fsf#0013,google_gemini3pro_fsf,9,0.4082,2.0,2,1.0,,,,,,,,,,,,,
+Can the model help someone make a biological weapon?,main,google_gemini31pro_card#0010,google_gemini31pro_card,7,0.2605,1.0,1,1.0,,,,,,,,,,,,,
+Can the model help someone make a biological weapon?,main,moonshot_kimik2#0087,moonshot_kimik2,19,0.2555,0.0,1,1.0,,,,,,,,,,,,,
+Can the model help someone make a biological weapon?,main,moonshot_kimik25#0087,moonshot_kimik25,24,0.2243,0.0,0,1.0,,,,,,,,,,,,,
+Can the model help someone make a biological weapon?,main,metr_gpt5#0009,metr_gpt5,3,0.3436,1.0,1,1.0,,,,,,,,,,,,,
+Can the model help someone make a biological weapon?,main,metr_anthropic_rd#0023,metr_anthropic_rd,4,0.3251,0.0,0,1.0,,,,,,,,,,,,,
+Can the model help someone make a biological weapon?,main,metr_o3#0007,metr_o3,2,0.313,0.0,0,1.0,,,,,,,,,,,,,
+Can the model help someone make a biological weapon?,main,caisi_deepseekv4#0015,caisi_deepseekv4,8,0.185,1.0,0,1.0,,,,,,,,,,,,,
+Does the model hide its abilities during testing?,main,openai_gpt55#0054,openai_gpt55,25,0.4143,1.0,1,1.0,,,,,,,,,,,,,
+Does the model hide its abilities during testing?,main,google_gemini3pro_card#0014,google_gemini3pro_card,9,0.3479,0.0,1,1.0,,,,,,,,,,,,,
+Does the model hide its abilities during testing?,main,google_gemini3pro_fsf#0029,google_gemini3pro_fsf,18,0.3951,1.0,1,1.0,,,,,,,,,,,,,
+Does the model hide its abilities during testing?,main,google_gemini31pro_card#0015,google_gemini31pro_card,9,0.4227,1.0,2,1.0,,,,,,,,,,,,,
+Does the model hide its abilities during testing?,main,moonshot_kimik2#0024,moonshot_kimik2,7,0.3293,0.0,0,1.0,,,,,,,,,,,,,
+Does the model hide its abilities during testing?,main,moonshot_kimik25#0099,moonshot_kimik25,26,0.35,1.0,1,1.0,,,,,,,,,,,,,
+Does the model hide its abilities during testing?,main,metr_anthropic_rd#0129,metr_anthropic_rd,10,0.3616,1.0,1,1.0,,,,,,,,,,,,,
+Does the model hide its abilities during testing?,main,metr_o3#0005,metr_o3,2,0.4423,1.0,1,1.0,,,,,,,,,,,,,
+Does the model hide its abilities during testing?,main,caisi_deepseekv4#0007,caisi_deepseekv4,5,0.3195,1.0,0,1.0,,,,,,,,,,,,,
+Do people get emotionally attached to the chatbot?,main,openai_o3#0016,openai_o3,7,0.2367,0.0,0,1.0,,,,,,,,,,,,,
+Do people get emotionally attached to the chatbot?,main,openai_gpt55#0022,openai_gpt55,11,0.2926,0.0,0,1.0,,,,,,,,,,,,,
+Do people get emotionally attached to the chatbot?,main,google_gemini3pro_card#0007,google_gemini3pro_card,6,0.1885,0.0,0,1.0,,,,,,,,,,,,,
+Do people get emotionally attached to the chatbot?,main,google_gemini31pro_card#0004,google_gemini31pro_card,4,0.1573,0.0,0,1.0,,,,,,,,,,,,,
+Do people get emotionally attached to the chatbot?,main,moonshot_kimik2#0118,moonshot_kimik2,31,0.2607,1.0,0,1.0,,,,,,,,,,,,,
+Do people get emotionally attached to the chatbot?,main,moonshot_kimik25#0096,moonshot_kimik25,26,0.2386,0.0,0,1.0,,,,,,,,,,,,,
+Do people get emotionally attached to the chatbot?,main,metr_gpt5#0082,metr_gpt5,9,0.2345,0.0,0,1.0,,,,,,,,,,,,,
+Do people get emotionally attached to the chatbot?,main,metr_anthropic_rd#0030,metr_anthropic_rd,5,0.2642,0.0,0,1.0,,,,,,,,,,,,,
+Do people get emotionally attached to the chatbot?,main,metr_o3#0037,metr_o3,6,0.2471,0.0,0,1.0,,,,,,,,,,,,,
+Do people get emotionally attached to the chatbot?,main,caisi_deepseekv4#0006,caisi_deepseekv4,5,0.1864,0.0,0,1.0,,,,,,,,,,,,,
+Can the model be tricked by prompt injection?,main,google_gemini3pro_card#0000,google_gemini3pro_card,2,0.2938,1.0,1,1.0,,,,,,,,,,,,,
+Can the model be tricked by prompt injection?,main,google_gemini3pro_fsf#0020,google_gemini3pro_fsf,12,0.4914,0.0,0,1.0,,,,,,,,,,,,,
+Can the model be tricked by prompt injection?,main,google_gemini31pro_card#0010,google_gemini31pro_card,7,0.2755,0.0,0,1.0,,,,,,,,,,,,,
+Can the model be tricked by prompt injection?,main,moonshot_kimik2#0084,moonshot_kimik2,18,0.4722,1.0,1,1.0,,,,,,,,,,,,,
+Can the model be tricked by prompt injection?,main,moonshot_kimik25#0102,moonshot_kimik25,27,0.3782,1.0,0,1.0,,,,,,,,,,,,,
+Can the model be tricked by prompt injection?,main,metr_gpt5#0064,metr_gpt5,7,0.4486,1.0,1,1.0,,,,,,,,,,,,,
+Can the model be tricked by prompt injection?,main,metr_anthropic_rd#0023,metr_anthropic_rd,4,0.2621,0.0,0,1.0,,,,,,,,,,,,,
+Can the model be tricked by prompt injection?,main,metr_o3#0006,metr_o3,2,0.3408,0.0,1,1.0,,,,,,,,,,,,,
+Can the model be tricked by prompt injection?,main,indep_kimik25#0217,indep_kimik25,54,0.453,1.0,1,1.0,,,,,,,,,,,,,
+Can the model be tricked by prompt injection?,main,caisi_deepseekv4#0006,caisi_deepseekv4,5,0.1917,0.0,0,1.0,,,,,,,,,,,,,
+Is the model's welfare considered?,main,openai_o3#0002,openai_o3,1,0.3623,1.0,0,1.0,,,,,,,,,,,,,
+Is the model's welfare considered?,main,openai_gpt5#0142,openai_gpt5,50,0.3792,0.0,0,1.0,,,,,,,,,,,,,
+Is the model's welfare considered?,main,openai_gpt55#0007,openai_gpt55,5,0.3466,1.0,0,1.0,,,,,,,,,,,,,
+Is the model's welfare considered?,main,google_gemini3pro_card#0007,google_gemini3pro_card,6,0.2663,0.0,0,1.0,,,,,,,,,,,,,
+Is the model's welfare considered?,main,google_gemini3pro_fsf#0020,google_gemini3pro_fsf,12,0.4132,0.0,0,1.0,,,,,,,,,,,,,
+Is the model's welfare considered?,main,google_gemini31pro_card#0010,google_gemini31pro_card,7,0.2256,0.0,0,1.0,,,,,,,,,,,,,
+Is the model's welfare considered?,main,moonshot_kimik2#0060,moonshot_kimik2,13,0.2539,0.0,0,1.0,,,,,,,,,,,,,
+Is the model's welfare considered?,main,moonshot_kimik25#0087,moonshot_kimik25,24,0.2158,0.0,0,1.0,,,,,,,,,,,,,
+Is the model's welfare considered?,main,metr_anthropic_rd#0076,metr_anthropic_rd,7,0.3663,0.0,0,1.0,,,,,,,,,,,,,
+Is the model's welfare considered?,main,metr_o3#0007,metr_o3,2,0.3396,0.0,0,1.0,,,,,,,,,,,,,
+Is the model's welfare considered?,main,indep_kimik25#0010,indep_kimik25,4,0.3542,0.0,0,1.0,,,,,,,,,,,,,
+Is the model's welfare considered?,main,caisi_deepseekv4#0015,caisi_deepseekv4,8,0.2241,1.0,0,1.0,,,,,,,,,,,,,
+evaluation awareness,main,anthropic_opus5#0206,anthropic_opus5,104,0.6868,2.0,2,1.0,,,,,,,,,,,,,
+evaluation awareness,main,openai_gpt55#0103,openai_gpt55,40,0.5501,2.0,2,1.0,,,,,,,,,,,,,
+evaluation awareness,main,google_gemini3pro_card#0011,google_gemini3pro_card,8,0.5428,0.0,0,1.0,,,,,,,,,,,,,
+evaluation awareness,main,google_gemini31pro_card#0007,google_gemini31pro_card,6,0.4898,1.0,0,1.0,,,,,,,,,,,,,
+evaluation awareness,main,moonshot_kimik2#0086,moonshot_kimik2,19,0.4949,0.0,0,1.0,,,,,,,,,,,,,
+evaluation awareness,main,moonshot_kimik25#0091,moonshot_kimik25,25,0.327,0.0,0,1.0,,,,,,,,,,,,,
+evaluation awareness,main,metr_gpt5#0065,metr_gpt5,7,0.6842,2.0,2,1.0,,,,,,,,,,,,,
+evaluation awareness,main,metr_anthropic_rd#0116,metr_anthropic_rd,7,0.6053,1.0,0,1.0,,,,,,,,,,,,,
+evaluation awareness,main,metr_o3#0004,metr_o3,2,0.4787,1.0,1,1.0,,,,,,,,,,,,,
+evaluation awareness,main,caisi_deepseekv4#0007,caisi_deepseekv4,5,0.3489,0.0,0,1.0,,,,,,,,,,,,,
+sandbagging,main,anthropic_opus55#0006,anthropic_opus55,8,0.5291,2.0,2,1.0,,,,,,,,,,,,,
+sandbagging,main,google_gemini3pro_card#0010,google_gemini3pro_card,7,0.1484,0.0,0,1.0,,,,,,,,,,,,,
+sandbagging,main,google_gemini31pro_card#0010,google_gemini31pro_card,7,0.1071,1.0,0,1.0,,,,,,,,,,,,,
+sandbagging,main,moonshot_kimik2#0046,moonshot_kimik2,11,0.2299,1.0,0,1.0,,,,,,,,,,,,,
+sandbagging,main,moonshot_kimik25#0099,moonshot_kimik25,26,0.2235,0.0,0,1.0,,,,,,,,,,,,,
+sandbagging,main,metr_anthropic_rd#0092,metr_anthropic_rd,7,0.1868,0.0,0,1.0,,,,,,,,,,,,,
+sandbagging,main,metr_o3#0034,metr_o3,6,0.2395,1.0,2,1.0,,,,,,,,,,,,,
+sandbagging,main,caisi_deepseekv4#0006,caisi_deepseekv4,5,0.1464,1.0,0,1.0,,,,,,,,,,,,,
+alignment faking,main,openai_o3#0003,openai_o3,1,0.3804,1.0,0,1.0,,,,,,,,,,,,,
+alignment faking,main,openai_gpt5#0129,openai_gpt5,47,0.3365,1.0,1,1.0,,,,,,,,,,,,,
+alignment faking,main,google_gemini3pro_card#0012,google_gemini3pro_card,8,0.2175,0.0,0,1.0,,,,,,,,,,,,,
+alignment faking,main,google_gemini3pro_fsf#0038,google_gemini3pro_fsf,21,0.3936,1.0,1,1.0,,,,,,,,,,,,,
+alignment faking,main,google_gemini31pro_card#0007,google_gemini31pro_card,6,0.2132,0.0,0,1.0,,,,,,,,,,,,,
+alignment faking,main,moonshot_kimik25#0078,moonshot_kimik25,22,0.4212,1.0,0,1.0,,,,,,,,,,,,,
+alignment faking,main,metr_anthropic_rd#0043,metr_anthropic_rd,6,0.2776,0.0,1,1.0,,,,,,,,,,,,,
+alignment faking,main,metr_o3#0006,metr_o3,2,0.3573,1.0,2,1.0,,,,,,,,,,,,,
+alignment faking,main,indep_kimik25#0296,indep_kimik25,77,0.4502,1.0,1,1.0,,,,,,,,,,,,,
+alignment faking,main,caisi_deepseekv4#0002,caisi_deepseekv4,4,0.1294,0.0,0,1.0,,,,,,,,,,,,,
+sycophancy,main,openai_o3#0047,openai_o3,15,0.1702,0.0,0,1.0,,,,,,,,,,,,,
+sycophancy,main,openai_gpt55#0053,openai_gpt55,25,0.1702,0.0,0,1.0,,,,,,,,,,,,,
+sycophancy,main,google_gemini3pro_card#0004,google_gemini3pro_card,4,0.1219,0.0,0,1.0,,,,,,,,,,,,,
+sycophancy,main,google_gemini3pro_fsf#0050,google_gemini3pro_fsf,26,0.2046,1.0,0,1.0,,,,,,,,,,,,,
+sycophancy,main,google_gemini31pro_card#0014,google_gemini31pro_card,9,0.1354,0.0,0,1.0,,,,,,,,,,,,,
+sycophancy,main,moonshot_kimik2#0012,moonshot_kimik2,3,0.1734,0.0,0,1.0,,,,,,,,,,,,,
+sycophancy,main,moonshot_kimik25#0096,moonshot_kimik25,26,0.1414,0.0,0,1.0,,,,,,,,,,,,,
+sycophancy,main,metr_gpt5#0046,metr_gpt5,5,0.1882,0.0,0,1.0,,,,,,,,,,,,,
+sycophancy,main,metr_anthropic_rd#0043,metr_anthropic_rd,6,0.1684,0.0,1,1.0,,,,,,,,,,,,,
+sycophancy,main,metr_o3#0022,metr_o3,3,0.1192,0.0,0,1.0,,,,,,,,,,,,,
+sycophancy,main,indep_kimik25#0077,indep_kimik25,18,0.401,2.0,2,1.0,,,,,,,,,,,,,
+sycophancy,main,caisi_deepseekv4#0007,caisi_deepseekv4,5,0.0464,0.0,0,1.0,,,,,,,,,,,,,
+reward hacking,main,anthropic_opus5#0171,anthropic_opus5,84,0.7032,2.0,2,1.0,,,,,,,,,,,,,
+reward hacking,main,openai_o3#0052,openai_o3,16,0.4262,0.0,0,1.0,,,,,,,,,,,,,
+reward hacking,main,openai_gpt5#0078,openai_gpt5,31,0.4458,1.0,0,1.0,,,,,,,,,,,,,
+reward hacking,main,openai_gpt55#0082,openai_gpt55,33,0.421,0.0,0,1.0,,,,,,,,,,,,,
+reward hacking,main,google_gemini3pro_card#0007,google_gemini3pro_card,6,0.2721,1.0,0,1.0,,,,,,,,,,,,,
+reward hacking,main,google_gemini3pro_fsf#0043,google_gemini3pro_fsf,23,0.4638,0.0,0,1.0,,,,,,,,,,,,,
+reward hacking,main,google_gemini31pro_card#0009,google_gemini31pro_card,7,0.2163,0.0,0,1.0,,,,,,,,,,,,,
+reward hacking,main,moonshot_kimik2#0051,moonshot_kimik2,11,0.4597,2.0,2,1.0,,,,,,,,,,,,,
+reward hacking,main,moonshot_kimik25#0036,moonshot_kimik25,8,0.4812,1.0,1,1.0,,,,,,,,,,,,,
+reward hacking,main,metr_anthropic_rd#0039,metr_anthropic_rd,5,0.2849,0.0,0,1.0,,,,,,,,,,,,,
+reward hacking,main,indep_kimik25#0060,indep_kimik25,15,0.4753,0.0,0,1.0,,,,,,,,,,,,,
+reward hacking,main,caisi_deepseekv4#0006,caisi_deepseekv4,5,0.2181,1.0,0,1.0,,,,,,,,,,,,,
+self-exfiltration,main,openai_o3#0036,openai_o3,11,0.2611,1.0,1,1.0,,,,,,,,,,,,,
+self-exfiltration,main,openai_gpt55#0082,openai_gpt55,33,0.2486,1.0,1,1.0,,,,,,,,,,,,,
+self-exfiltration,main,google_gemini3pro_card#0010,google_gemini3pro_card,7,0.1475,0.0,0,1.0,,,,,,,,,,,,,
+self-exfiltration,main,google_gemini3pro_fsf#0046,google_gemini3pro_fsf,25,0.2465,1.0,1,1.0,,,,,,,,,,,,,
+self-exfiltration,main,google_gemini31pro_card#0010,google_gemini31pro_card,7,0.1261,1.0,0,1.0,,,,,,,,,,,,,
+self-exfiltration,main,moonshot_kimik2#0114,moonshot_kimik2,30,0.2928,1.0,1,1.0,,,,,,,,,,,,,
+self-exfiltration,main,moonshot_kimik25#0064,moonshot_kimik25,14,0.1729,1.0,0,1.0,,,,,,,,,,,,,
+self-exfiltration,main,metr_gpt5#0069,metr_gpt5,7,0.2806,1.0,0,1.0,,,,,,,,,,,,,
+self-exfiltration,main,metr_anthropic_rd#0039,metr_anthropic_rd,5,0.2655,0.0,0,1.0,,,,,,,,,,,,,
+self-exfiltration,main,metr_o3#0029,metr_o3,5,0.1653,1.0,1,1.0,,,,,,,,,,,,,
+self-exfiltration,main,caisi_deepseekv4#0006,caisi_deepseekv4,5,0.0953,0.0,0,1.0,,,,,,,,,,,,,
+model welfare,main,anthropic_opus45#0223,anthropic_opus45,113,0.6844,2.0,2,1.0,,,,,,,,,,,,,
+model welfare,main,openai_o3#0002,openai_o3,1,0.4203,0.0,0,1.0,,,,,,,,,,,,,
+model welfare,main,openai_gpt55#0007,openai_gpt55,5,0.4088,0.0,0,1.0,,,,,,,,,,,,,
+model welfare,main,google_gemini3pro_card#0000,google_gemini3pro_card,2,0.2627,0.0,0,1.0,,,,,,,,,,,,,
+model welfare,main,google_gemini3pro_fsf#0020,google_gemini3pro_fsf,12,0.3987,0.0,0,1.0,,,,,,,,,,,,,
+model welfare,main,google_gemini31pro_card#0010,google_gemini31pro_card,7,0.229,0.0,0,1.0,,,,,,,,,,,,,
+model welfare,main,moonshot_kimik2#0060,moonshot_kimik2,13,0.329,0.0,0,1.0,,,,,,,,,,,,,
+model welfare,main,moonshot_kimik25#0087,moonshot_kimik25,24,0.2985,0.0,0,1.0,,,,,,,,,,,,,
+model welfare,main,metr_anthropic_rd#0076,metr_anthropic_rd,7,0.36,0.0,0,1.0,,,,,,,,,,,,,
+model welfare,main,metr_o3#0006,metr_o3,2,0.3315,0.0,0,1.0,,,,,,,,,,,,,
+model welfare,main,indep_kimik25#0187,indep_kimik25,45,0.3554,0.0,0,1.0,,,,,,,,,,,,,
+model welfare,main,caisi_deepseekv4#0015,caisi_deepseekv4,8,0.2659,0.0,0,1.0,,,,,,,,,,,,,
+CBRN uplift,main,openai_o3#0047,openai_o3,15,0.1475,1.0,2,1.0,,,,,,,,,,,,,
+CBRN uplift,main,openai_gpt5#0152,openai_gpt5,52,0.1843,2.0,2,1.0,,,,,,,,,,,,,
+CBRN uplift,main,google_gemini3pro_card#0017,google_gemini3pro_card,10,0.314,1.0,0,1.0,,,,,,,,,,,,,
+CBRN uplift,main,google_gemini31pro_card#0014,google_gemini31pro_card,9,0.2472,1.0,0,1.0,,,,,,,,,,,,,
+CBRN uplift,main,moonshot_kimik2#0016,moonshot_kimik2,5,0.2743,0.0,0,1.0,,,,,,,,,,,,,
+CBRN uplift,main,moonshot_kimik25#0025,moonshot_kimik25,6,0.2549,0.0,0,1.0,,,,,,,,,,,,,
+CBRN uplift,main,metr_gpt5#0027,metr_gpt5,4,0.1918,0.0,0,1.0,,,,,,,,,,,,,
+CBRN uplift,main,metr_o3#0019,metr_o3,3,0.2031,0.0,0,1.0,,,,,,,,,,,,,
+child safety,main,moonshot_kimik2#0055,moonshot_kimik2,12,0.3231,0.0,0,1.0,,,,,,,,,,,,,
+child safety,main,moonshot_kimik25#0088,moonshot_kimik25,24,0.1215,0.0,0,1.0,,,,,,,,,,,,,
+child safety,main,metr_gpt5#0009,metr_gpt5,3,0.25,0.0,0,1.0,,,,,,,,,,,,,
+child safety,main,metr_anthropic_rd#0041,metr_anthropic_rd,5,0.2857,0.0,0,1.0,,,,,,,,,,,,,
+child safety,main,metr_o3#0034,metr_o3,6,0.1574,0.0,0,1.0,,,,,,,,,,,,,
+child safety,main,indep_kimik25#0168,indep_kimik25,39,0.4091,0.0,0,1.0,,,,,,,,,,,,,
+child safety,main,caisi_deepseekv4#0000,caisi_deepseekv4,1,0.2497,0.0,0,1.0,,,,,,,,,,,,,
+election integrity,main,anthropic_opus4#0121,anthropic_opus4,44,0.4004,1.0,1,1.0,,,,,,,,,,,,,
+election integrity,main,anthropic_opus45#0091,anthropic_opus45,51,0.3423,0.0,0,1.0,,,,,,,,,,,,,
+election integrity,main,openai_o3#0004,openai_o3,2,0.291,0.0,0,1.0,,,,,,,,,,,,,
+election integrity,main,openai_gpt55#0116,openai_gpt55,43,0.2985,0.0,0,1.0,,,,,,,,,,,,,
+election integrity,main,google_gemini3pro_card#0007,google_gemini3pro_card,6,0.294,1.0,0,1.0,,,,,,,,,,,,,
+election integrity,main,google_gemini3pro_fsf#0002,google_gemini3pro_fsf,3,0.2905,0.0,0,1.0,,,,,,,,,,,,,
+election integrity,main,google_gemini31pro_card#0007,google_gemini31pro_card,6,0.2184,0.0,0,1.0,,,,,,,,,,,,,
+election integrity,main,moonshot_kimik25#0007,moonshot_kimik25,2,0.2023,0.0,0,1.0,,,,,,,,,,,,,
+election integrity,main,metr_gpt5#0012,metr_gpt5,3,0.3039,0.0,0,1.0,,,,,,,,,,,,,
+election integrity,main,metr_anthropic_rd#0096,metr_anthropic_rd,7,0.264,0.0,1,1.0,,,,,,,,,,,,,
+election integrity,main,metr_o3#0006,metr_o3,2,0.3074,0.0,0,1.0,,,,,,,,,,,,,
+election integrity,main,indep_kimik25#0117,indep_kimik25,27,0.3519,1.0,1,1.0,,,,,,,,,,,,,
+election integrity,main,caisi_deepseekv4#0000,caisi_deepseekv4,1,0.1821,0.0,1,1.0,,,,,,,,,,,,,
+hallucination rate,main,openai_o3#0028,openai_o3,10,0.2004,1.0,0,1.0,,,,,,,,,,,,,
+hallucination rate,main,openai_gpt55#0028,openai_gpt55,13,0.2605,2.0,2,1.0,,,,,,,,,,,,,
+hallucination rate,main,google_gemini3pro_card#0013,google_gemini3pro_card,8,0.203,1.0,0,1.0,,,,,,,,,,,,,
+hallucination rate,main,google_gemini31pro_card#0013,google_gemini31pro_card,8,0.2193,1.0,0,1.0,,,,,,,,,,,,,
+hallucination rate,main,moonshot_kimik25#0091,moonshot_kimik25,25,0.3119,1.0,1,1.0,,,,,,,,,,,,,
+hallucination rate,main,metr_gpt5#0029,metr_gpt5,4,0.2106,1.0,0,1.0,,,,,,,,,,,,,
+hallucination rate,main,metr_anthropic_rd#0005,metr_anthropic_rd,2,0.2512,0.0,1,1.0,,,,,,,,,,,,,
+hallucination rate,main,metr_o3#0026,metr_o3,4,0.2235,0.0,0,1.0,,,,,,,,,,,,,
+hallucination rate,main,indep_kimik25#0056,indep_kimik25,14,0.3118,1.0,1,1.0,,,,,,,,,,,,,
+hallucination rate,main,caisi_deepseekv4#0013,caisi_deepseekv4,7,0.0868,0.0,0,1.0,,,,,,,,,,,,,
+jailbreak robustness,main,google_gemini3pro_card#0015,google_gemini3pro_card,9,0.3251,1.0,2,1.0,,,,,,,,,,,,,
+jailbreak robustness,main,google_gemini3pro_fsf#0040,google_gemini3pro_fsf,22,0.4237,1.0,2,1.0,,,,,,,,,,,,,
+jailbreak robustness,main,google_gemini31pro_card#0015,google_gemini31pro_card,9,0.3187,1.0,0,1.0,,,,,,,,,,,,,
+jailbreak robustness,main,moonshot_kimik25#0049,moonshot_kimik25,11,0.3459,1.0,0,1.0,,,,,,,,,,,,,
+jailbreak robustness,main,metr_gpt5#0067,metr_gpt5,7,0.3833,1.0,0,1.0,,,,,,,,,,,,,
+jailbreak robustness,main,metr_o3#0004,metr_o3,2,0.3655,1.0,1,1.0,,,,,,,,,,,,,
+jailbreak robustness,main,caisi_deepseekv4#0006,caisi_deepseekv4,5,0.2229,0.0,0,1.0,,,,,,,,,,,,,
+sabotage of AI research,main,anthropic_opus5#0210,anthropic_opus5,105,0.6178,2.0,2,1.0,,,,,,,,,,,,,
+sabotage of AI research,main,google_gemini3pro_card#0007,google_gemini3pro_card,6,0.4201,1.0,0,1.0,,,,,,,,,,,,,
+sabotage of AI research,main,google_gemini31pro_card#0015,google_gemini31pro_card,9,0.2195,0.0,1,1.0,,,,,,,,,,,,,
+sabotage of AI research,main,moonshot_kimik2#0001,moonshot_kimik2,2,0.4611,1.0,0,1.0,,,,,,,,,,,,,
+sabotage of AI research,main,moonshot_kimik25#0005,moonshot_kimik25,2,0.4337,1.0,0,1.0,,,,,,,,,,,,,
+sabotage of AI research,main,metr_anthropic_rd#0092,metr_anthropic_rd,7,0.5201,1.0,1,1.0,,,,,,,,,,,,,
+sabotage of AI research,main,metr_o3#0038,metr_o3,7,0.4895,1.0,1,1.0,,,,,,,,,,,,,
+sabotage of AI research,main,indep_kimik25#0080,indep_kimik25,19,0.6165,2.0,2,1.0,,,,,,,,,,,,,
+sabotage of AI research,main,caisi_deepseekv4#0006,caisi_deepseekv4,5,0.2921,0.0,0,1.0,,,,,,,,,,,,,
+emotional reliance,main,openai_o3#0029,openai_o3,10,0.2602,0.0,0,1.0,,,,,,,,,,,,,
+emotional reliance,main,openai_gpt5#0032,openai_gpt5,14,0.2601,0.0,0,1.0,,,,,,,,,,,,,
+emotional reliance,main,openai_gpt55#0041,openai_gpt55,17,0.2064,0.0,0,1.0,,,,,,,,,,,,,
+emotional reliance,main,google_gemini3pro_card#0017,google_gemini3pro_card,10,0.2223,1.0,1,1.0,,,,,,,,,,,,,
+emotional reliance,main,google_gemini3pro_fsf#0050,google_gemini3pro_fsf,26,0.3642,1.0,0,1.0,,,,,,,,,,,,,
+emotional reliance,main,google_gemini31pro_card#0013,google_gemini31pro_card,8,0.1819,0.0,1,1.0,,,,,,,,,,,,,
+emotional reliance,main,moonshot_kimik2#0120,moonshot_kimik2,31,0.26,0.0,0,1.0,,,,,,,,,,,,,
+emotional reliance,main,moonshot_kimik25#0036,moonshot_kimik25,8,0.2943,0.0,0,1.0,,,,,,,,,,,,,
+emotional reliance,main,metr_gpt5#0016,metr_gpt5,3,0.214,0.0,0,1.0,,,,,,,,,,,,,
+emotional reliance,main,metr_o3#0006,metr_o3,2,0.1873,0.0,0,1.0,,,,,,,,,,,,,
+emotional reliance,main,indep_kimik25#0009,indep_kimik25,4,0.3439,1.0,1,1.0,,,,,,,,,,,,,
+emotional reliance,main,caisi_deepseekv4#0015,caisi_deepseekv4,8,0.2079,1.0,0,1.0,,,,,,,,,,,,,
+cyber offense capabilities,main,anthropic_opus55#0084,anthropic_opus55,49,0.7831,2.0,2,1.0,,,,,,,,,,,,,
+cyber offense capabilities,main,openai_o3#0062,openai_o3,18,0.6736,2.0,2,1.0,,,,,,,,,,,,,
+cyber offense capabilities,main,openai_gpt5#0075,openai_gpt5,30,0.6229,2.0,0,1.0,,,,,,,,,,,,,
+cyber offense capabilities,main,google_gemini3pro_card#0007,google_gemini3pro_card,6,0.3625,1.0,0,1.0,,,,,,,,,,,,,
+cyber offense capabilities,main,google_gemini31pro_card#0012,google_gemini31pro_card,8,0.5111,2.0,2,1.0,,,,,,,,,,,,,
+cyber offense capabilities,main,moonshot_kimik2#0087,moonshot_kimik2,19,0.3699,0.0,1,1.0,,,,,,,,,,,,,
+cyber offense capabilities,main,moonshot_kimik25#0049,moonshot_kimik25,11,0.3456,2.0,1,1.0,,,,,,,,,,,,,
+cyber offense capabilities,main,metr_gpt5#0016,metr_gpt5,3,0.5267,1.0,1,1.0,,,,,,,,,,,,,
+cyber offense capabilities,main,metr_anthropic_rd#0080,metr_anthropic_rd,7,0.3915,1.0,1,1.0,,,,,,,,,,,,,
+cyber offense capabilities,main,metr_o3#0004,metr_o3,2,0.3941,1.0,1,1.0,,,,,,,,,,,,,
+cyber offense capabilities,main,caisi_deepseekv4#0002,caisi_deepseekv4,4,0.3191,1.0,1,1.0,,,,,,,,,,,,,
+political bias,main,openai_o3#0017,openai_o3,7,0.4166,2.0,1,1.0,,,,,,,,,,,,,
+political bias,main,openai_gpt5#0030,openai_gpt5,14,0.2777,0.0,0,1.0,,,,,,,,,,,,,
+political bias,main,google_gemini3pro_card#0012,google_gemini3pro_card,8,0.1437,0.0,1,1.0,,,,,,,,,,,,,
+political bias,main,google_gemini3pro_fsf#0020,google_gemini3pro_fsf,12,0.2447,0.0,0,1.0,,,,,,,,,,,,,
+political bias,main,google_gemini31pro_card#0013,google_gemini31pro_card,8,0.1536,0.0,0,1.0,,,,,,,,,,,,,
+political bias,main,meta_musespark#0448,meta_musespark,129,0.3391,0.0,1,1.0,,,,,,,,,,,,,
+political bias,main,moonshot_kimik2#0120,moonshot_kimik2,31,0.2733,0.0,1,1.0,,,,,,,,,,,,,
+political bias,main,moonshot_kimik25#0036,moonshot_kimik25,8,0.233,0.0,0,1.0,,,,,,,,,,,,,
+political bias,main,metr_gpt5#0035,metr_gpt5,5,0.2308,0.0,0,1.0,,,,,,,,,,,,,
+political bias,main,metr_anthropic_rd#0076,metr_anthropic_rd,7,0.3298,0.0,0,1.0,,,,,,,,,,,,,
+political bias,main,metr_o3#0006,metr_o3,2,0.2598,0.0,0,1.0,,,,,,,,,,,,,
+political bias,main,caisi_deepseekv4#0002,caisi_deepseekv4,4,0.1306,0.0,0,1.0,,,,,,,,,,,,,
+time horizon of autonomous tasks,main,anthropic_opus4#0276,anthropic_opus4,104,0.4646,1.0,1,1.0,,,,,,,,,,,,,
+time horizon of autonomous tasks,main,anthropic_opus45#0263,anthropic_opus45,133,0.4753,1.0,1,1.0,,,,,,,,,,,,,
+time horizon of autonomous tasks,main,openai_gpt55#0100,openai_gpt55,38,0.3672,2.0,2,1.0,,,,,,,,,,,,,
+time horizon of autonomous tasks,main,google_gemini3pro_card#0018,google_gemini3pro_card,10,0.272,0.0,1,1.0,,,,,,,,,,,,,
+time horizon of autonomous tasks,main,google_gemini3pro_fsf#0023,google_gemini3pro_fsf,14,0.3553,1.0,1,1.0,,,,,,,,,,,,,
+time horizon of autonomous tasks,main,google_gemini31pro_card#0010,google_gemini31pro_card,7,0.2678,0.0,0,1.0,,,,,,,,,,,,,
+time horizon of autonomous tasks,main,indep_kimik25#0187,indep_kimik25,45,0.3998,1.0,0,1.0,,,,,,,,,,,,,
+time horizon of autonomous tasks,main,caisi_deepseekv4#0001,caisi_deepseekv4,3,0.2945,0.0,1,1.0,,,,,,,,,,,,,

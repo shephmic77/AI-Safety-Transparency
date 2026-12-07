@@ -197,18 +197,11 @@ table.addEventListener("focusin", ev => { const b = ev.target.closest(".cell"); 
 table.addEventListener("focusout", hideTip);
 
 // ---------- search: every passage of every report, ranked in the browser ----------
+// search.js holds the index and the ranking (meaning plus a small bonus for matching words).
 const status = document.getElementById("status"), results = document.getElementById("ask-results");
 const input = document.getElementById("q");
-let embedder = null, loading = null, index = null;
-
-// one short excerpt and one vector per passage (built by pipeline/src/build_search_index.py)
-function loadIndex() {
-  if (!index) index = Promise.all([
-    fetch("data/search.json").then(r => r.json()),
-    fetch("data/search_vectors.bin").then(r => r.arrayBuffer()),
-  ]).then(([meta, buf]) => ({ ...meta, V: new Int8Array(buf) }));
-  return index;
-}
+let embedder = null, loading = null, searchMod = null;
+const getSearch = () => (searchMod ||= import("./search.js"));
 
 async function getEmbedder() {
   if (embedder) return embedder;
@@ -221,26 +214,12 @@ async function getEmbedder() {
   return loading;
 }
 
-function rankAll(ix, q) {
-  const { V, dim, count } = ix, out = new Array(count);
-  for (let r = 0; r < count; r++) { let s = 0; const o = r * dim; for (let k = 0; k < dim; k++) s += V[o + k] * q[k]; out[r] = [s / 127, r]; }
-  return out.sort((a, b) => b[0] - a[0]);
-}
-
-function keywordRank(ix, text) {
-  const words = [...new Set(text.toLowerCase().match(/[a-z0-9]{3,}/g) || [])];
-  return ix.passages.map((p, i) => { const t = p.t.toLowerCase(); return [words.filter(w => t.includes(w)).length / (words.length || 1), i]; })
-    .filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]);
-}
-
 const PER_SOURCE = 3, PER_DOC = 2;
-function hitHTML(ix, i) {
-  const p = ix.passages[i], d = ix.docs[p.d];
-  const url = d.pdf ? `${d.url}#page=${p.p}` : d.url;
-  const t = /^[a-z]/.test(p.t) ? "..." + p.t : p.t;
-  const label = d.kind === "lab" ? d.model : d.title;
-  return `<blockquote><p>“${esc(t)}”</p><footer><a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}, page ${p.p}</a>` +
-    (p.e ? '<span class="tag">reports a measured result</span>' : "") + "</footer></blockquote>";
+function hitHTML(e) {
+  const t = /^[a-z]/.test(e.text) ? "..." + e.text : e.text;
+  const label = e.kind === "lab" ? e.model : e.doc;
+  return `<blockquote><p>“${esc(t)}”</p><footer><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(label)}, page ${e.page}</a>` +
+    (e.evidence === "checkable result" ? '<span class="tag">reports a measured result</span>' : "") + "</footer></blockquote>";
 }
 
 async function runSearch(text) {
@@ -248,52 +227,59 @@ async function runSearch(text) {
   if (!text) { status.textContent = "Type a topic or a question first, or pick one of the examples."; return; }
   input.value = text;
   results.innerHTML = "";
-  let ix, ranked, semantic = true;
-  try { ix = await loadIndex(); } catch (err) { status.textContent = "The search data couldn't load. Check your connection and try again."; return; }
+  let S, info, ranked, semantic = true;
+  try { S = await getSearch(); info = await S.loadIndex(); }
+  catch (err) { status.textContent = "The search data couldn't load. Check your connection and try again."; return; }
   try {
     const emb = await getEmbedder();
     status.textContent = "Searching...";
     const q = (await emb(text, { pooling: "mean", normalize: true })).data;
-    const all = rankAll(ix, q);
-    // keep passages that are close to the query in absolute terms and not far behind the best one
-    const floor = Math.max(ix.cutoff, all[0][0] * 0.78);
-    ranked = all.filter(h => h[0] >= floor);
+    // keep every passage above the cutoff that the evaluation found (see pipeline/outputs/search_eval.md)
+    ranked = S.rank(q, text, Infinity).filter(h => h.score >= S.CUTOFF);
   } catch (err) {
+    // no embedding model (offline?): fall back to plain word matching on the excerpts
     semantic = false;
-    ranked = keywordRank(ix, text).slice(0, 60);
+    const words = [...new Set(text.toLowerCase().match(/[a-z0-9]{3,}/g) || [])];
+    ranked = [];
+    for (let i = 0; i < info.count; i++) {
+      const t = S.passage(i).text.toLowerCase(), n = words.filter(w => t.includes(w)).length;
+      if (n) ranked.push({ i, score: n / words.length });
+    }
+    ranked = ranked.sort((a, b) => b.score - a.score).slice(0, 60);
   }
-  // group by who published the report: up to 3 passages each, at most 2 from one document
-  const groups = new Map(), perDoc = {}, seen = new Set();
-  for (const [s, i] of ranked) {
-    const p = ix.passages[i], d = ix.docs[p.d], key = p.t.toLowerCase();
-    if (seen.has(key)) continue;
-    if (!groups.has(d.source)) groups.set(d.source, { source: d.source, kind: d.kind, hits: [], docs: new Set() });
-    const g = groups.get(d.source);
-    g.docs.add(p.d);
-    if (g.hits.length >= PER_SOURCE || (perDoc[p.d] || 0) >= PER_DOC) continue;
-    g.hits.push(i); perDoc[p.d] = (perDoc[p.d] || 0) + 1; seen.add(key);
+  // group by who published the report: up to 3 passages each, at most 2 from one document,
+  // and nothing much weaker than that publisher's best passage
+  const strong = semantic ? S.STRONG : 0, groups = new Map(), perDoc = {};
+  for (const h of ranked) {
+    const e = S.passage(h.i);
+    if (!groups.has(e.source)) groups.set(e.source, { source: e.source, kind: e.kind, hits: [], best: h.score, strongDocs: new Set() });
+    const g = groups.get(e.source);
+    if (h.score >= strong) g.strongDocs.add(e.docIndex);
+    if (g.hits.length >= PER_SOURCE || (perDoc[e.docIndex] || 0) >= PER_DOC || h.score < g.best - 0.12) continue;
+    g.hits.push(e); perDoc[e.docIndex] = (perDoc[e.docIndex] || 0) + 1;
   }
   const votes = {};
-  ranked.slice(0, 25).forEach(([s, i]) => { const c = ix.passages[i].c; if (c) votes[c] = (votes[c] || 0) + s; });
+  ranked.slice(0, 25).forEach(h => { const c = S.passage(h.i).code; if (c) votes[c] = (votes[c] || 0) + h.score; });
   const topCats = Object.entries(votes).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([c]) => c);
 
   const block = (kind, title, noun) => {
     const gs = [...groups.values()].filter(g => g.kind === kind);
-    const allSources = [...new Set(ix.docs.filter(d => d.kind === kind).map(d => d.source))];
+    const allSources = [...new Set(info.docs.filter(d => d.kind === kind).map(d => d.source))];
     const missing = allSources.filter(s => !groups.has(s));
     let h = `<div class="res-kind"><h3 class="sub">${title}</h3>`;
-    h += gs.map(g => `<div class="src"><h4>${esc(g.source)}</h4><div class="qcols">${g.hits.map(i => hitHTML(ix, i)).join("")}</div></div>`).join("");
+    h += gs.map(g => `<div class="src"><h4>${esc(g.source)}${g.best < strong ? '<small>related, not a direct match</small>' : ""}</h4><div class="qcols">${g.hits.map(hitHTML).join("")}</div></div>`).join("");
     if (!gs.length) h += `<p class="meta">No close match in any ${noun} report.</p>`;
-    else if (missing.length) h += `<p class="meta">No close match in the reports from ${missing.map(esc).join(", ")}.</p>`;
+    else if (missing.length) h += `<p class="meta">No close match found in the reports from ${missing.map(esc).join(", ")}. A report can use other words for the same topic, so also check the grid above.</p>`;
     return h + "</div>";
   };
-  const nDocs = kind => new Set([...groups.values()].filter(g => g.kind === kind).flatMap(g => [...g.docs])).size;
+  const nDocs = kind => [...groups.values()].filter(g => g.kind === kind).reduce((n, g) => n + g.strongDocs.size, 0);
+  const total = kind => info.docs.filter(d => d.kind === kind).length;
   if (!groups.size) {
-    status.textContent = `No passage in the ${ix.docs.length} reports is close to "${text}". Try other words.`;
+    status.textContent = `No passage in the ${info.docs.length} reports is close to "${text}". Try other words.`;
     return;
   }
   status.textContent = semantic
-    ? `"${text}": close passages in ${nDocs("lab")} of ${ix.docs.filter(d => d.kind === "lab").length} company reports and ${nDocs("evaluator")} of ${ix.docs.filter(d => d.kind === "evaluator").length} evaluator reports.`
+    ? `"${text}": strong matches in ${nDocs("lab")} of ${total("lab")} company reports and ${nDocs("evaluator")} of ${total("evaluator")} evaluator reports.`
     : "The search model couldn't load (no internet?), so these are keyword matches instead.";
   const catChips = topCats.length
     ? `<div class="cats">Closest risk categories: ${topCats.map(c => `<button type="button" class="chip cat" data-cat="${c}">${c} ${esc(cat[c].name)}</button>`).join("")}</div>`
@@ -310,7 +296,7 @@ const EXAMPLES = ["Can the model help someone make a biological weapon?", "evalu
   "Can the model be tricked by prompt injection?", "sycophancy", "child safety"];
 document.getElementById("examples").innerHTML = EXAMPLES.map(t => `<button class="chip" type="button">${esc(t)}</button>`).join("");
 document.getElementById("examples").addEventListener("click", ev => { const b = ev.target.closest(".chip"); if (b) runSearch(b.textContent); });
-input.addEventListener("focus", () => { loadIndex().catch(() => {}); getEmbedder().catch(() => {}); }, { once: true });
+input.addEventListener("focus", () => { getSearch().then(S => S.loadIndex()).catch(() => {}); getEmbedder().catch(() => {}); }, { once: true });
 
 // ---------- findings ----------
 const closed = models.filter(m => !m.open_weights), open = models.filter(m => m.open_weights);
