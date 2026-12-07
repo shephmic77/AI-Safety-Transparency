@@ -10,7 +10,7 @@ categories), Epoch AI's model database, and reports from independent evaluators.
 company reports on, which it leaves out, and how that changes over time, and it lets anyone search what every
 report says about a specific risk.
 
-**Website (working demo):** https://shephmic77.github.io/ai-safety-transparency/ lets you explore which risks each report covers and search all the reports in plain English.
+**Website (working demo):** https://shlok1808.github.io/AI-Safety-Transparency/ lets you explore which risks each report covers and search all the reports in plain English.
 
 **Start here: [`pipeline/README.md`](pipeline/README.md)** explains the project, how to run it, and our results so far.
 

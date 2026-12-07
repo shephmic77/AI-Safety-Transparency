@@ -52,7 +52,7 @@ or their full text in this repository; the pipeline downloads them from the orig
 
 ## The website
 
-A working demo is at https://shephmic77.github.io/ai-safety-transparency/. It shows the coverage grid (click any
+A working demo is at https://shlok1808.github.io/AI-Safety-Transparency/. It shows the coverage grid (click any
 square to read the passages behind it), a plain-English search across all reports, and our main findings. The search
 runs the same language model as the pipeline (all-MiniLM-L6-v2) inside the browser, so no server is needed.
 
