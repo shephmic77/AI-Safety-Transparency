@@ -7,6 +7,7 @@ const gapMap = {};
 for (const g of data.gaps) if (g.verification === "confirmed gap") gapMap[`${g.model}|${g.subdomain}`] = g;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const month = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", year: "numeric" });
+const longDate = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 const DOMAIN = {
   "Discrimination & Toxicity": "Discrimination and toxicity", "Privacy & Security": "Privacy and security",
@@ -105,7 +106,7 @@ const linkItem = l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener
 function moreHTML(code) {
   const list = LINKS?.by_domain?.[code.split(".")[0]];
   if (!list?.length) return "";
-  return `<div class="d-more"><h4>Read more about this kind of risk</h4><ul class="links">${list.map(linkItem).join("")}</ul></div>`;
+  return `<div class="d-more"><h4>Read more about this kind of risk</h4><ul class="links">${list.slice(0, 3).map(linkItem).join("")}</ul></div>`;
 }
 
 function drawerHTML(code, mi) {
@@ -305,9 +306,15 @@ const fused = data.labeler_eval.find(r => r.labeler.startsWith("Fused"));
 const bestSingle = Math.max(...data.labeler_eval.filter(r => r.labeler.startsWith("L")).map(r => r.macro_f1));
 const confirmed = data.gaps.filter(g => g.verification === "confirmed gap").length;
 const maxCheck = Math.round(Math.max(...models.map(m => m.checkable_share)) * 100);
+// a short report and a long report from the same company, to show how much length matters
+const byName = Object.fromEntries(models.map(m => [m.model, m]));
+const pagesOf = m => m.reports.reduce((n, r) => n + (r.pages || 0), 0);
+const shortM = byName["Gemini 3 Pro"], longM = byName["Gemini 4 Argon"];
+const lengthFinding = shortM && longM ? `<p><strong>Longer reports cover more risks.</strong> Google's Gemini 3 Pro documents total ${pagesOf(shortM)} pages and cover ${shortM.covered} categories. Its Gemini 4 Argon documents total ${pagesOf(longM)} pages and cover ${longM.covered}. A sparse column often reflects a short document.</p>` : "";
 document.getElementById("findings").innerHTML = `
-  <p><strong>Reports for closed models cover about twice as many risks.</strong> Closed-weight models' reports cover ${avg(closed)} of the 24 categories on average. The two open-weight Kimi reports cover ${avg(open)}.</p>
-  <p><strong>Reports haven't clearly broadened over time.</strong> Newer and more capable models don't have reports that cover more categories. With 12 models, this is weak evidence either way.</p>
+  ${lengthFinding}
+  <p><strong>Reports for closed models cover about twice as many risks.</strong> Closed-weight models' reports cover ${avg(closed)} of the 24 categories on average. The ${open.length} open-weight Kimi reports cover ${avg(open)}.</p>
+  <p><strong>Reports haven't clearly broadened over time.</strong> Newer and more capable models don't have reports that cover more categories. With ${models.length} models, this is weak evidence either way.</p>
   <p><strong>Few passages report measured results.</strong> Most risk passages describe what was done or state a conclusion. At most ${maxCheck}% in any report give numbers along with a method.</p>
   <p><strong>Apparent gaps need a second look.</strong> ${data.gaps.length} times, a report seemed to skip a risk most others cover. A second search confirmed ${confirmed}. The rest were labeling misses, so the grid marks only confirmed gaps.</p>
   <p><strong>Combining sources and methods pays off.</strong> On MIT's labeled examples, the combined labeler scores ${fused.macro_f1.toFixed(2)} macro-F1, above the best single method at ${bestSingle.toFixed(2)}. Keyword search over the reports alone can't answer anything about dates, capability or open models; that needs the link to Epoch.</p>`;
@@ -318,26 +325,58 @@ document.getElementById("lve").innerHTML = lve.map(r =>
   `<div class="bar-row"><span class="m">${esc(r.model)}</span>${bar("lab", r.lab_share, "Company report")}${bar("eval", r.evaluator_share, "Independent evaluator")}</div>`).join("");
 
 // ---------- the reports we read ----------
-document.getElementById("docs").innerHTML = `<caption>The ${data.documents.length} reports, with links</caption>
-  <thead><tr><th scope="col">Report</th><th scope="col">Published by</th><th scope="col">Model</th><th scope="col">Date</th><th scope="col">Length</th></tr></thead><tbody>` +
+document.getElementById("docs").innerHTML = `<thead><tr><th scope="col">Report</th><th scope="col">Published by</th><th scope="col">Model</th><th scope="col">Date</th><th scope="col">Length</th></tr></thead><tbody>` +
   data.documents.map(d => `<tr><td><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.title)}</a></td>` +
     `<td>${esc(d.source)}${d.kind === "evaluator" ? ", independent evaluator" : ""}</td><td>${esc(d.model)}</td><td>${month(d.date)}</td>` +
     `<td>${d.pages ? d.pages + " pages" : "Web page"}</td></tr>`).join("") + "</tbody>";
 
 // ---------- further reading (links checked by hand, kept in data/links.json) ----------
+const acc = (title, body, count) => `<details class="acc"><summary>${title}${count ? `<span class="n">${count}</span>` : ""}</summary><div class="acc-body">${body}</div></details>`;
 fetch("data/links.json").then(r => (r.ok ? r.json() : null)).then(L => {
   if (!L) return;
   LINKS = L;
-  const sec = document.getElementById("more");
   const byDomain = domains.map((d, k) => {
     const list = L.by_domain?.[String(k + 1)] || [];
-    return list.length ? `<div class="linkcard"><h3>${DOMAIN[d.name] || esc(d.name)}</h3><ul class="links">${list.map(linkItem).join("")}</ul></div>` : "";
+    return list.length ? acc(DOMAIN[d.name] || esc(d.name), `<ul class="links cols">${list.map(linkItem).join("")}</ul>`, list.length) : "";
   }).join("");
+  // newer file shape: publishers grouped by kind, each with its own outlets
+  const pubs = (L.publishers || []).map(g => acc(esc(g.group),
+    g.items.map(it => `<div class="pubrow"><h4>${esc(it.publisher)}</h4><ul class="links plain">` +
+      it.links.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a><p>${esc(l.blurb)}</p></li>`).join("") + "</ul></div>").join(""),
+    g.items.reduce((n, it) => n + it.links.length, 0))).join("");
+  const hubs = !pubs && L.hubs?.length ? acc("All sources", `<ul class="links cols">${L.hubs.map(linkItem).join("")}</ul>`, L.hubs.length) : "";
+  const start = L.getting_started || [];
   document.getElementById("links").innerHTML =
-    `<h3 class="sub">By kind of risk</h3><div class="linkgrid">${byDomain}</div>` +
-    `<h3 class="sub">Where the research is published</h3><ul class="links cols">${(L.hubs || []).map(linkItem).join("")}</ul>` +
-    `<h3 class="sub">New to AI safety</h3><ul class="links cols">${(L.getting_started || []).map(linkItem).join("")}</ul>` +
-    `<p class="note">Links checked on ${new Date(L.checked_on + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}.</p>`;
-  sec.hidden = false;
+    `<h3 class="sub">By kind of risk</h3>${byDomain}` +
+    `<h3 class="sub">Where the research is published</h3>${pubs}${hubs}` +
+    `<h3 class="sub">New to AI safety</h3>${acc("Courses, guides and programs", `<ul class="links cols">${start.map(linkItem).join("")}</ul>`, start.length)}` +
+    `<p class="note">Links checked on ${longDate(L.checked_on)}.</p>`;
+  document.getElementById("more").hidden = false;
   document.querySelector('.jump a[href="#more"]').hidden = false;
 }).catch(() => {});
+
+// ---------- incidents (each one checked against its sources, kept in data/incidents.json) ----------
+fetch("data/incidents.json").then(r => (r.ok ? r.json() : null)).then(I => {
+  if (!I?.incidents?.length) return;
+  const list = I.incidents, box = document.getElementById("inc-list"), filters = document.getElementById("inc-filters");
+  const labs = [...new Set(list.flatMap(x => x.labs))].sort();
+  const when = d => new Date((d.length === 7 ? d + "-15" : d) + "T12:00:00").toLocaleDateString("en-US", d.length === 7 ? { month: "short", year: "numeric" } : { month: "short", day: "numeric", year: "numeric" });
+  const KIND = { misuse: "Misuse", security: "Security", "model behaviour": "Model behaviour", legal: "Legal" };
+  let lab = "All";
+  const draw = () => {
+    filters.innerHTML = ["All", ...labs].map(l => `<button type="button" class="chip${l === lab ? " on" : ""}" data-lab="${esc(l)}">${esc(l)}</button>`).join("");
+    const shown = list.filter(x => lab === "All" || x.labs.includes(lab));
+    box.innerHTML = shown.map(x => `<details class="acc inc"><summary><span class="when">${when(x.date)}</span><span class="what">${esc(x.title)}</span>` +
+      `<span class="tags">${x.labs.map(l => `<span class="tag">${esc(l)}</span>`).join("")}<span class="tag kind">${esc(KIND[x.kind] || x.kind)}</span></span></summary>` +
+      `<div class="acc-body"><p>${esc(x.summary)}</p><p class="srcs">Sources: ${x.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.publisher)}</a>`).join(", ")}` +
+      `${x.confidence === "news reports only" ? " (news reports only, no primary source)" : ""}. ` +
+      (x.risk_domain && domains[x.risk_domain - 1] ? `Related risk area: ${DOMAIN[domains[x.risk_domain - 1].name]}.` : "") + "</p></div></details>").join("");
+  };
+  filters.addEventListener("click", ev => { const b = ev.target.closest("[data-lab]"); if (b) { lab = b.dataset.lab; draw(); } });
+  draw();
+  document.getElementById("inc-note").textContent = `${list.length} incidents, checked against their sources on ${longDate(I.checked_on)}.`;
+  document.getElementById("incidents").hidden = false;
+  document.querySelector('.jump a[href="#incidents"]').hidden = false;
+}).catch(() => {});
+
+if (data.updated) document.getElementById("updated").textContent = `Last updated ${longDate(data.updated)}.`;

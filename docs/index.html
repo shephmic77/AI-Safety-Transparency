@@ -26,8 +26,9 @@
     <a href="#grid">Coverage grid</a>
     <a href="#ask">Search the reports</a>
     <a href="#found">What we found</a>
-    <a href="#how">How it works</a>
+    <a href="#incidents" hidden>Incidents</a>
     <a href="#more" hidden>Go deeper</a>
+    <a href="#how">About</a>
   </nav>
 </header>
 
@@ -78,50 +79,75 @@
   </div>
 </section>
 
-<section id="how" aria-labelledby="how-title">
-  <div class="sec-head"><h2 id="how-title">How it works</h2></div>
-  <div class="how">
-    <ol class="steps">
-      <li><h3>Split the reports into passages</h3><p>Each PDF or web page is broken into paragraph-sized pieces. We keep the page number so every result links back to its source.</p></li>
-      <li><h3>Match each report to its model</h3><p>Names and dates don't always line up. Epoch dates o3 to its announcement in December 2024, but its safety report came out in April 2025. We match by name within the same company and check the dates are close. All 18 reports matched.</p></li>
-      <li><h3>Label every passage with a risk category</h3><p>Three methods vote: closeness to MIT's 1,507 example risks, closeness to each category's definition, and keyword rules. A small model trained on MIT's labeled examples decides how much to trust each. Passages that aren't about risk, like benchmark tables, stay unlabeled.</p></li>
-      <li><h3>Check the gaps twice</h3><p>When a report seems to skip a risk that most others cover, we search it again with keywords and text similarity before calling it a gap.</p></li>
-    </ol>
-    <table class="sources">
-      <caption>Data sources</caption>
-      <thead><tr><th scope="col">Source</th><th scope="col">What it adds</th></tr></thead>
-      <tbody>
-        <tr><td>13 company safety reports from Anthropic, OpenAI, Google DeepMind, Meta and Moonshot</td><td>The text we label and search</td></tr>
-        <tr><td>5 independent evaluator reports from METR, US CAISI and an outside Kimi K2.5 evaluation</td><td>An outside view of the same models</td></tr>
-        <tr><td>MIT AI Risk Repository, version 4</td><td>24 risk categories and 1,507 labeled example risks</td></tr>
-        <tr><td>Epoch AI model data and Capabilities Index</td><td>Release date, open or closed weights, capability score</td></tr>
-      </tbody>
-    </table>
+<section id="incidents" aria-labelledby="inc-title" hidden>
+  <div class="sec-head">
+    <h2 id="inc-title">Incidents in the real world</h2>
+    <p>Safety reports describe tests before release. These are public incidents after release: misuse, security failures and unexpected model behaviour. Each one links to its sources. Open a row to read what happened.</p>
   </div>
-  <table class="sources docs" id="docs"></table>
+  <div class="filters" id="inc-filters"></div>
+  <div id="inc-list"></div>
+  <p class="note" id="inc-note"></p>
 </section>
 
 <section id="more" aria-labelledby="more-title" hidden>
   <div class="sec-head">
     <h2 id="more-title">Go deeper</h2>
-    <p>The reports are snapshots. These are the places where labs and independent groups publish their ongoing research on the same risks.</p>
+    <p>The reports are snapshots. These are the places where labs and independent groups publish ongoing research on the same risks. Open a group to see its links.</p>
   </div>
   <div id="links"></div>
 </section>
 
-<section aria-labelledby="limits-title">
-  <div class="sec-head"><h2 id="limits-title">Limits</h2></div>
-  <ul class="limits">
-    <li>Labels are automatic. On MIT's own examples the combined labeler gets about 59% exactly right across 24 categories, so some passages land in the wrong category. Model welfare sections are often missed.</li>
-    <li>Coverage means what appears in the public document. Some reports point to other documents instead of repeating them; Gemini 3.1 Pro's card mostly refers back to Gemini 3 Pro's.</li>
-    <li>12 company models and 5 evaluator reports is a small sample, so trends over time are suggestive, not conclusive.</li>
-    <li>The short summaries in the grid are written by a language model from the passages we labeled, then checked against those passages by a second pass. They can still miss context, so follow the page links before you rely on one.</li>
-    <li>Search ranks passages by meaning, not by exact words. In our test of 28 queries, about 7 of the top 10 results were directly on topic, as graded by a language model. Rare topics can rank low. Only two passages in all 18 reports mention emotional reliance by name.</li>
-  </ul>
+<section id="how" aria-labelledby="how-title">
+  <div class="sec-head">
+    <h2 id="how-title">About this project</h2>
+    <p>How the site is built, what it reads, and where it can be wrong.</p>
+  </div>
+  <details class="acc">
+    <summary>How it works</summary>
+    <div class="acc-body"><ol class="steps">
+      <li><h3>Split the reports into passages</h3><p>Each PDF or web page is broken into paragraph-sized pieces. We keep the page number so every result links back to its source.</p></li>
+      <li><h3>Match each report to its model</h3><p>Names and dates don't always line up. Epoch dates o3 to its announcement in December 2024, but its safety report came out in April 2025. We match by name within the same company and check the dates are close. All <span data-stat="documents">18</span> reports matched.</p></li>
+      <li><h3>Label every passage with a risk category</h3><p>Three methods vote: closeness to MIT's 1,507 example risks, closeness to each category's definition, and keyword rules. A small model trained on MIT's labeled examples decides how much to trust each. Passages that aren't about risk, like benchmark tables, stay unlabeled.</p></li>
+      <li><h3>Check the gaps twice</h3><p>When a report seems to skip a risk that most others cover, we search it again with keywords and text similarity before calling it a gap.</p></li>
+    </ol></div>
+  </details>
+  <details class="acc">
+    <summary>Data sources</summary>
+    <div class="acc-body">
+    <table class="sources">
+      <thead><tr><th scope="col">Source</th><th scope="col">What it adds</th></tr></thead>
+      <tbody>
+        <tr><td><span data-stat="lab_docs">13</span> company safety reports from Anthropic, OpenAI, Google DeepMind, Meta and Moonshot</td><td>The text we label and search</td></tr>
+        <tr><td><span data-stat="evaluator_docs">5</span> independent evaluator reports from METR, US CAISI and an outside Kimi K2.5 evaluation</td><td>An outside view of the same models</td></tr>
+        <tr><td>MIT AI Risk Repository, version 4</td><td>24 risk categories and 1,507 labeled example risks</td></tr>
+        <tr><td>Epoch AI model data and Capabilities Index</td><td>Release date, open or closed weights, capability score</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </details>
+  <details class="acc">
+    <summary>The <span data-stat="documents">18</span> reports we read, with links</summary>
+    <div class="acc-body"><table class="sources docs" id="docs"></table></div>
+  </details>
+  <details class="acc">
+    <summary>Limits</summary>
+    <div class="acc-body">
+    <ul class="limits">
+      <li>Labels are automatic. On MIT's own examples the combined labeler gets about 59% exactly right across 24 categories, so some passages land in the wrong category. Model welfare sections are often missed.</li>
+      <li>Coverage means what appears in the public document. Some reports point to other documents instead of repeating them; Gemini 3.1 Pro's card mostly refers back to Gemini 3 Pro's.</li>
+      <li>Longer reports have more chances to mention each risk. Compare the report lengths in the list above before you read a sparse column as a lack of care.</li>
+      <li><span data-stat="models">12</span> company models and <span data-stat="evaluator_docs">5</span> evaluator reports is a small sample, so trends over time are suggestive, not conclusive.</li>
+      <li>The short summaries in the grid are written by a language model from the passages we labeled, then checked against those passages by a second pass. They can still miss context, so follow the page links before you rely on one.</li>
+      <li id="search-limit">Search ranks passages by meaning, with a small bonus for matching words. Rare topics can rank low, and a report can use other words for the same idea.</li>
+      <li>The incident list is a selection of well-documented public cases, not a complete record.</li>
+    </ul>
+    </div>
+  </details>
 </section>
 </main>
 
 <footer class="foot">
+  <p id="updated"></p>
   <p>Code, data sources and full results are on <a href="https://github.com/shephmic77/AI-Safety-Transparency">GitHub</a>. Risk categories from the <a href="https://airisk.mit.edu/">MIT AI Risk Repository</a> (CC BY 4.0); model data from <a href="https://epoch.ai/">Epoch AI</a> (CC BY). Quotes are short excerpts linked to their original documents.</p>
 </footer>
 </div>

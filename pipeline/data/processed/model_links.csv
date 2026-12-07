@@ -17,3 +17,8 @@ metr_anthropic_rd,evaluator,METR,Anthropic,Claude Haiku 5.5,2026-11-05,Claude Ha
 metr_o3,evaluator,METR,OpenAI,o3,2025-04-16,o3,100,2024-12-20,117,matched,o1 (50),False,API access,,147.03
 indep_kimik25,evaluator,Independent (Yong et al.),Moonshot,Kimi K2.5,2026-04-03,Kimi K2.5,100,2026-02-02,60,matched,Kimi k1.5 (88),True,Open weights (unrestricted),5.8e+24,148.77
 caisi_deepseekv4,evaluator,US CAISI,DeepSeek,DeepSeek V4 Pro,2026-05-01,DeepSeek-V4-Pro,100,2026-04-24,7,matched,DeepSeek V4 Pro 0813 (85),True,Open weights (unrestricted),9.702e+24,150.15
+anthropic_fable52,lab,Anthropic,Anthropic,Claude Fable 5.2,2026-11-09,Claude Fable 5.2,100,2026-11-09,0,matched,Claude Fable 5.1 (88),False,API access,,172.87
+openai_gpt62,lab,OpenAI,OpenAI,GPT-6.2 Astra,2026-11-17,GPT-6.2 Astra,100,2026-11-17,0,matched,GPT-6 Astra (91),False,API access,,171.38
+google_gemini4argon_card,lab,Google DeepMind,Google DeepMind,Gemini 4 Argon,2026-10-13,Gemini 4 Argon,100,2026-10-13,0,matched,Gemini 4 Carbon (89),False,API access,,166.28
+google_gemini4argon_safety,lab,Google DeepMind,Google DeepMind,Gemini 4 Argon,2026-10-13,Gemini 4 Argon,100,2026-10-13,0,matched,Gemini 4 Carbon (89),False,API access,,166.28
+google_gemini4neon_safety,lab,Google DeepMind,Google DeepMind,Gemini 4 Neon,2026-11-18,Gemini 4 Neon,100,2026-11-18,0,matched,Gemini Nano-2 (76),False,API access,,171.58

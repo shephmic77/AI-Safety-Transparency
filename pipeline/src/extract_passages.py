@@ -15,7 +15,7 @@ import re
 import pandas as pd
 import pymupdf
 from bs4 import BeautifulSoup
-from common import DOCS, PROC, SOURCES_CSV, norm_space
+from common import DOCS, PROC, SOURCES_CSV, FOOTER_NOISE, norm_space
 
 MIN_WORDS, MAX_WORDS = 60, 220
 TOC_RE = re.compile(r"(\.\s?){6,}|\.{6,}")             # dotted leaders in tables of contents
@@ -40,7 +40,7 @@ def pdf_blocks(path):
     doc = pymupdf.open(path)
     for pno, page in enumerate(doc, start=1):
         for b in page.get_text("blocks"):
-            t = norm_space(b[4])
+            t = norm_space(FOOTER_NOISE.sub(" ", norm_space(b[4])))   # drop page-footer canary text
             if t:
                 yield pno, t
 

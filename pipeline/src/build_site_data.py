@@ -6,6 +6,7 @@ The site only shows short excerpts (one sentence per passage) with a link to the
 document and page, never full report text.
 """
 import base64
+from datetime import date
 import json
 import re
 import numpy as np
@@ -172,7 +173,8 @@ def main():
         "labeler_eval": ev.round(3).to_dict("records"),
         "integration": iv.to_dict("records"),
         "retrieval_eval": tb.round(2).to_dict("records"),
-        "corpus": {"documents": int(df.doc_id.nunique()), "passages": int(len(df)),
+        "updated": date.today().isoformat(),
+        "corpus": {"documents": int(df.doc_id.nunique()), "models": int(len(summ)), "passages": int(len(df)),
                    "risk_passages": int(len(rel)), "lab_docs": int(df[df.source_type == "lab"].doc_id.nunique()),
                    "evaluator_docs": int(df[df.source_type == "evaluator"].doc_id.nunique())},
     }

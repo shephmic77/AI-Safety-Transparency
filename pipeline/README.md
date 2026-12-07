@@ -56,10 +56,13 @@ A working demo is at https://shlok1808.github.io/AI-Safety-Transparency/. It sho
 
 - The coverage grid, with one row per risk and one column per report. Click a square to read a short summary of
   what each company says about that risk, the passages behind it, and links to the pages.
-- A plain-English search over every passage of all 18 reports. Results are grouped by company, with independent
+- A plain-English search over every passage of all 23 reports. Results are grouped by company, with independent
   evaluators in their own block. The search runs the same language model as the pipeline (all-MiniLM-L6-v2)
   inside the browser, so no server is needed.
-- Our main findings, the list of reports, and links for further reading.
+- Our main findings and the list of reports.
+- A list of public incidents (misuse, security failures, unexpected model behaviour), each linked to its sources.
+  The list is kept by hand in `docs/data/incidents.json`.
+- A reading list grouped by kind of risk and by publisher, kept by hand in `docs/data/links.json`.
 
 To rebuild the website's data after running the pipeline:
 
@@ -77,12 +80,13 @@ one-sentence excerpts, each linked to the page in the original report.
 
 | Source | What it gives us |
 |---|---|
-| 13 company safety reports: Anthropic (4), OpenAI (3), Google DeepMind (3), Meta (1), Moonshot (2) | The text we label and search |
+| 18 company safety reports: Anthropic (5), OpenAI (4), Google DeepMind (6), Meta (1), Moonshot (2) | The text we label and search |
 | 5 independent evaluator reports: METR (3), US CAISI (1), an outside evaluation of Kimi K2.5 (1) | An outside view of the same models |
 | MIT AI Risk Repository, version 4 | 24 risk categories and 1,507 example risks with known labels |
 | Epoch AI model data and Capabilities Index | Release date, open or closed weights, and a capability score for each model |
 
-In total: 18 documents, about 1,260 pages, split into 3,271 passages.
+In total: 23 documents, about 1,900 pages, split into 4,865 passages. The newest reports are for Claude Fable 5.2,
+GPT-6.2, Gemini 4 Argon and Gemini 4 Neon (October and November 2026). The list was last updated on December 7, 2026.
 
 ## How it works
 
@@ -90,7 +94,7 @@ In total: 18 documents, about 1,260 pages, split into 3,271 passages.
    the page number for each one. Tables of contents and reference lists are removed.
 2. **Match each report to its model in Epoch.** Names and dates don't always line up. For example, Epoch dates o3 to
    when it was announced (December 2024), but its safety report came out in April 2025. So we use fuzzy name
-   matching, only compare models from the same company, and check that the dates are close. All 18 reports matched.
+   matching, only compare models from the same company, and check that the dates are close. All 23 reports matched.
 3. **Label each passage with a risk category.** We use three simple methods:
    - compare the passage to MIT's 1,507 example risks and take the category of the closest ones,
    - compare the passage to the written definition of each category,
@@ -110,19 +114,22 @@ These are preliminary results.
 - **Labeling works better combined.** We tested the labelers on MIT's example risks, where we know the right answer.
   The combined labeler scored 0.534 (macro-F1, where 1.0 is perfect and random guessing is about 0.04). The best
   single method scored 0.496.
-- **Closed models' reports cover more risks.** Reports for closed-weight models cover 11.6 of the 24 risk
+- **Longer reports cover more risks.** Google's short Gemini 3 cards cover 1 to 6 categories. Its 217-page Gemini 4
+  Argon safety report covers 15, the same as the long Anthropic and Meta reports. So a sparse column often
+  reflects a short document.
+- **Closed models' reports cover more risks.** Reports for closed-weight models cover 12.1 of the 24 risk
   categories on average. The open-weight Kimi reports cover 6.0.
 - **Coverage hasn't clearly grown over time.** Newer or more capable models don't have broader reports. With only
-  12 models, though, this is weak evidence.
-- **"Missing" risks need double-checking.** We found 35 cases where a model's report seemed to skip a risk that most
-  other reports cover. When we searched again with keywords and text similarity, only 17 held up. The rest were
+  16 models, though, this is weak evidence.
+- **"Missing" risks need double-checking.** We found 38 cases where a model's report seemed to skip a risk that most
+  other reports cover. When we searched again with keywords and text similarity, only 18 held up. The rest were
   labeling mistakes. So a gap is only reported after this second search.
 - **Independent evaluators look at different risks.** METR's reports on GPT-5 and o3 spend 71-76% of their risk
   discussion on autonomy and AI research risks. OpenAI's own reports spend 34-36% on those.
-- **Combining sources adds something.** Plain keyword search over the reports agrees with our labels 78% of the
+- **Combining sources adds something.** Plain keyword search over the reports agrees with our labels 79% of the
   time, but it can't tell you anything about release dates, capability, or open vs closed models. That needs the
   Epoch data.
-- **The search tool works.** Six example searches each returned cited passages from 11-14 models
+- **The search tool works.** Six example searches each returned cited passages from 15-17 models
   (see `outputs/task_b_example_outputs.md`).
 
 ## What's in `outputs/`
