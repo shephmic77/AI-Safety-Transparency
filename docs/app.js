@@ -1,16 +1,18 @@
 const data = await (await fetch("data/site.json")).json();
 const cats = data.categories;
-const catName = Object.fromEntries(cats.map(c => [c.code, c.name]));
+const cat = Object.fromEntries(cats.map(c => [c.code, c]));
+const models = data.models;
 const X = data.excerpts;
 const gapMap = {};
 for (const g of data.gaps) if (g.verification === "confirmed gap") gapMap[`${g.model}|${g.subdomain}`] = g;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const month = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", year: "numeric" });
-const SHORT = {
-  "Discrimination & Toxicity": "Discrimination & toxicity", "Privacy & Security": "Privacy & security",
-  "Misinformation": "Misinfor­mation", "Malicious Actors & Misuse": "Malicious use",
-  "Human-Computer Interaction": "Human interaction", "Socioeconomic & Environmental": "Socioeconomic & environmental",
-  "AI System Safety, Failures & Limitations": "AI system safety & failures",
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+const DOMAIN = {
+  "Discrimination & Toxicity": "Discrimination and toxicity", "Privacy & Security": "Privacy and security",
+  "Misinformation": "Misinformation", "Malicious Actors & Misuse": "Malicious actors and misuse",
+  "Human-Computer Interaction": "Human-computer interaction", "Socioeconomic & Environmental": "Socioeconomic and environmental",
+  "AI System Safety, Failures & Limitations": "AI system safety, failures and limitations",
 };
 
 document.querySelectorAll("[data-stat]").forEach(el => {
@@ -18,85 +20,160 @@ document.querySelectorAll("[data-stat]").forEach(el => {
 });
 
 // ---------- shared quote renderer ----------
-function quote(e) {
-  const tags = (e.kind === "evaluator" ? '<span class="tag ev">independent evaluator</span>' : "") +
-    (e.evidence === "checkable result" ? '<span class="tag">reports a measured result</span>' : "");
+// brief = the report is already named above the quote, so the footer only needs the page link
+function quote(e, brief) {
+  const tags = (e.evidence === "checkable result" ? '<span class="tag">reports a measured result</span>' : "");
   const t = /^[a-z]/.test(e.text) ? "..." + e.text : e.text;
-  return `<blockquote><p>“${esc(t)}”</p><footer>${esc(e.doc)}, <a href="${esc(e.url)}" target="_blank" rel="noopener">page ${e.page}</a>${tags}</footer></blockquote>`;
+  const page = `<a href="${esc(e.url)}" target="_blank" rel="noopener">${brief ? "Page" : "page"} ${e.page}</a>`;
+  return `<blockquote><p>“${esc(t)}”</p><footer>${brief ? page : `${esc(e.doc)}, ${page}`}${tags}</footer></blockquote>`;
 }
 
-// ---------- coverage grid ----------
+// ---------- coverage grid: one row per risk, one column per report ----------
 const level = n => (n === 0 ? 0 : n === 1 ? 1 : n < 6 ? 2 : n < 15 ? 3 : 4);
+const cellOf = (m, code) => data.cells[`${m.model}|${code}`];
 const domains = [];
 for (const c of cats) {
   const last = domains[domains.length - 1];
-  if (last && last.name === c.domain) last.n++;
-  else domains.push({ name: c.domain, n: 1 });
+  if (last && last.name === c.domain) last.cats.push(c);
+  else domains.push({ name: c.domain, cats: [c] });
 }
-const table = document.getElementById("cov");
-let html = '<colgroup><col>' + cats.map(() => '<col class="c">').join("") + "</colgroup>";
-html += "<thead><tr><th></th>" +
-  domains.map(d => `<th class="dom" colspan="${d.n}" scope="colgroup" title="${esc(d.name)}">${SHORT[d.name] || esc(d.name)}</th>`).join("") +
-  "</tr><tr><th></th>" + cats.map(c => `<th class="code" scope="col" title="${esc(c.name)}">${c.code}</th>`).join("") +
-  "</tr></thead><tbody>";
-let prevDev = null;
-for (const m of data.models) {
-  const start = m.developer !== prevDev;
-  prevDev = m.developer;
-  html += `<tr class="${start ? "dev-start" : ""}"><th class="row" scope="row">${esc(m.model)}<small>${esc(m.developer)}, ${month(m.report_date)}${m.open_weights ? ", open weights" : ""}</small></th>`;
-  for (const c of cats) {
-    const key = `${m.model}|${c.code}`;
-    const n = data.cells[key]?.n || 0;
-    const gap = gapMap[key] ? " gap" : "";
-    const label = `${m.model}, ${c.code} ${c.name}: ${n === 0 ? "not found" : n + " passage" + (n > 1 ? "s" : "")}${gap ? ", most other reports cover it" : ""}`;
-    html += `<td><button class="cell${gap}" data-l="${level(n)}" data-key="${esc(key)}" aria-pressed="false" aria-label="${esc(label)}" title="${esc(label)}"></button></td>`;
-  }
-  html += "</tr>";
-}
-table.innerHTML = html + "</tbody>";
+const devs = [];
+models.forEach((m, i) => {
+  m.i = i;
+  const last = devs[devs.length - 1];
+  if (last && last.name === m.developer) last.models.push(m);
+  else devs.push({ name: m.developer, models: [m] });
+});
+// a narrow empty column separates one company's reports from the next
+const NCOLS = 1 + models.length + devs.length - 1;
+const perDev = fn => devs.map((d, k) => (k ? '<td class="sp"></td>' : "") + d.models.map(fn).join("")).join("");
+const twoLine = name => { const k = name.indexOf(" "); return k < 0 ? esc(name) : `${esc(name.slice(0, k))}<br>${esc(name.slice(k + 1))}`; };
 
-const detail = document.getElementById("detail");
-let pressed = null;
-function showCell(b, scroll) {
-  if (pressed) pressed.setAttribute("aria-pressed", "false");
-  b.setAttribute("aria-pressed", "true");
-  pressed = b;
-  const key = b.dataset.key;
-  const [model, code] = key.split("|");
-  const cell = data.cells[key];
-  const m = data.models.find(x => x.model === model);
-  let h = `<h3>${esc(model)}</h3><p class="cat">${code} ${esc(catName[code])}</p>`;
+const table = document.getElementById("cov");
+let html = '<colgroup><col class="risk">' +
+  devs.map((d, k) => (k ? '<col class="sp">' : "") + d.models.map(() => '<col class="c">').join("")).join("") + "</colgroup>";
+html += '<thead><tr class="devs"><th class="corner"></th>' +
+  devs.map((d, k) => (k ? '<th class="sp"></th>' : "") +
+    `<th class="dev" colspan="${d.models.length}" scope="colgroup">${esc(d.name)}${d.models.every(m => m.open_weights) ? "<small>open weights</small>" : ""}</th>`).join("") +
+  '</tr><tr class="mods"><th class="corner"></th>' +
+  devs.map((d, k) => (k ? '<th class="sp"></th>' : "") + d.models.map(m =>
+    `<th class="model" scope="col" data-mi="${m.i}"><a href="${esc(m.reports[0].url)}" target="_blank" rel="noopener" title="Open the report: ${esc(m.reports[0].title)}">${twoLine(m.model)}</a><small>${month(m.report_date)}</small></th>`).join("")).join("") +
+  "</tr></thead><tbody>";
+for (const d of domains) {
+  html += `<tr class="dom"><th colspan="${NCOLS}" scope="rowgroup">${DOMAIN[d.name] || esc(d.name)}</th></tr>`;
+  for (const c of d.cats) {
+    html += `<tr data-code="${c.code}"><th class="risk" scope="row"><button type="button" class="risk-btn" data-code="${c.code}"><span class="code">${c.code}</span><span>${esc(c.name)}</span></button></th>`;
+    html += perDev(m => {
+      const n = cellOf(m, c.code)?.n || 0;
+      const gap = gapMap[`${m.model}|${c.code}`] ? " gap" : "";
+      const label = `${m.model}, ${c.code} ${c.name}: ${n === 0 ? "not found" : plural(n, "passage")}${gap ? ", most other reports cover it" : ""}`;
+      return `<td><button type="button" class="cell${gap}" data-l="${level(n)}" data-mi="${m.i}" data-code="${c.code}" aria-pressed="false" aria-label="${esc(label)}"></button></td>`;
+    });
+    html += "</tr>";
+  }
+}
+html += `</tbody><tfoot><tr><th scope="row">Risks covered, out of 24</th>${perDev(m => `<td>${m.covered}</td>`)}</tr></tfoot>`;
+table.innerHTML = html;
+
+// the detail drawer opens as a full-width row right under the risk that was clicked
+const drawerRow = document.createElement("tr");
+drawerRow.className = "drawer-row";
+drawerRow.innerHTML = `<td colspan="${NCOLS}"><div class="drawer" aria-live="polite"></div></td>`;
+const drawer = drawerRow.firstChild.firstChild;
+let openState = null;
+
+function bestModel(code) {
+  let best = 0, n = 0;
+  for (const m of models) { const c = cellOf(m, code); if (c && c.n > n) { n = c.n; best = m.i; } }
+  return best;
+}
+
+function drawerHTML(code, mi) {
+  const c = cat[code], m = models[mi], cell = cellOf(m, code);
+  const covering = models.filter(x => cellOf(x, code)).length;
+  const evs = (data.browse[code] || []).map(i => X[i]).filter(e => e.kind === "evaluator");
+  const links = m.reports.map(r => `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>`).join(" and ");
+  let h = `<div class="d-head"><div><h3><span class="code">${code}</span> ${esc(c.name)}</h3><p class="def">${esc(c.definition)}</p></div>` +
+    `<button type="button" class="d-close">Close</button></div>`;
+  h += `<div class="d-report"><h4>${esc(m.model)}<small>${esc(m.developer)}, ${month(m.report_date)}</small></h4>`;
   if (!cell) {
-    h += gapMap[key]
+    h += gapMap[`${m.model}|${code}`]
       ? `<p class="gapnote">Nothing about this risk was found in this report, even after a second keyword and similarity search. Most other reports in the grid do cover it.</p>`
       : `<p class="meta">No passage in this report was labeled with this risk.</p>`;
   } else {
-    h += `<p class="meta">${cell.n} passage${cell.n > 1 ? "s" : ""} about this risk. The most relevant:</p>` +
-      cell.ids.map(i => quote(X[i])).join("");
+    h += `<p class="meta">${cell.n === 1 ? "1 passage about this risk:" : cell.n <= cell.ids.length ? `${cell.n} passages about this risk:` : `${cell.n} passages about this risk. The ${cell.ids.length} most relevant:`}</p>` +
+      `<div class="qcols">${cell.ids.map(i => quote(X[i], true)).join("")}</div>`;
   }
-  h += `<p class="foot-meta">${esc(model)}'s report covers ${m.covered} of the 24 categories. ${Math.round(m.checkable_share * 100)}% of its risk passages report a measured result.${m.eci ? ` Epoch capability score: ${m.eci}.` : ""}</p>`;
-  detail.innerHTML = h;
-  if (scroll && window.matchMedia("(max-width: 1100px)").matches) detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  h += `<p class="d-foot">Source: ${links}. ${covering} of the ${models.length} company reports mention this risk. Pick another square in this row to compare.</p></div>`;
+  if (evs.length) {
+    h += `<div class="d-evals"><h4>Independent evaluators on this risk</h4><div class="qcols">` +
+      evs.map(e => `<div><p class="who"><strong>${esc(e.source)}</strong> on ${esc(e.model)}</p>${quote(e)}</div>`).join("") + "</div></div>";
+  }
+  return h;
 }
-table.addEventListener("click", ev => { const b = ev.target.closest(".cell"); if (b) showCell(b, true); });
-showCell(table.querySelector('[data-key="GPT-5|4.2"]') || table.querySelector(".cell"), false);
 
-// ---------- browse by category ----------
-const sel = document.getElementById("risk-select");
-sel.innerHTML = domains.map(d => `<optgroup label="${esc(d.name)}">` +
-  cats.filter(c => c.domain === d.name).map(c => `<option value="${c.code}">${c.code} ${esc(c.name)}</option>`).join("") +
-  "</optgroup>").join("");
-sel.value = "7.1";
-const browse = document.getElementById("browse");
-const who = e => `<p class="who"><strong>${esc(e.source)}</strong> on ${esc(e.model)}</p>`;
-function showBrowse() {
-  const list = (data.browse[sel.value] || []).map(i => X[i]);
-  browse.innerHTML = list.length
-    ? list.map(e => `<li>${who(e)}${quote(e)}</li>`).join("")
-    : "<li>No document in our collection has a passage labeled with this risk. Try another category in the same group.</li>";
+function showCell(code, mi, reveal) {
+  const tr = table.querySelector(`tr[data-code="${code}"]`);
+  const before = tr.getBoundingClientRect().top;
+  closeDrawer(true);
+  tr.classList.add("open");
+  tr.querySelector(`.cell[data-mi="${mi}"]`).setAttribute("aria-pressed", "true");
+  table.querySelector(`th.model[data-mi="${mi}"]`).classList.add("on");
+  drawer.innerHTML = drawerHTML(code, mi);
+  tr.after(drawerRow);
+  openState = { code, mi };
+  // keep the clicked row where it was on screen, then bring the drawer into view if it is cut off
+  window.scrollBy(0, tr.getBoundingClientRect().top - before);
+  const head = table.tHead.getBoundingClientRect().height;
+  const r = drawerRow.getBoundingClientRect(), top = tr.getBoundingClientRect().top;
+  if (reveal) window.scrollBy({ top: top - head - 12, behavior: "smooth" });
+  else if (r.bottom > innerHeight) window.scrollBy({ top: Math.min(r.bottom - innerHeight + 16, top - head - 12), behavior: "smooth" });
 }
-sel.addEventListener("change", showBrowse);
-showBrowse();
+
+function closeDrawer(keep) {
+  table.querySelectorAll('.cell[aria-pressed="true"]').forEach(b => b.setAttribute("aria-pressed", "false"));
+  table.querySelectorAll("tr.open").forEach(r => r.classList.remove("open"));
+  table.querySelectorAll("th.model.on").forEach(t => t.classList.remove("on"));
+  if (!keep) { drawerRow.remove(); openState = null; }
+}
+
+table.addEventListener("click", ev => {
+  if (ev.target.closest(".d-close")) { closeDrawer(); return; }
+  const b = ev.target.closest(".cell");
+  if (b) {
+    if (openState && openState.code === b.dataset.code && openState.mi === +b.dataset.mi) closeDrawer();
+    else showCell(b.dataset.code, +b.dataset.mi);
+    return;
+  }
+  const r = ev.target.closest(".risk-btn");
+  if (r) {
+    if (openState && openState.code === r.dataset.code) closeDrawer();
+    else showCell(r.dataset.code, bestModel(r.dataset.code));
+  }
+});
+document.addEventListener("keydown", ev => { if (ev.key === "Escape" && openState) closeDrawer(); });
+
+// hover: a small label for the square, and its column heading lights up
+const tip = document.getElementById("tip");
+function showTip(b) {
+  const m = models[+b.dataset.mi], n = cellOf(m, b.dataset.code)?.n || 0;
+  const gap = b.classList.contains("gap");
+  tip.innerHTML = `<strong>${esc(m.model)}</strong>${n ? plural(n, "passage") + " on this risk" : gap ? "Not found. Most other reports cover it" : "Not found in this report"}`;
+  tip.hidden = false;
+  const r = b.getBoundingClientRect();
+  tip.style.left = `${r.left + r.width / 2 + scrollX}px`;
+  tip.style.top = `${r.top + scrollY}px`;
+  table.querySelectorAll("th.model.hl").forEach(t => t.classList.remove("hl"));
+  table.querySelector(`th.model[data-mi="${b.dataset.mi}"]`).classList.add("hl");
+}
+function hideTip() {
+  tip.hidden = true;
+  table.querySelectorAll("th.model.hl").forEach(t => t.classList.remove("hl"));
+}
+table.addEventListener("mouseover", ev => { const b = ev.target.closest(".cell"); if (b) showTip(b); else hideTip(); });
+table.addEventListener("mouseleave", hideTip);
+table.addEventListener("focusin", ev => { const b = ev.target.closest(".cell"); if (b) showTip(b); else hideTip(); });
+table.addEventListener("focusout", hideTip);
 
 // ---------- live search (runs the embedding model in the browser) ----------
 const dim = data.search.dim;
@@ -104,6 +181,7 @@ const unpack = b64 => { const s = atob(b64); const a = new Int8Array(s.length); 
 const V = unpack(data.search.vectors);
 const status = document.getElementById("status"), results = document.getElementById("ask-results");
 const input = document.getElementById("q");
+const who = e => `<p class="who"><strong>${esc(e.source)}</strong> on ${esc(e.model)}</p>`;
 let embedder = null, loading = null;
 
 async function getEmbedder() {
@@ -155,7 +233,7 @@ async function runSearch(text) {
     status.textContent = "The search model couldn't load (no internet?), so these are keyword matches instead.";
   }
   const catChips = topCats.length
-    ? `<div class="cats">Closest risk categories: ${topCats.map(c => `<button class="chip cat" data-cat="${c}">${c} ${esc(catName[c])}</button>`).join("")}</div>`
+    ? `<div class="cats">Closest risk categories: ${topCats.map(c => `<button class="chip cat" data-cat="${c}">${c} ${esc(cat[c].name)}</button>`).join("")}</div>`
     : "";
   results.innerHTML = catChips + (hits.length
     ? `<ol class="quotes">${hits.map(([, i]) => `<li>${who(X[i])}${quote(X[i])}</li>`).join("")}</ol>`
@@ -165,7 +243,7 @@ async function runSearch(text) {
 document.getElementById("ask-form").addEventListener("submit", ev => { ev.preventDefault(); runSearch(input.value); });
 results.addEventListener("click", ev => {
   const c = ev.target.closest("[data-cat]");
-  if (c) { sel.value = c.dataset.cat; showBrowse(); sel.scrollIntoView({ behavior: "smooth", block: "center" }); }
+  if (c) showCell(c.dataset.cat, bestModel(c.dataset.cat), true);
 });
 const EXAMPLES = ["Can the model help someone make a biological weapon?", "Does the model hide its abilities during testing?",
   "Do people get emotionally attached to the chatbot?", "Can the model be tricked by prompt injection?", "Is the model's welfare considered?"];
@@ -174,13 +252,12 @@ document.getElementById("examples").addEventListener("click", ev => { const b = 
 input.addEventListener("focus", () => getEmbedder().catch(() => {}), { once: true });
 
 // ---------- findings ----------
-const ms = data.models;
-const closed = ms.filter(m => !m.open_weights), open = ms.filter(m => m.open_weights);
+const closed = models.filter(m => !m.open_weights), open = models.filter(m => m.open_weights);
 const avg = a => (a.reduce((s, m) => s + m.covered, 0) / a.length).toFixed(1);
 const fused = data.labeler_eval.find(r => r.labeler.startsWith("Fused"));
 const bestSingle = Math.max(...data.labeler_eval.filter(r => r.labeler.startsWith("L")).map(r => r.macro_f1));
 const confirmed = data.gaps.filter(g => g.verification === "confirmed gap").length;
-const maxCheck = Math.round(Math.max(...ms.map(m => m.checkable_share)) * 100);
+const maxCheck = Math.round(Math.max(...models.map(m => m.checkable_share)) * 100);
 document.getElementById("findings").innerHTML = `
   <p><strong>Reports for closed models cover about twice as many risks.</strong> Closed-weight models' reports cover ${avg(closed)} of the 24 categories on average. The two open-weight Kimi reports cover ${avg(open)}.</p>
   <p><strong>Reports haven't clearly broadened over time.</strong> Newer and more capable models don't have reports that cover more categories. With 12 models, this is weak evidence either way.</p>
@@ -192,3 +269,10 @@ const lve = data.lab_vs_evaluator.filter(r => r.risk_domain.startsWith("AI Syste
 const bar = (cls, share, label) => `<div class="bar ${cls}"><div class="track"><div class="fill" style="width:${share * 100}%"></div></div><span>${label}, ${Math.round(share * 100)}%</span></div>`;
 document.getElementById("lve").innerHTML = lve.map(r =>
   `<div class="bar-row"><span class="m">${esc(r.model)}</span>${bar("lab", r.lab_share, "Company report")}${bar("eval", r.evaluator_share, "Independent evaluator")}</div>`).join("");
+
+// ---------- the reports we read ----------
+document.getElementById("docs").innerHTML = `<caption>The ${data.documents.length} reports, with links</caption>
+  <thead><tr><th scope="col">Report</th><th scope="col">Published by</th><th scope="col">Model</th><th scope="col">Date</th><th scope="col">Length</th></tr></thead><tbody>` +
+  data.documents.map(d => `<tr><td><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.title)}</a></td>` +
+    `<td>${esc(d.source)}${d.kind === "evaluator" ? ", independent evaluator" : ""}</td><td>${esc(d.model)}</td><td>${month(d.date)}</td>` +
+    `<td>${d.pages ? d.pages + " pages" : "Web page"}</td></tr>`).join("") + "</tbody>";

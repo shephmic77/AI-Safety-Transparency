@@ -10,8 +10,9 @@ import json
 import re
 import numpy as np
 import pandas as pd
+import pymupdf
 from sentence_transformers import SentenceTransformer
-from common import PROC, OUT, ROOT, EMBED_MODEL, UNMAPPED
+from common import PROC, OUT, ROOT, DOCS, EMBED_MODEL, UNMAPPED
 
 SITE = ROOT.parent / "docs" / "data"
 SITE.mkdir(parents=True, exist_ok=True)
@@ -37,6 +38,15 @@ def best_sentence(text, qv):
 
 def link(url, page, fmt_pdf):
     return f"{url}#page={page}" if fmt_pdf else url
+
+
+def page_count(doc_id):
+    """Number of pages in the local copy of a PDF report (None for web pages)."""
+    f = DOCS / f"{doc_id}.pdf"
+    if not f.exists():
+        return None
+    with pymupdf.open(f) as d:
+        return d.page_count
 
 
 def main():
@@ -104,9 +114,20 @@ def main():
     iv = pd.read_csv(OUT / "integration_value.csv", dtype={"subdomain": str})
     tb = pd.read_csv(OUT / "task_b_retrieval_eval.csv")
 
+    # every source document, so the site can link each model name to its report
+    documents = [{"id": r.doc_id, "title": r.doc_title, "source": r.developer, "kind": r.source_type,
+                  "model": r.model_name, "date": r.report_date, "url": r.url, "pages": page_count(r.doc_id)}
+                 for r in src.itertuples()]
+    reports = {}
+    for d in documents:
+        if d["kind"] == "lab":
+            reports.setdefault(d["model"], []).append({"title": d["title"], "url": d["url"], "pages": d["pages"]})
+
     site = {
         "categories": tax.rename(columns={"subdomain": "code"}).to_dict("records"),
+        "documents": documents,
         "models": [{"model": r.model, "developer": r.developer, "report_date": r.report_date,
+                    "reports": reports[r.model],
                     "open_weights": bool(r.open_weights), "eci": None if pd.isna(r.eci) else round(float(r.eci), 1),
                     "risk_passages": int(r.risk_passages), "covered": int(r.subdomains_covered),
                     "checkable_share": float(r.checkable_share)} for r in summ.itertuples()],
