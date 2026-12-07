@@ -79,7 +79,9 @@ def load():
     pid = pd.read_csv(PROC / "passages.csv").passage_id
     E = np.load(PROC / "emb_passages.npy")[pd.Index(pid).get_indexer(df.passage_id)]
     df["text"] = df.text.str.replace(FOOTER_NOISE, " ", regex=True)      # page-footer canary, not report text
-    keep = ~df.is_duplicate.values & (df.text.str.split().str.len() >= 5).values
+    # also leave out a passage that is itself a block of canary notices (last page of one report)
+    notice = df.text.str.contains(r"EVAL CA-? ?NARY", case=False, regex=True).values
+    keep = ~df.is_duplicate.values & (df.text.str.split().str.len() >= 5).values & ~notice
     return df[keep].reset_index(drop=True), E[keep]
 
 
