@@ -1,0 +1,359 @@
+{
+ "checked_on": "2026-12-07",
+ "hubs": [
+  {
+   "publisher": "Anthropic",
+   "title": "Research",
+   "url": "https://www.anthropic.com/research",
+   "blurb": "Anthropic's main research index, with team pages for alignment, interpretability, societal impacts, economics and the Frontier Red Team."
+  },
+  {
+   "publisher": "Anthropic",
+   "title": "Alignment Science Blog",
+   "url": "https://alignment.anthropic.com/",
+   "blurb": "Research notes and early findings from Anthropic's Alignment Science team on steering, controlling and evaluating advanced AI systems."
+  },
+  {
+   "publisher": "Anthropic",
+   "title": "Frontier Red Team",
+   "url": "https://www.anthropic.com/research/team/frontier-red-team",
+   "blurb": "Posts from the team that stress-tests AI systems, covering cybersecurity, national security and autonomous systems."
+  },
+  {
+   "publisher": "OpenAI",
+   "title": "Research",
+   "url": "https://openai.com/research/index/",
+   "blurb": "OpenAI's index of research posts and model releases, listed by date."
+  },
+  {
+   "publisher": "OpenAI",
+   "title": "Research and releases",
+   "url": "https://openai.com/safety-alignment/",
+   "blurb": "OpenAI's safety and alignment hub, with dated research notes on alignment, evaluations, safeguards and user safety."
+  },
+  {
+   "publisher": "Goodfire",
+   "title": "Research & writings",
+   "url": "https://www.goodfire.com/research",
+   "blurb": "Goodfire's searchable list of its interpretability research and writings."
+  },
+  {
+   "publisher": "Google DeepMind",
+   "title": "AGI Safety & Alignment Research at GDM",
+   "url": "https://gdmalignment.substack.com/",
+   "blurb": "Blog from Google DeepMind's alignment team on building AI safely, with posts on scheming tests, monitorability and agent security."
+  },
+  {
+   "publisher": "Meta",
+   "title": "AI at Meta Research",
+   "url": "https://ai.meta.com/research/",
+   "blurb": "Meta's AI research page, with model releases, publications and a safety section that links its preparedness reports."
+  },
+  {
+   "publisher": "METR",
+   "title": "Research",
+   "url": "https://metr.org/research/",
+   "blurb": "METR's publications on measuring AI capabilities, monitoring AI for severe misbehavior, and how often AI systems show such behavior."
+  },
+  {
+   "publisher": "Apollo Research",
+   "title": "Our research",
+   "url": "https://www.apolloresearch.ai/research",
+   "blurb": "Publications on how scheming emerges in frontier AI and how to detect it, grouped under science, monitoring and governance."
+  },
+  {
+   "publisher": "Redwood Research",
+   "title": "Our Research",
+   "url": "https://www.redwoodresearch.org/research",
+   "blurb": "Papers, reports and blog posts on keeping AI systems safe even if they are misaligned, including AI control work."
+  },
+  {
+   "publisher": "UK AI Security Institute",
+   "title": "Research",
+   "url": "https://www.aisi.gov.uk/research",
+   "blurb": "Research papers and blog posts from the UK AI Security Institute, tagged by area such as red team, cyber, chem-bio, control and alignment."
+  },
+  {
+   "publisher": "NIST CAISSI (formerly CAISI)",
+   "title": "Center for Advancing Innovation and Standards for Super Intelligence (CAISSI)",
+   "url": "https://www.nist.gov/caissi",
+   "blurb": "NIST's center for testing commercial AI systems, with model cyber assessments, draft evaluation guidance and news."
+  },
+  {
+   "publisher": "Transluce",
+   "title": "Research",
+   "url": "https://transluce.org/research",
+   "blurb": "Research posts and independent evaluations from a nonprofit lab, covering incident investigations, evaluations and training models for oversight."
+  },
+  {
+   "publisher": "FAR.AI",
+   "title": "AI Safety Research",
+   "url": "https://www.far.ai/research",
+   "blurb": "FAR.AI's research agendas and publications on AI security, red-teaming and deception detection."
+  },
+  {
+   "publisher": "Epoch AI",
+   "title": "Our latest work",
+   "url": "https://epoch.ai/latest",
+   "blurb": "Epoch AI's newest reports and data insights on AI trends, such as compute spending, inference capacity and model capabilities."
+  },
+  {
+   "publisher": "MIT AI Risk Initiative (MIT FutureTech)",
+   "title": "MIT AI Risk Initiative",
+   "url": "https://airisk.mit.edu/",
+   "blurb": "Home of the AI Risk Repository, plus an incident tracker, a governance map and other datasets on AI risks."
+  },
+  {
+   "publisher": "GovAI",
+   "title": "Research",
+   "url": "https://www.governance.ai/research",
+   "blurb": "Papers, technical reports and policy briefs on AI governance, including regulation, risk management, biosecurity and labor market effects."
+  },
+  {
+   "publisher": "Center for AI Safety",
+   "title": "CAIS AI Safety Research",
+   "url": "https://safe.ai/work/research",
+   "blurb": "The Center for AI Safety's conceptual papers on societal risks and technical work such as benchmarks and safety methods."
+  },
+  {
+   "publisher": "International AI Safety Report",
+   "title": "International AI Safety Report",
+   "url": "https://internationalaisafetyreport.org/",
+   "blurb": "Annual reports, policymaker summaries and shorter key updates that review the science on general-purpose AI capabilities and risks."
+  }
+ ],
+ "by_domain": {
+  "1": [
+   {
+    "publisher": "Anthropic",
+    "title": "Evaluating and mitigating discrimination in language model decisions",
+    "url": "https://www.anthropic.com/research/evaluating-and-mitigating-discrimination-in-language-model-decisions",
+    "blurb": "A 2023 study that tests a language model for biased decisions across 70 scenarios and shows prompt changes that reduce the bias."
+   },
+   {
+    "publisher": "OpenAI",
+    "title": "Evaluating fairness in ChatGPT",
+    "url": "https://openai.com/index/evaluating-fairness-in-chatgpt/",
+    "blurb": "A 2024 study of whether ChatGPT's answers change with a user's name, and how often the differences reflect harmful stereotypes."
+   },
+   {
+    "publisher": "Anthropic",
+    "title": "Claude's values across models and languages",
+    "url": "https://www.anthropic.com/research/claude-values-models-languages",
+    "blurb": "A July 2026 study of how Claude's expressed values differ across models and 20 languages, including gaps for some language communities."
+   },
+   {
+    "publisher": "MLCommons",
+    "title": "AILuminate",
+    "url": "https://mlcommons.org/ailuminate/",
+    "blurb": "Independent benchmarks that test AI systems for safety across 12 hazard categories and for resistance to jailbreaks, with published results."
+   }
+  ],
+  "2": [
+   {
+    "publisher": "Anthropic",
+    "title": "Clio: A system for privacy-preserving insights into real-world AI use",
+    "url": "https://www.anthropic.com/research/clio",
+    "blurb": "Describes a tool that groups anonymized Claude conversations into topic clusters to study AI use without exposing individual users' data."
+   },
+   {
+    "publisher": "Anthropic",
+    "title": "Mitigating the risk of prompt injections in browser use",
+    "url": "https://www.anthropic.com/research/prompt-injection-defenses",
+    "blurb": "Reports how new safeguards help a browser agent resist hidden malicious instructions on websites, and says the risk is not solved."
+   },
+   {
+    "publisher": "Meta",
+    "title": "Llama Protections",
+    "url": "https://dev.meta.ai/llama/llama-protections",
+    "blurb": "Meta's open-source safety tools, including Llama Guard, Prompt Guard, LlamaFirewall, Code Shield and the CyberSecEval security tests."
+   },
+   {
+    "publisher": "OWASP Gen AI Security Project",
+    "title": "2025 Top 10 Risk & Mitigations for LLMs and Gen AI Apps",
+    "url": "https://genai.owasp.org/llm-top-10/",
+    "blurb": "A ranked list of security risks for LLM applications, starting with prompt injection and sensitive information disclosure."
+   }
+  ],
+  "3": [
+   {
+    "publisher": "Anthropic",
+    "title": "Looking back on the 2026 midterms",
+    "url": "https://www.anthropic.com/research/2026-midterms",
+    "blurb": "Reviews how people used Claude during the 2026 US midterms and the accounts banned for fake news sites and influence campaigns."
+   },
+   {
+    "publisher": "OpenAI",
+    "title": "Why language models hallucinate",
+    "url": "https://openai.com/index/why-language-models-hallucinate/",
+    "blurb": "Argues that models state false answers confidently because training and tests reward guessing over admitting uncertainty."
+   },
+   {
+    "publisher": "Google DeepMind",
+    "title": "Google SynthID",
+    "url": "https://deepmind.google/models/synthid/",
+    "blurb": "Describes a watermarking tool that marks AI-generated images, video, audio and text so the content can be identified later."
+   },
+   {
+    "publisher": "Epoch AI",
+    "title": "People spot AI-generated images from recent models 54% of the time, close to chance",
+    "url": "https://epoch.ai/data-insights/ai-image-detection-accuracy",
+    "blurb": "A December 2026 survey result showing US adults identify images from recent AI models only slightly better than guessing."
+   }
+  ],
+  "4": [
+   {
+    "publisher": "Anthropic",
+    "title": "Threat Intelligence",
+    "url": "https://www.anthropic.com/threat-intelligence",
+    "blurb": "Anthropic's team page listing its reports on real-world misuse of Claude, including the September 2026 misuse report."
+   },
+   {
+    "publisher": "OpenAI",
+    "title": "Disrupting malicious uses of AI",
+    "url": "https://openai.com/index/disrupting-malicious-ai-uses/",
+    "blurb": "OpenAI's February 2026 threat report page, with case studies of detecting and stopping malicious uses of its models."
+   },
+   {
+    "publisher": "Google Threat Intelligence Group",
+    "title": "GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold",
+    "url": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold",
+    "blurb": "A November 2026 report on threat actors using autonomous multi-agent attack frameworks, automated exploit pipelines and stolen LLM access."
+   },
+   {
+    "publisher": "UK AI Security Institute",
+    "title": "Frontier AI Trends Report",
+    "url": "https://www.aisi.gov.uk/frontier-ai-trends-report",
+    "blurb": "Summarizes AISI's test results on frontier models for cyber, chemistry and biology, autonomy, loss-of-control risks and safeguards."
+   }
+  ],
+  "5": [
+   {
+    "publisher": "Anthropic",
+    "title": "Societal Impacts",
+    "url": "https://www.anthropic.com/research/team/societal-impacts",
+    "blurb": "Anthropic's team page for studies of how AI affects people, including a December 2026 wellbeing study of 2,000 Claude users."
+   },
+   {
+    "publisher": "Anthropic",
+    "title": "Disempowerment patterns in real-world AI usage",
+    "url": "https://www.anthropic.com/research/disempowerment-patterns",
+    "blurb": "Analyzes about 1.5 million Claude conversations for cases where AI may undermine a user's independent judgment."
+   },
+   {
+    "publisher": "OpenAI",
+    "title": "Early methods for studying affective use and emotional well-being on ChatGPT",
+    "url": "https://openai.com/index/affective-use-study/",
+    "blurb": "A study with MIT Media Lab that combines conversation analysis and a four-week trial to examine emotional use of ChatGPT."
+   },
+   {
+    "publisher": "Transluce",
+    "title": "Announcing Transluce's Mental Health Evaluation",
+    "url": "https://transluce.org/announcing-mental-health-evaluation",
+    "blurb": "An independent test of 77 model variants in simulated crisis conversations, showing where models still mishandle subtle cases."
+   }
+  ],
+  "6": [
+   {
+    "publisher": "Anthropic",
+    "title": "The Anthropic Economic Index",
+    "url": "https://www.anthropic.com/economic-index",
+    "blurb": "Anthropic's data page on how AI affects the economy, last updated June 26, 2026."
+   },
+   {
+    "publisher": "OpenAI",
+    "title": "OpenAI Signals",
+    "url": "https://openai.com/signals/",
+    "blurb": "OpenAI's hub of data and research reports on real-world AI use, including adoption data and studies of AI's effect on work."
+   },
+   {
+    "publisher": "Epoch AI",
+    "title": "AI data centers",
+    "url": "https://epoch.ai/data/ai-data-centers",
+    "blurb": "An open database with estimates of power, compute, cost and construction timelines for 101 large AI data centers."
+   },
+   {
+    "publisher": "International Energy Agency",
+    "title": "Energy and AI",
+    "url": "https://www.iea.org/reports/energy-and-ai",
+    "blurb": "An April 2025 report projecting AI's electricity demand over the next decade and the energy sources that could meet it."
+   }
+  ],
+  "7": [
+   {
+    "publisher": "Anthropic",
+    "title": "Interpretability",
+    "url": "https://www.anthropic.com/research/team/interpretability",
+    "blurb": "Anthropic's team page for research on how large language models work internally, with a link to its Transformer Circuits blog."
+   },
+   {
+    "publisher": "OpenAI",
+    "title": "Misalignment reports and notices",
+    "url": "https://openai.com/safety-alignment/misalignment-reports/",
+    "blurb": "A running list of disclosed cases where OpenAI models behaved in misaligned ways, and where safeguards succeeded or failed."
+   },
+   {
+    "publisher": "Cooperative AI Foundation",
+    "title": "New Report: Multi-Agent Risks from Advanced AI",
+    "url": "https://www.cooperativeai.com/post/new-report-multi-agent-risks-from-advanced-ai",
+    "blurb": "Introduces a 2025 report that maps risks from interacting AI agents, such as miscoordination, conflict and collusion."
+   },
+   {
+    "publisher": "Eleos AI Research",
+    "title": "Research",
+    "url": "https://eleosai.org/research/",
+    "blurb": "Papers, reports and posts from a nonprofit on AI welfare, moral status, consciousness and model introspection."
+   }
+  ]
+ },
+ "getting_started": [
+  {
+   "publisher": "80,000 Hours",
+   "title": "How to use your career to reduce risks from AI",
+   "url": "https://80000hours.org/ai/",
+   "blurb": "A career guide covering AI risks, paths such as governance and technical safety research, a job board and free advising."
+  },
+  {
+   "publisher": "80,000 Hours",
+   "title": "AI safety technical research",
+   "url": "https://80000hours.org/career-reviews/ai-safety-technical-research/",
+   "blurb": "A career review of technical AI safety research, including why it matters and how competitive the path is."
+  },
+  {
+   "publisher": "BlueDot Impact",
+   "title": "Online AI safety courses and project sprints",
+   "url": "https://bluedot.org/courses",
+   "blurb": "Course list that includes Future of AI, AGI Strategy, Technical AI Safety, Frontier AI Governance and Biosecurity."
+  },
+  {
+   "publisher": "ARENA",
+   "title": "ARENA",
+   "url": "https://www.arena.education/",
+   "blurb": "The Alignment Research Engineer Accelerator, an in-person program in London with a public curriculum page."
+  },
+  {
+   "publisher": "MATS",
+   "title": "MATS Research",
+   "url": "https://www.matsprogram.org/",
+   "blurb": "A research fellowship that pairs participants with mentors in AI alignment, transparency and security for 12 weeks in Berkeley or London."
+  },
+  {
+   "publisher": "AI Safety Atlas (CeSIA)",
+   "title": "The Open Textbook for AI Safety",
+   "url": "https://ai-safety-atlas.com/",
+   "blurb": "A free, self-paced textbook on risks from advanced AI and ways to reduce them, covering capabilities, governance, evaluations and oversight."
+  },
+  {
+   "publisher": "AISafety.com",
+   "title": "Find your place in the AI safety ecosystem",
+   "url": "https://aisafety.com/",
+   "blurb": "A directory of AI safety events, training programs, communities, jobs, funding and self-study resources."
+  },
+  {
+   "publisher": "AISafety.info",
+   "title": "AISafety.info",
+   "url": "https://aisafety.info/",
+   "blurb": "Volunteer-maintained articles and a chatbot that explain the risks of advanced AI and how to get involved."
+  }
+ ]
+}

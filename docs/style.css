@@ -101,6 +101,13 @@ table.cov { border-collapse: separate; border-spacing: 4px; table-layout: fixed;
 .drawer .meta { color: var(--ink-2); font-size: 0.9rem; margin-bottom: 14px; }
 .drawer .gapnote { font-size: 0.95rem; padding: 10px 14px; border-left: 3px solid var(--gap); background: var(--gap-bg); max-width: 80ch; }
 .drawer .d-foot { color: var(--ink-2); font-size: 0.86rem; margin: 4px 0 0; }
+.says { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 44px; margin-top: 12px; }
+.say h5 { font: 600 0.95rem var(--sans); margin: 0 0 3px; }
+.say p { margin: 0; font-size: 0.97rem; line-height: 1.5; }
+.cites { font-size: 0.84rem; color: var(--ink-2); white-space: normal; }
+.d-says .d-foot { margin-top: 14px; }
+.d-more { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 18px; }
+.d-more .links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 36px; margin-top: 10px; }
 .qcols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 36px; }
 .qcols blockquote { border-left: 2px solid var(--b1); padding-left: 16px; }
 .qcols .who { font-size: 0.88rem; color: var(--ink-2); margin: 10px 0 6px; }
@@ -159,6 +166,21 @@ table.sources { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
 .sources th, .sources td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .sources th { font-weight: 600; }
 table.docs { margin-top: 44px; }
+
+/* further reading */
+.links { list-style: none; padding: 0; margin: 0; }
+.links li { margin-bottom: 14px; font-size: 0.95rem; line-height: 1.45; }
+.links a { font-weight: 600; }
+.links .pub { color: var(--ink-2); font-size: 0.84rem; margin-left: 8px; }
+.links p { margin: 2px 0 0; color: var(--ink-2); font-size: 0.9rem; }
+.links.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 44px; }
+.linkgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.linkcard { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px 6px; }
+.linkcard:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
+.linkcard:last-child:nth-child(3n+1) .links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 36px; }
+.linkcard h3 { font: 600 1rem var(--sans); letter-spacing: 0; margin-bottom: 12px; }
+h3.sub { font: 600 1.05rem var(--sans); letter-spacing: 0; margin: 40px 0 16px; }
+#links h3.sub:first-child { margin-top: 0; }
 .docs td:nth-child(n+4) { white-space: nowrap; }
 .limits { padding-left: 20px; max-width: 70ch; } .limits li { margin-bottom: 10px; }
 .foot { margin-top: 104px; padding: 26px 0 60px; border-top: 1px solid var(--line); font-size: 0.9rem; color: var(--ink-2); }
@@ -175,7 +197,7 @@ table.docs { margin-top: 44px; }
   .grid-wrap { overflow-x: auto; padding-bottom: 6px; }
   table.cov { min-width: 860px; margin: 0; }
   .cov col.risk { width: 230px; }
-  .qcols { grid-template-columns: 1fr; }
+  .qcols, .says, .d-more .links, .links.cols, .linkgrid, .linkcard:last-child:nth-child(3n+1) .links { grid-template-columns: 1fr; }
   .drawer { padding: 18px 18px 16px; max-width: calc(100vw - 60px); position: sticky; left: 0; }
   .d-head { position: relative; display: block; }
   .d-head h3 { padding-right: 84px; }

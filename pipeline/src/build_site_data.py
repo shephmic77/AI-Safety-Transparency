@@ -123,9 +123,27 @@ def main():
         if d["kind"] == "lab":
             reports.setdefault(d["model"], []).append({"title": d["title"], "url": d["url"], "pages": d["pages"]})
 
+    # short cross-lab summaries per risk (written by summarize_topics.py); only checked sentences are shown
+    summaries, summary_model = {}, None
+    sf = OUT / "topic_summaries.json"
+    if sf.exists():
+        ts = json.loads(sf.read_text())
+        summary_model = ts["meta"]["model"]
+        for code, units in ts["summaries"].items():
+            keep = []
+            for u in units:
+                sents = [{"text": x["text"], "cites": [{"model": c["model"], "page": c["page"], "url": c["url"]} for c in x["cites"]]}
+                         for x in u.get("sentences", []) if x.get("verified") and x.get("cites")]
+                if sents and not u.get("off_topic"):
+                    keep.append({"group": u["group"], "kind": u["kind"], "n": u["n_passages"], "sentences": sents})
+            if keep:
+                summaries[code] = keep
+
     site = {
         "categories": tax.rename(columns={"subdomain": "code"}).to_dict("records"),
         "documents": documents,
+        "summaries": summaries,
+        "summary_model": summary_model,
         "models": [{"model": r.model, "developer": r.developer, "report_date": r.report_date,
                     "reports": reports[r.model],
                     "open_weights": bool(r.open_weights), "eci": None if pd.isna(r.eci) else round(float(r.eci), 1),

@@ -88,6 +88,26 @@ function bestModel(code) {
   return best;
 }
 
+// "what each lab says" block: one short summary per company or evaluator, every sentence linked to its pages
+const devOrder = Object.fromEntries(devs.map((d, k) => [d.name, k]));
+const cites = cs => `<span class="cites">(${cs.map(c => `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.model)}, p. ${c.page}</a>`).join(", ")})</span>`;
+function saysHTML(code) {
+  const list = (data.summaries?.[code] || []).slice().sort((a, b) =>
+    (a.kind === "evaluator") - (b.kind === "evaluator") || (devOrder[a.group] ?? 99) - (devOrder[b.group] ?? 99));
+  if (!list.length) return "";
+  return `<div class="d-says"><h4>What the reports say, in brief</h4><div class="says">` +
+    list.map(u => `<div class="say"><h5>${esc(u.group)}${u.kind === "evaluator" ? '<span class="tag ev">independent evaluator</span>' : ""}</h5>` +
+      `<p>${u.sentences.map(x => `${esc(x.text)} ${cites(x.cites)}`).join(" ")}</p></div>`).join("") +
+    `</div><p class="d-foot">These summaries were written by an AI model from the passages we labeled with this risk, then checked against those passages. Follow the page links to check a claim.</p></div>`;
+}
+let LINKS = null;
+const linkItem = l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a><span class="pub">${esc(l.publisher)}</span><p>${esc(l.blurb)}</p></li>`;
+function moreHTML(code) {
+  const list = LINKS?.by_domain?.[code.split(".")[0]];
+  if (!list?.length) return "";
+  return `<div class="d-more"><h4>Read more about this kind of risk</h4><ul class="links">${list.map(linkItem).join("")}</ul></div>`;
+}
+
 function drawerHTML(code, mi) {
   const c = cat[code], m = models[mi], cell = cellOf(m, code);
   const covering = models.filter(x => cellOf(x, code)).length;
@@ -95,6 +115,7 @@ function drawerHTML(code, mi) {
   const links = m.reports.map(r => `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>`).join(" and ");
   let h = `<div class="d-head"><div><h3><span class="code">${code}</span> ${esc(c.name)}</h3><p class="def">${esc(c.definition)}</p></div>` +
     `<button type="button" class="d-close">Close</button></div>`;
+  h += saysHTML(code);
   h += `<div class="d-report"><h4>${esc(m.model)}<small>${esc(m.developer)}, ${month(m.report_date)}</small></h4>`;
   if (!cell) {
     h += gapMap[`${m.model}|${code}`]
@@ -109,7 +130,7 @@ function drawerHTML(code, mi) {
     h += `<div class="d-evals"><h4>Independent evaluators on this risk</h4><div class="qcols">` +
       evs.map(e => `<div><p class="who"><strong>${esc(e.source)}</strong> on ${esc(e.model)}</p>${quote(e)}</div>`).join("") + "</div></div>";
   }
-  return h;
+  return h + moreHTML(code);
 }
 
 function showCell(code, mi, reveal) {
@@ -276,3 +297,21 @@ document.getElementById("docs").innerHTML = `<caption>The ${data.documents.lengt
   data.documents.map(d => `<tr><td><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.title)}</a></td>` +
     `<td>${esc(d.source)}${d.kind === "evaluator" ? ", independent evaluator" : ""}</td><td>${esc(d.model)}</td><td>${month(d.date)}</td>` +
     `<td>${d.pages ? d.pages + " pages" : "Web page"}</td></tr>`).join("") + "</tbody>";
+
+// ---------- further reading (links checked by hand, kept in data/links.json) ----------
+fetch("data/links.json").then(r => (r.ok ? r.json() : null)).then(L => {
+  if (!L) return;
+  LINKS = L;
+  const sec = document.getElementById("more");
+  const byDomain = domains.map((d, k) => {
+    const list = L.by_domain?.[String(k + 1)] || [];
+    return list.length ? `<div class="linkcard"><h3>${DOMAIN[d.name] || esc(d.name)}</h3><ul class="links">${list.map(linkItem).join("")}</ul></div>` : "";
+  }).join("");
+  document.getElementById("links").innerHTML =
+    `<h3 class="sub">By kind of risk</h3><div class="linkgrid">${byDomain}</div>` +
+    `<h3 class="sub">Where the research is published</h3><ul class="links cols">${(L.hubs || []).map(linkItem).join("")}</ul>` +
+    `<h3 class="sub">New to AI safety</h3><ul class="links cols">${(L.getting_started || []).map(linkItem).join("")}</ul>` +
+    `<p class="note">Links checked on ${new Date(L.checked_on + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}.</p>`;
+  sec.hidden = false;
+  document.querySelector('.jump a[href="#more"]').hidden = false;
+}).catch(() => {});
