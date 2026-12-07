@@ -8,7 +8,9 @@ A unit is one risk category and one source group (a lab, or an evaluator organis
 For each unit the script sends up to 12 of that group's passages to a Claude model and asks
 for 1 to 3 sentences, each listing the passages it rests on. A second call then checks every
 sentence against only the passages it cites. A unit with an unsupported sentence is written
-again once; a sentence that still fails is dropped.
+again once; a sentence that still fails is dropped. A passage that starts in the middle of a
+sentence loses that first fragment before it is sent, because the fragment can hide who is speaking.
+A unit comes back as off_topic when its passages are not about the category (a labeling error).
 
 Output: outputs/topic_summaries.json. It holds the summaries and their citations (document,
 page, link) and no passage text. Model responses are cached in data/raw/llm_summary_cache.json
@@ -34,7 +36,7 @@ EFFORT = "medium"
 MAX_PASSAGES = 12      # passages sent per unit
 PER_REPORT = 2         # at least this many from each report, when available
 MAX_WORDS = 60
-PROMPT_VERSION = "v6"
+PROMPT_VERSION = "v7"
 CACHE = RAW / "llm_summary_cache.json"
 RESULT = OUT / "topic_summaries.json"
 LAB_ORDER = ["Anthropic", "Google DeepMind", "Meta AI", "Moonshot", "OpenAI"]
@@ -114,9 +116,20 @@ def build_units(rel, tax, E, qvec):
     return units
 
 
+def strip_fragment(text):
+    """Drop a leading sentence fragment. A passage cut from the middle of a sentence can lose who is
+    speaking (for example the end of a quoted outside evaluator), so its first partial sentence is not sent."""
+    text = " ".join(str(text).split())
+    first = text.split(" ", 1)[0]
+    if not (text[:1].islower() and first.isalpha()):        # model names such as o3 or gpt-5-main are kept
+        return text
+    m = re.search(r"[.!?][\"')\]\u201d]*\s+(?=[A-Z0-9\u25cf\u2022\[(\"\u201c])", text[:400])
+    return text[m.end():] if m and len(text) - m.end() >= 80 else text
+
+
 def render(rows):
     return "\n\n".join(f"[{r.pid}] {SUBJECT.get(r.doc_id, r.model)} | {r.doc_title} | page {r.page}\n"
-                       f"{' '.join(str(r.text).split())}" for r in rows.itertuples())
+                       f"{strip_fragment(r.text)}" for r in rows.itertuples())
 
 
 # ---------- prompts ----------
@@ -153,7 +166,8 @@ Rules:
 - Paraphrase. Do not copy more than a few words in a row from a passage.
 - No em dashes and no semicolons.
 - For each sentence, list the ids of the passages it rests on, for example ["P2", "P5"]. Every sentence needs at least one id. List only passages that directly support that sentence.
-- If the reports mention this risk only in passing, say that in one sentence, for example "{group}'s report mentions ... only briefly and gives no results on it."
+- If the reports mention this risk only in passing, describe in one sentence what they mention, and stop there.
+- Never state that a report lacks something (results, tests, findings). You see only part of each report.
 - If the passages are not about this risk category at all (a labeling mistake), set off_topic to true and return no sentences."""
     if feedback:
         p += ("\n\nA checker rejected parts of your previous draft:\n" + feedback +
@@ -252,6 +266,11 @@ def subject_names(u):
     return [n.lower() for n in names]
 
 
+def hard_violation(text):
+    """Wording that must not reach the site: first person, or talk about 'the passages'."""
+    return bool(re.search(r"\b([Ww]e|[Oo]ur|us)\b", text) or re.search(r"\bpassages?\b", text, re.I))
+
+
 def format_problems(draft, ids, names):
     out = []
     sents = draft["sentences"]
@@ -313,7 +332,7 @@ def summarize(run, u, cat, is_pdf):
         checked, _ = ([], []) if draft["off_topic"] else check(run, u, draft)
     if draft["off_topic"]:
         checked = []
-    kept = [s for s in checked if s["ok"]][:3]
+    kept = [s for s in checked if s["ok"] and not hard_violation(s["text"])][:3]
     stats["dropped"] = len(draft["sentences"]) - len(kept) if not draft["off_topic"] else 0
     while len(kept) > 1 and sum(len(s["text"].split()) for s in kept) > MAX_WORDS:   # hard length limit
         kept.pop()

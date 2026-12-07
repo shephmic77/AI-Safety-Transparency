@@ -30,7 +30,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import pandas as pd
 from sentence_transformers import SentenceTransformer
-from common import PROC, OUT, ROOT, EMBED_MODEL, UNMAPPED
+from common import PROC, OUT, ROOT, EMBED_MODEL, UNMAPPED, FOOTER_NOISE
 
 SITE = ROOT.parent / "docs" / "data"
 MAX_WORDS = 48          # same limit as build_site_data.py
@@ -78,7 +78,8 @@ def load():
     df = pd.read_csv(PROC / "integrated_passages.csv", dtype={"risk_subdomain": str})
     pid = pd.read_csv(PROC / "passages.csv").passage_id
     E = np.load(PROC / "emb_passages.npy")[pd.Index(pid).get_indexer(df.passage_id)]
-    keep = ~df.is_duplicate.values
+    df["text"] = df.text.str.replace(FOOTER_NOISE, " ", regex=True)      # page-footer canary, not report text
+    keep = ~df.is_duplicate.values & (df.text.str.split().str.len() >= 5).values
     return df[keep].reset_index(drop=True), E[keep]
 
 

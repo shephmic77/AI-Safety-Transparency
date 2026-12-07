@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 import pymupdf
 from sentence_transformers import SentenceTransformer
-from common import PROC, OUT, ROOT, DOCS, EMBED_MODEL, UNMAPPED
+from common import PROC, OUT, ROOT, DOCS, EMBED_MODEL, UNMAPPED, FOOTER_NOISE
 
 SITE = ROOT.parent / "docs" / "data"
 SITE.mkdir(parents=True, exist_ok=True)
@@ -20,6 +20,18 @@ MAX_WORDS = 48
 PER_CELL = 3
 MIN_PASSAGES = 2
 MIN_SUMMARY_PASSAGES = 3
+
+# What a document is about, when that is not one model. METR's November 2026 assessment covers
+# Anthropic's AI R&D as a whole; sources.csv files it under Claude Haiku 5.5 only so that it can be
+# matched to an Epoch entry.
+ABOUT = {"metr_anthropic_rd": "Anthropic's internal AI R&D"}
+
+# Summary sentences removed after the hand check: each pins a result on one model more tightly
+# than its source does (the source says "the models" or describes several models).
+SUMMARY_DROP = (
+    "Claude Opus 4 showed no catastrophically risky cyber capabilities",
+    "general drop in Kimi K2's passing rates",
+)
 
 model = SentenceTransformer(EMBED_MODEL, device="cpu")
 
@@ -52,8 +64,10 @@ def page_count(doc_id):
 
 def main():
     df = pd.read_csv(PROC / "integrated_passages.csv", dtype={"risk_subdomain": str})
+    df["text"] = df.text.str.replace(FOOTER_NOISE, " ", regex=True)      # page-footer canary, not report text
     tax = pd.read_csv(PROC / "mit_taxonomy.csv", dtype={"subdomain": str})
     src = pd.read_csv(ROOT / "data" / "sources.csv")
+    about_title = {r.doc_title: ABOUT[r.doc_id] for r in src.itertuples() if r.doc_id in ABOUT}
     is_pdf = dict(zip(src.doc_id, src.format.eq("pdf")))
     Ed = np.load(PROC / "emb_mit_defs.npy")
     qvec = {c: Ed[i] for i, c in enumerate(tax.subdomain)}
@@ -71,7 +85,7 @@ def main():
     summ["report_date"] = summ.model.map(rd)
 
     def excerpt(r, code):
-        return {"doc": r.doc_title, "source": r.developer, "kind": r.source_type, "model": r.model,
+        return {"doc": r.doc_title, "source": r.developer, "kind": r.source_type, "model": ABOUT.get(r.doc_id, r.model),
                 "page": int(r.page), "url": link(r.url, int(r.page), is_pdf[r.doc_id]),
                 "evidence": r.evidence_type, "text": best_sentence(r.text, qvec[code])}
 
@@ -112,7 +126,8 @@ def main():
 
     # every source document, so the site can link each model name to its report
     documents = [{"id": r.doc_id, "title": r.doc_title, "source": r.developer, "kind": r.source_type,
-                  "model": r.model_name, "date": r.report_date, "url": r.url, "pages": page_count(r.doc_id)}
+                  "model": ABOUT.get(r.doc_id, r.model_name), "date": r.report_date, "url": r.url,
+                  "pages": page_count(r.doc_id)}
                  for r in src.itertuples()]
     reports = {}
     for d in documents:
@@ -128,8 +143,10 @@ def main():
         for code, units in ts["summaries"].items():
             keep = []
             for u in units:
-                sents = [{"text": x["text"], "cites": [{"model": c["model"], "page": c["page"], "url": c["url"]} for c in x["cites"]]}
-                         for x in u.get("sentences", []) if x.get("verified") and x.get("cites")]
+                sents = [{"text": x["text"], "cites": [{"model": about_title.get(c["doc_title"], c["model"]), "page": c["page"],
+                                                        "url": c["url"]} for c in x["cites"]]}
+                         for x in u.get("sentences", []) if x.get("verified") and x.get("cites")
+                         and not any(d in x["text"] for d in SUMMARY_DROP)]
                 # a summary of only one or two passages is too thin to trust, so it is not shown
                 if sents and not u.get("off_topic") and u["n_passages"] >= MIN_SUMMARY_PASSAGES:
                     keep.append({"group": u["group"], "kind": u["kind"], "n": u["n_passages"], "sentences": sents})

@@ -32,6 +32,14 @@ RELEVANCE_WEAK = 0.42
 
 UNMAPPED = "unmapped"
 
+# Page-footer text that is not report content. The independent Kimi K2.5 evaluation prints a
+# training-data canary on every page, and the PDF extraction keeps it at the end of 84 passages.
+# The site builders remove it before choosing excerpts. (To do: strip it in extract_passages.py
+# on the next full re-run, so labels and embeddings no longer see it either.)
+FOOTER_NOISE = re.compile(
+    r"canary GUID .{0,160}?EVAL CANARY DO NOT TRAIN "
+    r"This document may not be used (?:to train|for training) machine learning models\.?", re.I)
+
 
 def norm_space(s: str) -> str:
     return re.sub(r"\s+", " ", str(s)).strip()
