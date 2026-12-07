@@ -1,4 +1,4 @@
-// Search over every passage of the 18 reports. No UI in this file.
+// Search over every passage of all reports. No UI in this file.
 //
 // Data (built by pipeline/src/build_search_index.py):
 //   data/search.json         one excerpt sentence, page and risk category per passage, plus the documents
@@ -9,7 +9,7 @@
 // Word match is the share of the query's words, weighted by rarity, found in the excerpt sentence.
 // The query vector must come from Xenova/all-MiniLM-L6-v2 with { pooling: "mean", normalize: true }.
 //
-//   import { loadIndex, rank, byDocument, passage, CUTOFF, STRONG } from "./search.js";
+//   import { loadIndex, rank, passage, CUTOFF, STRONG } from "./search.js";
 //   await loadIndex();
 //   const hits = rank(queryVector, queryText, 10);          // [{ i, score }], best first
 //   hits.filter(h => h.score >= CUTOFF).map(h => passage(h.i));
@@ -44,6 +44,7 @@ function stem(w) {
   return w.slice(0, 6);
 }
 
+// Set of stemmed words (3+ letters, no stop words). Same rules as terms() in build_search_index.py.
 function terms(text) {
   const out = new Set();
   for (const w of text.toLowerCase().match(/[a-z0-9]+/g) || []) {
@@ -82,6 +83,7 @@ export function loadIndex() {
   return loading;
 }
 
+// The loaded index, or an error if loadIndex() has not finished.
 function ready() {
   if (!index) throw new Error("call await loadIndex() first");
   return index;
@@ -122,32 +124,16 @@ export function rank(queryVector, queryText, k = 10) {
   return out;
 }
 
-// Best hits grouped by document, for a "what each report says" view. Returns every document,
-// closest first: [{ doc: {title, source, kind, model, url, pdf}, hits: [{ i, score }], close }].
-// hits holds up to perDoc passages at or above CUTOFF. close is false when the document has none,
-// so the page can say "no close match in this report".
-export function byDocument(queryVector, queryText, perDoc = 3) {
-  const { meta } = ready();
-  const groups = meta.docs.map(doc => ({ doc, hits: [], close: false, best: -Infinity }));
-  for (const h of rank(queryVector, queryText, Infinity)) {
-    const g = groups[meta.passages[h.i].d];
-    if (g.best === -Infinity) g.best = h.score;
-    if (h.score >= CUTOFF && g.hits.length < perDoc) g.hits.push(h);
-  }
-  for (const g of groups) g.close = g.hits.length > 0;
-  return groups.sort((a, b) => b.best - a.best);
-}
-
 // One passage with its document fields. The field names match the excerpts in site.json
-// (doc, source, kind, model, page, url, evidence, text, codes), so the same renderer works.
+// (doc, source, kind, model, page, url, evidence, text), so the same renderer works.
+// code is the passage's risk category (null if unlabeled). docIndex groups passages by report.
 export function passage(i) {
   const { meta } = ready();
   const p = meta.passages[i], d = meta.docs[p.d];
-  const link = d.pdf ? `${d.url}#page=${p.p}` : d.url;
   return {
-    i, text: p.t, page: p.p, code: p.c, codes: p.c ? [p.c] : [],
+    i, text: p.t, page: p.p, code: p.c,
     evidence: p.e ? "checkable result" : "claim only",
     doc: d.title, source: d.source, kind: d.kind, model: d.model,
-    url: link, link, docUrl: d.url, docIndex: p.d,
+    url: d.pdf ? `${d.url}#page=${p.p}` : d.url, docIndex: p.d,
   };
 }

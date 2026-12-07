@@ -6,7 +6,7 @@
                                         #  outputs/search_eval.csv, so a re-run costs nothing)
 
 Why this exists: the first version of the site searched only the 454 excerpts shown in the
-coverage grid. This index covers every non-duplicate passage from all 18 documents.
+coverage grid. This index covers every non-duplicate passage from every document in data/sources.csv.
 
 What is published: one sentence per passage (at most 48 words) with a link to the source page,
 plus one int8 vector per passage. Full passage text is never written to docs/.
@@ -17,9 +17,16 @@ embedding of the full passage and the embedding of the sentence the site shows:
 The score of a passage for a query is the dot product of v with the query embedding
 (all-MiniLM-L6-v2, mean pooled, normalized), plus LEX_BETA times the share of the query's
 words (weighted by rarity) that appear in the excerpt sentence. Hits below CUTOFF are not shown.
+
+Input:  data/processed/integrated_passages.csv, passages.csv, mit_taxonomy.csv, emb_passages.npy,
+        emb_mit_defs.npy, data/sources.csv
+Output: docs/data/search.json, docs/data/search_vectors.bin
+        (--eval also writes outputs/search_eval.csv and outputs/search_eval.md)
+
+File layout: the default build comes first. Everything under "Evaluation (--eval only)" is used
+only to choose and check BLEND_W, LEX_BETA, CUTOFF and STRONG.
 """
 import argparse
-import hashlib
 import json
 import math
 import os
@@ -30,51 +37,34 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import pandas as pd
 from sentence_transformers import SentenceTransformer
-from common import PROC, OUT, ROOT, EMBED_MODEL, UNMAPPED, FOOTER_NOISE
+from common import (PROC, OUT, SITE, SOURCES_CSV, EMBED_MODEL, UNMAPPED, FOOTER_NOISE,
+                    clean, sentences, shorten)
 
-SITE = ROOT.parent / "docs" / "data"
-MAX_WORDS = 48          # same limit as build_site_data.py
 BLEND_W = 0.5           # share of the stored vector that comes from the full passage (chosen by --eval)
 LEX_BETA = 0.2          # weight of the word-match bonus computed on the excerpt sentences (chosen by --eval)
 CUTOFF = 0.40           # hits below this score are hidden (calibrated by --eval, see outputs/search_eval.md)
 STRONG = 0.55           # hits at or above this score are usually directly about the query (same calibration)
 
-SHIPPED = "e_blend50_plus_excerpt_lexical_0.2"      # name of the shipped variant in the --eval table
-JUDGE_MODEL = "claude-haiku-5-5"            # cheapest current Claude model
-JUDGE_PRICE = (0.10, 0.50)                  # USD per million input / output tokens
-EVAL_CSV = OUT / "search_eval.csv"
-EVAL_MD = OUT / "search_eval.md"
-
 _model = None
 
 
 def model():
+    """The embedding model, loaded on first use."""
     global _model
     if _model is None:
         _model = SentenceTransformer(EMBED_MODEL, device="cpu")
     return _model
 
 
-def clean(s):
-    s = re.sub(r"(\w)- (\w)", r"\1\2", s)          # undo PDF line-break hyphens
-    return re.sub(r"\s+", " ", s).strip()
-
-
-def sentences(text):
-    """Same sentence split as build_site_data.best_sentence."""
-    return [clean(s) for s in re.split(r"(?<=[.!?])\s+", text) if 8 <= len(s.split()) <= 70] or [clean(text)]
-
-
-def shorten(s):
-    w = s.split()
-    return " ".join(w[:MAX_WORDS]) + (" ..." if len(w) > MAX_WORDS else "")
-
+# ------------------------------------------------------------------ default build
 
 def quantize(V):
+    """Scale unit vectors to int8 (-127..127), so the browser downloads 1 byte per number."""
     return np.clip(np.round(V * 127), -127, 127).astype(np.int8)
 
 
 def load():
+    """Passages to index (no duplicates, no canary-only pages) and their passage embeddings."""
     df = pd.read_csv(PROC / "integrated_passages.csv", dtype={"risk_subdomain": str})
     pid = pd.read_csv(PROC / "passages.csv").passage_id
     E = np.load(PROC / "emb_passages.npy")[pd.Index(pid).get_indexer(df.passage_id)]
@@ -108,6 +98,7 @@ def pick_excerpts(df, E):
 
 
 def build_arrays():
+    """Passages, passage vectors P, excerpt-sentence vectors S, and the excerpt texts."""
     df, P = load()
     ex = pick_excerpts(df, P)
     S = model().encode(ex, normalize_embeddings=True, batch_size=128, show_progress_bar=False)
@@ -115,7 +106,8 @@ def build_arrays():
 
 
 def write_index(df, P, S, ex):
-    src = pd.read_csv(ROOT / "data" / "sources.csv")
+    """Write search.json (documents and one excerpt per passage) and search_vectors.bin (blended int8 vectors)."""
+    src = pd.read_csv(SOURCES_CSV)
     is_pdf = dict(zip(src.doc_id, src.format.eq("pdf")))
     doc_ids = list(dict.fromkeys(df.doc_id))
     first = df.groupby("doc_id", sort=False).first()
@@ -138,7 +130,13 @@ def write_index(df, P, S, ex):
           f"{len(set(ex))} distinct excerpt sentences, {words:,} excerpt words in total")
 
 
-# ------------------------------------------------------------------ evaluation
+# ------------------------------------------------------------------ Evaluation (--eval only)
+
+SHIPPED = "e_blend50_plus_excerpt_lexical_0.2"      # name of the shipped variant in the --eval table
+JUDGE_MODEL = "claude-haiku-5-5"            # cheapest current Claude model
+JUDGE_PRICE = (0.10, 0.50)                  # USD per million input / output tokens
+EVAL_CSV = OUT / "search_eval.csv"
+EVAL_MD = OUT / "search_eval.md"
 
 QUERIES = [
     # the six queries of the pipeline's own retrieval test (task_b_retrieval_eval.csv)
@@ -202,6 +200,7 @@ def stem(w):
 
 
 def terms(text):
+    """Set of stemmed query or excerpt words (3+ letters, no stop words)."""
     return {stem(w) for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) >= 3 and w not in STOP}
 
 
@@ -275,6 +274,7 @@ def judge_pairs(todo, cache):
 
 
 def evaluate(baseline_path):
+    """Compare ranking variants with an LLM judge, calibrate the cutoff, and write the report."""
     df, P, S, ex = build_arrays()
     N = len(df)
     pids = df.passage_id.tolist()
@@ -431,7 +431,7 @@ def evaluate(baseline_path):
     print(dcal.to_string(index=False, float_format="%.2f"))
     dcut = pd.DataFrame([{
         "cutoff": c,
-        "documents shown per query (of 18)": round((D.ship_score >= c).groupby(D["query"]).sum().mean(), 1),
+        "documents shown per query": round((D.ship_score >= c).groupby(D["query"]).sum().mean(), 1),
         "shown: passage related or direct": f"{(D[D.ship_score >= c].grade_passage >= 1).mean():.0%}",
         "shown: passage direct": f"{(D[D.ship_score >= c].grade_passage == 2).mean():.0%}",
         "hidden: passage direct": f"{(D[D.ship_score < c].grade_passage == 2).mean():.0%}" if (D.ship_score < c).any() else "none hidden",
@@ -483,7 +483,7 @@ def evaluate(baseline_path):
         "Effect of the cutoff on the plain top-10 list:", "",
         cand.to_markdown(index=False), "",
         "The site also shows the best hit of each report. For that view we graded the best hit of every one of the "
-        f"18 documents for every query ({len(D)} pairs):", "",
+        f"every document for every query ({len(D)} pairs):", "",
         dcal.to_markdown(index=False, floatfmt=".2f"), "",
         dcut.to_markdown(index=False), "",
         f"Choice: {CUTOFF}. It had to be above {max(neg_top.values()):.2f} (the best score of an off-topic query) and "

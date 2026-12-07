@@ -2,25 +2,32 @@
 
 Run after run_all.py:  python build_site_data.py
 
-The site only shows short excerpts (one sentence per passage) with a link to the original
+Input:  data/processed/integrated_passages.csv, mit_taxonomy.csv, passages.csv, emb_passages.npy,
+        emb_mit_defs.npy, data/sources.csv, the report PDFs in data/raw/docs/ (page counts only),
+        and outputs/task_a_*.csv, labeler_eval_mit.csv, integration_value.csv,
+        task_b_retrieval_eval.csv, topic_summaries.json
+Output: docs/data/site.json
+
+Method: for every grid square (model x risk) the script keeps the passages most similar to the
+risk's definition, and shows one sentence of each. All shown sentences go into one shared list
+("excerpts") that the squares point into by index. The file also carries the findings tables
+and the checked summaries. The site only shows short excerpts with a link to the original
 document and page, never full report text.
 """
-import base64
 from datetime import date
 import json
-import re
 import numpy as np
 import pandas as pd
 import pymupdf
 from sentence_transformers import SentenceTransformer
-from common import PROC, OUT, ROOT, DOCS, EMBED_MODEL, UNMAPPED, FOOTER_NOISE
+from common import (PROC, OUT, DOCS, SITE, SOURCES_CSV, EMBED_MODEL, UNMAPPED, FOOTER_NOISE,
+                    page_link, sentences, shorten)
 
-SITE = ROOT.parent / "docs" / "data"
 SITE.mkdir(parents=True, exist_ok=True)
-MAX_WORDS = 48
-PER_CELL = 3
-MIN_PASSAGES = 2
-MIN_SUMMARY_PASSAGES = 3
+PER_CELL = 3                # excerpts shown per grid square
+BROWSE_PER_RISK = 14        # documents listed per risk in the category view
+MIN_PASSAGES = 2            # same coverage rule as task_a_coverage.py (shown on the site)
+MIN_SUMMARY_PASSAGES = 3    # a summary of only one or two passages is too thin to trust
 
 # What a document is about, when that is not one model. METR's November 2026 assessment covers
 # Anthropic's AI R&D as a whole; sources.csv files it under Claude Haiku 5.5 only so that it can be
@@ -37,21 +44,11 @@ SUMMARY_DROP = (
 model = SentenceTransformer(EMBED_MODEL, device="cpu")
 
 
-def clean(s):
-    s = re.sub(r"(\w)- (\w)", r"\1\2", s)          # undo PDF line-break hyphens
-    return re.sub(r"\s+", " ", s).strip()
-
-
 def best_sentence(text, qv):
-    sents = [clean(s) for s in re.split(r"(?<=[.!?])\s+", text) if 8 <= len(s.split()) <= 70] or [clean(text)]
+    """The sentence of text closest to the vector qv, cut to the excerpt length."""
+    sents = sentences(text)
     S = model.encode(sents, normalize_embeddings=True) @ qv
-    s = sents[int(np.argmax(S))]
-    w = s.split()
-    return " ".join(w[:MAX_WORDS]) + (" ..." if len(w) > MAX_WORDS else "")
-
-
-def link(url, page, fmt_pdf):
-    return f"{url}#page={page}" if fmt_pdf else url
+    return shorten(sents[int(np.argmax(S))])
 
 
 def page_count(doc_id):
@@ -67,7 +64,7 @@ def main():
     df = pd.read_csv(PROC / "integrated_passages.csv", dtype={"risk_subdomain": str})
     df["text"] = df.text.str.replace(FOOTER_NOISE, " ", regex=True)      # page-footer canary, not report text
     tax = pd.read_csv(PROC / "mit_taxonomy.csv", dtype={"subdomain": str})
-    src = pd.read_csv(ROOT / "data" / "sources.csv")
+    src = pd.read_csv(SOURCES_CSV)
     about_title = {r.doc_title: ABOUT[r.doc_id] for r in src.itertuples() if r.doc_id in ABOUT}
     is_pdf = dict(zip(src.doc_id, src.format.eq("pdf")))
     Ed = np.load(PROC / "emb_mit_defs.npy")
@@ -79,15 +76,15 @@ def main():
 
     rel = df[(df.risk_subdomain != UNMAPPED) & ~df.is_duplicate]
     lab = rel[rel.source_type == "lab"]
-    summ = pd.read_csv(OUT / "task_a_model_summary.csv").rename(columns={"Unnamed: 0": "model"})
-    if "model" not in summ.columns:
-        summ = summ.rename(columns={summ.columns[0]: "model"})
+    summ = pd.read_csv(OUT / "task_a_model_summary.csv")
+    summ = summ.rename(columns={summ.columns[0]: "model"})      # the first column holds the model names
     rd = df.groupby("model").report_date.first()
     summ["report_date"] = summ.model.map(rd)
 
     def excerpt(r, code):
+        """One quote for the site: the passage's sentence closest to the risk definition, with its link."""
         return {"doc": r.doc_title, "source": r.developer, "kind": r.source_type, "model": ABOUT.get(r.doc_id, r.model),
-                "page": int(r.page), "url": link(r.url, int(r.page), is_pdf[r.doc_id]),
+                "page": int(r.page), "url": page_link(r.url, int(r.page), is_pdf[r.doc_id]),
                 "evidence": r.evidence_type, "text": best_sentence(r.text, qvec[code])}
 
     # model x category cells
@@ -101,12 +98,13 @@ def main():
     for c in tax.subdomain:
         g = rel[rel.risk_subdomain == c]
         g = g.assign(s=E[g.row.values] @ qvec[c]).sort_values("s", ascending=False).groupby("doc_id").head(1)
-        browse[c] = [excerpt(r, c) for _, r in g.head(14).iterrows()]
+        browse[c] = [excerpt(r, c) for _, r in g.head(BROWSE_PER_RISK).iterrows()]
 
     # pool of the excerpts shown in the grid; cells and the evaluator list point into it by index.
     # (The search box uses its own index of every passage, built by build_search_index.py.)
     pool, seen = [], {}
     def register(e, code):
+        """Add an excerpt to the pool once and return its index."""
         k = (e["doc"], e["page"], e["text"])
         if k not in seen:
             seen[k] = len(pool)
@@ -148,7 +146,6 @@ def main():
                                                         "url": c["url"]} for c in x["cites"]]}
                          for x in u.get("sentences", []) if x.get("verified") and x.get("cites")
                          and not any(d in x["text"] for d in SUMMARY_DROP)]
-                # a summary of only one or two passages is too thin to trust, so it is not shown
                 if sents and not u.get("off_topic") and u["n_passages"] >= MIN_SUMMARY_PASSAGES:
                     keep.append({"group": u["group"], "kind": u["kind"], "n": u["n_passages"], "sentences": sents})
             if keep:

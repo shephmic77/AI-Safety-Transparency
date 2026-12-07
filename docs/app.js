@@ -1,3 +1,9 @@
+// Main script of the project website. It reads data/site.json (built by pipeline/src/build_site_data.py)
+// and fills every section of index.html. Sections of this file, in page order:
+//   1. data load and shared helpers   2. coverage grid   3. detail panel under a grid row
+//   4. search   5. findings and charts   6. reports table   7. reading list   8. incidents
+
+// ---------- 1. data load and shared helpers ----------
 const data = await (await fetch("data/site.json", { cache: "no-cache" })).json();
 const cats = data.categories;
 const cat = Object.fromEntries(cats.map(c => [c.code, c]));
@@ -5,7 +11,7 @@ const allModels = data.models;
 // The grid shows each company's 3 newest models. Older reports stay in the search, the findings and the report list.
 const GRID_PER_COMPANY = 3;
 const models = allModels.filter(m => allModels.filter(x => x.developer === m.developer && x.report_date > m.report_date).length < GRID_PER_COMPANY);
-const X = data.excerpts;
+const X = data.excerpts;        // every quote the grid can show; grid squares point into it by index
 const gapMap = {};
 for (const g of data.gaps) if (g.verification === "confirmed gap") gapMap[`${g.model}|${g.subdomain}`] = g;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -23,8 +29,10 @@ document.querySelectorAll("[data-stat]").forEach(el => {
   el.textContent = data.corpus[el.dataset.stat].toLocaleString("en-US");
 });
 
-// ---------- shared quote renderer ----------
-// brief = the report is already named above the quote, so the footer only needs the page link
+if (data.updated) document.getElementById("updated").textContent = `Last updated ${longDate(data.updated)}.`;
+
+// One excerpt as a quote with its page link. brief = the report is already named above the
+// quote, so the footer only needs the page link. A sentence that starts mid-way gets "...".
 function quote(e, brief) {
   const tags = (e.evidence === "checkable result" ? '<span class="tag">reports a measured result</span>' : "");
   const t = /^[a-z]/.test(e.text) ? "..." + e.text : e.text;
@@ -32,7 +40,8 @@ function quote(e, brief) {
   return `<blockquote><p>“${esc(t)}”</p><footer>${brief ? page : `${esc(e.doc)}, ${page}`}${tags}</footer></blockquote>`;
 }
 
-// ---------- coverage grid: one row per risk, one column per report ----------
+// ---------- 2. coverage grid: one row per risk, one column per report ----------
+// Shade of a square from its passage count. The steps match the legend in index.html: 0, 1, 2 to 5, 6 to 14, 15+.
 const level = n => (n === 0 ? 0 : n === 1 ? 1 : n < 6 ? 2 : n < 15 ? 3 : 4);
 const cellOf = (m, code) => data.cells[`${m.model}|${code}`];
 const domains = [];
@@ -86,13 +95,36 @@ for (const d of domains) {
 html += `</tbody><tfoot><tr><th scope="row">Risks covered, out of 24</th>${perDev(m => `<td>${m.covered}</td>`)}</tr></tfoot>`;
 table.innerHTML = html;
 
-// the detail drawer opens as a full-width row right under the risk that was clicked
+// hover: a small label for the square, and its column heading lights up
+const tip = document.getElementById("tip");
+function showTip(b) {
+  const m = models[+b.dataset.mi], n = cellOf(m, b.dataset.code)?.n || 0;
+  const gap = b.classList.contains("gap");
+  tip.innerHTML = `<strong>${esc(m.model)}</strong>${n ? plural(n, "passage") + " on this risk" : gap ? "Not found. Most other reports cover it" : "Not found in this report"}`;
+  tip.hidden = false;
+  const r = b.getBoundingClientRect();
+  tip.style.left = `${r.left + r.width / 2 + scrollX}px`;
+  tip.style.top = `${r.top + scrollY}px`;
+  table.querySelectorAll("th.model.hl").forEach(t => t.classList.remove("hl"));
+  table.querySelector(`th.model[data-mi="${b.dataset.mi}"]`).classList.add("hl");
+}
+function hideTip() {
+  tip.hidden = true;
+  table.querySelectorAll("th.model.hl").forEach(t => t.classList.remove("hl"));
+}
+table.addEventListener("mouseover", ev => { const b = ev.target.closest(".cell"); if (b) showTip(b); else hideTip(); });
+table.addEventListener("mouseleave", hideTip);
+table.addEventListener("focusin", ev => { const b = ev.target.closest(".cell"); if (b) showTip(b); else hideTip(); });
+table.addEventListener("focusout", hideTip);
+
+// ---------- 3. detail panel: opens as a full-width row under the risk that was clicked ----------
 const drawerRow = document.createElement("tr");
 drawerRow.className = "drawer-row";
 drawerRow.innerHTML = `<td colspan="${NCOLS}"><div class="drawer" aria-live="polite"></div></td>`;
 const drawer = drawerRow.firstChild.firstChild;
 let openState = null;
 
+// Column with the most passages on a risk: the square to open when a risk name is clicked.
 function bestModel(code) {
   let best = 0, n = 0;
   for (const m of models) { const c = cellOf(m, code); if (c && c.n > n) { n = c.n; best = m.i; } }
@@ -111,14 +143,13 @@ function saysHTML(code) {
       `<p>${u.sentences.map(x => `${esc(x.text)} ${cites(x.cites)}`).join(" ")}</p></div>`).join("") +
     `</div><p class="d-foot">These summaries were written by an AI model from the passages we labeled with this risk, then checked against those passages. Follow the page links to check a claim.</p></div>`;
 }
-let LINKS = null;
-const linkItem = l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a><span class="pub">${esc(l.publisher)}</span><p>${esc(l.blurb)}</p></li>`;
 function moreHTML(code) {
   const list = LINKS?.by_domain?.[code.split(".")[0]];
   if (!list?.length) return "";
   return `<div class="d-more"><h4>Read more about this kind of risk</h4><ul class="links">${list.slice(0, 3).map(linkItem).join("")}</ul></div>`;
 }
 
+// Full content of the detail panel for one risk (code) and one grid column (mi).
 function drawerHTML(code, mi) {
   const c = cat[code], m = models[mi], cell = cellOf(m, code);
   const covering = models.filter(x => cellOf(x, code)).length;
@@ -144,6 +175,7 @@ function drawerHTML(code, mi) {
   return h + moreHTML(code);
 }
 
+// Open the detail panel under a risk row. reveal = scroll the row to the top (used from search results).
 function showCell(code, mi, reveal) {
   const tr = table.querySelector(`tr[data-code="${code}"]`);
   const before = tr.getBoundingClientRect().top;
@@ -162,6 +194,7 @@ function showCell(code, mi, reveal) {
   else if (r.bottom > innerHeight) window.scrollBy({ top: Math.min(r.bottom - innerHeight + 16, top - head - 12), behavior: "smooth" });
 }
 
+// Clear the selection marks. keep = leave the panel in place because another square opens next.
 function closeDrawer(keep) {
   table.querySelectorAll('.cell[aria-pressed="true"]').forEach(b => b.setAttribute("aria-pressed", "false"));
   table.querySelectorAll("tr.open").forEach(r => r.classList.remove("open"));
@@ -184,30 +217,7 @@ table.addEventListener("click", ev => {
   }
 });
 document.addEventListener("keydown", ev => { if (ev.key === "Escape" && openState) closeDrawer(); });
-
-// hover: a small label for the square, and its column heading lights up
-const tip = document.getElementById("tip");
-function showTip(b) {
-  const m = models[+b.dataset.mi], n = cellOf(m, b.dataset.code)?.n || 0;
-  const gap = b.classList.contains("gap");
-  tip.innerHTML = `<strong>${esc(m.model)}</strong>${n ? plural(n, "passage") + " on this risk" : gap ? "Not found. Most other reports cover it" : "Not found in this report"}`;
-  tip.hidden = false;
-  const r = b.getBoundingClientRect();
-  tip.style.left = `${r.left + r.width / 2 + scrollX}px`;
-  tip.style.top = `${r.top + scrollY}px`;
-  table.querySelectorAll("th.model.hl").forEach(t => t.classList.remove("hl"));
-  table.querySelector(`th.model[data-mi="${b.dataset.mi}"]`).classList.add("hl");
-}
-function hideTip() {
-  tip.hidden = true;
-  table.querySelectorAll("th.model.hl").forEach(t => t.classList.remove("hl"));
-}
-table.addEventListener("mouseover", ev => { const b = ev.target.closest(".cell"); if (b) showTip(b); else hideTip(); });
-table.addEventListener("mouseleave", hideTip);
-table.addEventListener("focusin", ev => { const b = ev.target.closest(".cell"); if (b) showTip(b); else hideTip(); });
-table.addEventListener("focusout", hideTip);
-
-// ---------- search: every passage of every report, ranked in the browser ----------
+// ---------- 4. search: every passage of every report, ranked in the browser ----------
 // search.js holds the index and the ranking (meaning plus a small bonus for matching words).
 const status = document.getElementById("status"), results = document.getElementById("ask-results");
 const input = document.getElementById("q");
@@ -225,7 +235,8 @@ async function getEmbedder() {
   return loading;
 }
 
-const PER_SOURCE = 3, PER_DOC = 2;
+const PER_SOURCE = 3, PER_DOC = 2;      // results shown per publisher, and per document
+// Like quote(), but the footer names the model (company reports) or the report (evaluators).
 function hitHTML(e) {
   const t = /^[a-z]/.test(e.text) ? "..." + e.text : e.text;
   const label = e.kind === "lab" ? e.model : e.doc;
@@ -233,6 +244,7 @@ function hitHTML(e) {
     (e.evidence === "checkable result" ? '<span class="tag">reports a measured result</span>' : "") + "</footer></blockquote>";
 }
 
+// Rank all passages for the query, group them by publisher, and draw the results.
 async function runSearch(text) {
   text = text.trim();
   if (!text) { status.textContent = "Type a topic or a question first, or pick one of the examples."; return; }
@@ -309,15 +321,15 @@ document.getElementById("examples").innerHTML = EXAMPLES.map(t => `<button class
 document.getElementById("examples").addEventListener("click", ev => { const b = ev.target.closest(".chip"); if (b) runSearch(b.textContent); });
 input.addEventListener("focus", () => { getSearch().then(S => S.loadIndex()).catch(() => {}); getEmbedder().catch(() => {}); }, { once: true });
 
-// ---------- findings ----------
+// ---------- 5. findings and charts ----------
 // Every finding is computed here from site.json, so it updates when the pipeline runs again.
-const companyModels = allModels;
-const closed = companyModels.filter(m => !m.open_weights), open = companyModels.filter(m => m.open_weights);
+// The findings use all company models, also the older ones the grid leaves out.
+const closed = allModels.filter(m => !m.open_weights), open = allModels.filter(m => m.open_weights);
 const avg = a => (a.reduce((s, m) => s + m.covered, 0) / a.length).toFixed(1);
 const confirmed = data.gaps.filter(g => g.verification === "confirmed gap").length;
-const maxCheck = Math.round(Math.max(...companyModels.map(m => m.checkable_share)) * 100);
+const maxCheck = Math.round(Math.max(...allModels.map(m => m.checkable_share)) * 100);
 const pagesOf = m => m.reports.reduce((n, r) => n + (r.pages || 0), 0);
-const withPages = companyModels.filter(m => pagesOf(m) > 0);
+const withPages = allModels.filter(m => pagesOf(m) > 0);
 const shortest = withPages.reduce((a, b) => (pagesOf(b) < pagesOf(a) ? b : a));
 const longest = withPages.reduce((a, b) => (pagesOf(b) > pagesOf(a) ? b : a));
 const lve = data.lab_vs_evaluator.filter(r => r.risk_domain.startsWith("AI System"));
@@ -347,13 +359,15 @@ const bar = (cls, share, who) => `<div class="bar ${cls}"><span><em>${who}</em><
 document.getElementById("lve").innerHTML = `<div class="key"><span><i style="background:var(--b2)"></i>Company report</span><span><i style="background:var(--b4)"></i>Independent evaluator</span></div>` +
   lve.map(r => `<div class="bar-row"><span class="m">${esc(r.model)}</span>${bar("lab", r.lab_share, "Company")}${bar("eval", r.evaluator_share, esc(r.evaluator || "Evaluator"))}</div>`).join("");
 
-// ---------- the reports we read ----------
+// ---------- 6. reports table: every document we read ----------
 document.getElementById("docs").innerHTML = `<thead><tr><th scope="col">Report</th><th scope="col">Published by</th><th scope="col">Model</th><th scope="col">Date</th><th scope="col">Length</th></tr></thead><tbody>` +
   data.documents.map(d => `<tr><td><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.title)}</a></td>` +
     `<td>${esc(d.source)}${d.kind === "evaluator" ? ", independent evaluator" : ""}</td><td>${esc(d.model)}</td><td>${month(d.date)}</td>` +
     `<td>${d.pages ? d.pages + " pages" : "Web page"}</td></tr>`).join("") + "</tbody>";
 
-// ---------- further reading (links checked by hand, kept in data/links.json) ----------
+// ---------- 7. reading list (links checked by hand, kept in data/links.json) ----------
+let LINKS = null;      // links.json, once loaded. The detail panel uses it for "Read more".
+const linkItem = l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a><span class="pub">${esc(l.publisher)}</span><p>${esc(l.blurb)}</p></li>`;
 const acc = (title, body, count) => `<details class="acc"><summary>${title}${count ? `<span class="n">${count}</span>` : ""}</summary><div class="acc-body">${body}</div></details>`;
 fetch("data/links.json", { cache: "no-cache" }).then(r => (r.ok ? r.json() : null)).then(L => {
   if (!L) return;
@@ -362,23 +376,22 @@ fetch("data/links.json", { cache: "no-cache" }).then(r => (r.ok ? r.json() : nul
     const list = L.by_domain?.[String(k + 1)] || [];
     return list.length ? acc(DOMAIN[d.name] || esc(d.name), `<ul class="links cols">${list.map(linkItem).join("")}</ul>`, list.length) : "";
   }).join("");
-  // newer file shape: publishers grouped by kind, each with its own outlets
+  // publishers grouped by kind, each with its own outlets
   const pubs = (L.publishers || []).map(g => acc(esc(g.group),
     g.items.map(it => `<div class="pubrow"><h4>${esc(it.publisher)}</h4><ul class="links plain">` +
       it.links.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a><p>${esc(l.blurb)}</p></li>`).join("") + "</ul></div>").join(""),
     g.items.reduce((n, it) => n + it.links.length, 0))).join("");
-  const hubs = !pubs && L.hubs?.length ? acc("All sources", `<ul class="links cols">${L.hubs.map(linkItem).join("")}</ul>`, L.hubs.length) : "";
   const start = L.getting_started || [];
   document.getElementById("links").innerHTML =
     `<h3 class="sub">By kind of risk</h3>${byDomain}` +
-    `<h3 class="sub">Where the research is published</h3>${pubs}${hubs}` +
+    `<h3 class="sub">Where the research is published</h3>${pubs}` +
     `<h3 class="sub">New to AI safety</h3>${acc("Courses, guides and programs", `<ul class="links cols">${start.map(linkItem).join("")}</ul>`, start.length)}` +
     `<p class="note">Links checked on ${longDate(L.checked_on)}.</p>`;
   document.getElementById("more").hidden = false;
   document.querySelector('.jump a[href="#more"]').hidden = false;
 }).catch(() => {});
 
-// ---------- incidents (each one checked against its sources, kept in data/incidents.json) ----------
+// ---------- 8. incidents (each one checked against its sources, kept in data/incidents.json) ----------
 fetch("data/incidents.json", { cache: "no-cache" }).then(r => (r.ok ? r.json() : null)).then(I => {
   if (!I?.incidents?.length) return;
   const list = I.incidents, box = document.getElementById("inc-list"), filters = document.getElementById("inc-filters");
@@ -402,4 +415,3 @@ fetch("data/incidents.json", { cache: "no-cache" }).then(r => (r.ok ? r.json() :
   document.querySelector('.jump a[href="#incidents"]').hidden = false;
 }).catch(() => {});
 
-if (data.updated) document.getElementById("updated").textContent = `Last updated ${longDate(data.updated)}.`;

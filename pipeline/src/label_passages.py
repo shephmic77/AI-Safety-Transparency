@@ -18,7 +18,9 @@ labelled "unmapped" (e.g. benchmark tables, training details).
 
 Also tags evidence_type (checkable result vs claim only) with rules; the LLM can refine it.
 
-Outputs: data/processed/passage_labels.csv, outputs/labeler_eval_mit.csv
+Input:  data/processed/mit_taxonomy.csv, mit_risks.csv, passages.csv, and llm_labels.json if present
+Output: data/processed/passage_labels.csv, outputs/labeler_eval_mit.csv, and cached embeddings
+        data/processed/emb_mit_risks.npy, emb_mit_defs.npy, emb_passages.npy
 """
 import json
 import re
@@ -31,10 +33,11 @@ from sentence_transformers import SentenceTransformer
 from common import PROC, OUT, EMBED_MODEL, RELEVANCE_STRONG, RELEVANCE_WEAK, UNMAPPED
 from keywords import keyword_counts
 
-K = 10
+K = 10          # number of nearest MIT statements that vote in the kNN labeler
 
 
 def embed(model, texts, name):
+    """Normalized embeddings of texts, cached in data/processed/emb_<name>.npy."""
     cache = PROC / f"emb_{name}.npy"
     if cache.exists():
         arr = np.load(cache)
@@ -59,14 +62,17 @@ def knn_probs(sims, train_labels, codes, k=K):
 
 
 def keyword_matrix(texts, codes):
+    """(n texts, 24) matrix of keyword hit counts."""
     return np.array([[keyword_counts(t)[c] for c in codes] for t in texts], dtype=float)
 
 
 def features(knnP, defsim, kw):
+    """Stacker input: kNN votes, definition similarities and log keyword counts side by side."""
     return np.hstack([knnP, defsim, np.log1p(kw)])
 
 
 def evidence_type(text: str) -> str:
+    """'checkable result' if the text has a number and a test method word, else 'claim only'."""
     has_number = re.search(r"\d+(\.\d+)?\s?(%|x\b|/\d+|percent| of \d+)", text) or \
         re.search(r"\b(score|rate|accuracy|pass@|success)\w*\b[^.]{0,40}\d", text, re.I)
     has_method = re.search(r"\b(evaluat|test(ed|ing)?|benchmark|trial|measur|run|sample|n ?=|tasks?)\b", text, re.I)

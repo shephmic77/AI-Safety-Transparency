@@ -11,22 +11,34 @@ A subdomain counts as covered by a model's lab documentation when >= MIN_PASSAGE
 de-duplicated passages are labelled with it. "Not reported" is always phrased as
 "not found in the public report", never "not tested".
 
-Outputs: outputs/task_a_*.csv, outputs/figures/task_a_*.png
+Each claimed gap is checked again with two searches over all of the model's lab passages
+(keyword rules and similarity to the subdomain definition). Only gaps that both searches
+miss are "confirmed".
+
+Input:  data/processed/integrated_passages.csv, mit_taxonomy.csv, passages.csv, emb_passages.npy
+Output: outputs/task_a_coverage_counts.csv, task_a_gaps.csv, task_a_never_covered_check.csv,
+        task_a_model_summary.csv, task_a_lab_vs_evaluator.csv,
+        outputs/figures/task_a_coverage_heatmap.png, task_a_breadth_trends.png
 """
 import matplotlib
 matplotlib.use("Agg")
+import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
-from common import PROC, OUT, FIG, UNMAPPED
+from sentence_transformers import SentenceTransformer
+from common import PROC, OUT, FIG, UNMAPPED, EMBED_MODEL
 from keywords import keyword_counts
 
-MIN_PASSAGES = 2
+MIN_PASSAGES = 2      # one passage can be a passing mention; two or more count as coverage
 GAP_SHARE = 0.5       # a gap = not covered here, but covered by >= half of the other models
+# Gap check: a passage this similar to the subdomain definition counts as a possible mention.
+VERIFY_SIM = 0.45
 
 
 def load():
+    """All passages, the risk-relevant non-duplicate ones, and the taxonomy."""
     df = pd.read_csv(PROC / "integrated_passages.csv", dtype={"risk_subdomain": str})
     tax = pd.read_csv(PROC / "mit_taxonomy.csv", dtype={"subdomain": str})
     rel = df[(df.risk_subdomain != UNMAPPED) & ~df.is_duplicate].copy()
@@ -34,6 +46,7 @@ def load():
 
 
 def model_order(lab):
+    """Models sorted by developer and report date, plus one row of metadata per model."""
     meta = lab.groupby("model").agg(developer=("developer", "first"), release=("release_date", "first"),
                                     report=("report_date", "first"))
     return meta.sort_values(["developer", "report"]).index.tolist(), meta
@@ -73,18 +86,17 @@ def main():
     kw = pd.DataFrame([keyword_counts(t) for t in allp.text], index=allp.index)
     E = np.load(PROC / "emb_passages.npy")
     pid_ix = {p: i for i, p in enumerate(pd.read_csv(PROC / "passages.csv").passage_id)}
-    from sentence_transformers import SentenceTransformer
-    from common import EMBED_MODEL
     Ed = SentenceTransformer(EMBED_MODEL, device="cpu").encode(
         (tax.name + ". " + tax.definition).tolist(), normalize_embeddings=True)
     code_ix = {c: i for i, c in enumerate(codes)}
 
     def verify(model, code):
+        """Search all of one model's lab passages for a subdomain by keywords and by similarity."""
         sub = allp[allp.model == model]
         hits = sub[kw.loc[sub.index, code] > 0]
         sims = E[[pid_ix[p] for p in sub.passage_id]] @ Ed[code_ix[code]]
         j = int(np.argmax(sims)) if len(sims) else None
-        emb_hit = j is not None and sims[j] >= 0.45
+        emb_hit = j is not None and sims[j] >= VERIFY_SIM
         status = "confirmed gap" if (len(hits) == 0 and not emb_hit) else "possible labeling miss"
         ex = hits.iloc[0] if len(hits) else (sub.iloc[j] if emb_hit else None)
         return pd.Series({"keyword_hit_passages": len(hits),
@@ -100,13 +112,12 @@ def main():
     gaps.to_csv(OUT / "task_a_gaps.csv", index=False)
 
     # A3 + A4 summary per model
-    all_lab = df[(df.source_type == "lab") & ~df.is_duplicate]
     summ = pd.DataFrame({
         "developer": meta.developer,
         "release_date": meta.release,
         "open_weights": lab.groupby("model").open_weights.first(),
         "eci": lab.groupby("model").eci.first(),
-        "passages_total": all_lab.groupby("model").size(),
+        "passages_total": allp.groupby("model").size(),
         "risk_passages": lab.groupby("model").size(),
         "subdomains_covered": covered.sum(axis=1),
         "domains_covered": lab.groupby("model").risk_domain.nunique(),
@@ -160,12 +171,11 @@ def main():
         for m, r in summ.iterrows():
             xv = pd.to_datetime(r.report_date) if lbl == "report date" else r.eci
             if pd.notna(xv):
-                dy = -11 if m == "Claude Opus 5" else 4
+                dy = -11 if m == "Claude Opus 5" else 4          # move one label down so it does not overlap
                 ax.annotate(m, (xv, r.subdomains_covered), fontsize=7, xytext=(4, dy), textcoords="offset points")
         ax.set_xlabel(lbl)
         ax.set_ylim(0, 18)
         ax.set_ylabel("MIT subdomains covered (of 24)")
-    import matplotlib.dates as mdates
     axes[0].xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
     axes[0].xaxis.set_major_locator(mdates.MonthLocator(bymonth=[1, 4, 7, 10]))
     axes[0].tick_params(axis="x", labelsize=8)

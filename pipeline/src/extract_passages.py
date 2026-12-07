@@ -1,14 +1,13 @@
 """Step 2: extract text from every report and split it into passages.
 
-Output: data/processed/passages.csv with one row per passage:
-  passage_id, doc_id, page, text, n_words
+Input:  data/sources.csv and the reports in data/raw/docs/
+Output: data/processed/passages.csv, one row per passage: passage_id, doc_id, page, text, n_words
 
-PDFs are read page by page with PyMuPDF (page numbers are kept for citations).
-HTML reports are converted to text with BeautifulSoup and split by paragraph
-(page = section index for HTML).
-Passages are built by merging consecutive text blocks until ~60-220 words so each
-passage is a self-contained paragraph-sized unit. Boilerplate (tables of contents,
-reference lists, very short fragments, number-only table cells) is dropped.
+PDFs are read page by page with PyMuPDF, so every passage keeps its page number for citations.
+HTML reports are converted to text with BeautifulSoup. For HTML, "page" is the section number.
+Consecutive text blocks on the same page are merged into passages of about 60 to 220 words,
+so each passage is a paragraph-sized unit. Boilerplate (tables of contents, reference lists,
+very short fragments, number-only table cells) is dropped.
 """
 import csv
 import re
@@ -17,19 +16,20 @@ import pymupdf
 from bs4 import BeautifulSoup
 from common import DOCS, PROC, SOURCES_CSV, FOOTER_NOISE, norm_space
 
-MIN_WORDS, MAX_WORDS = 60, 220
+MIN_WORDS, MAX_WORDS = 60, 220                          # target passage length, about one paragraph
 TOC_RE = re.compile(r"(\.\s?){6,}|\.{6,}")             # dotted leaders in tables of contents
 REF_RE = re.compile(r"^\s*(\[\d+\]|\d+\.)\s+[A-Z][a-z]+,? [A-Z]")  # bibliography entries
 
 
 def is_junk(text: str) -> bool:
+    """True for text that is not report prose: fragments, contents pages, tables, references."""
     words = text.split()
-    if len(words) < 8:
+    if len(words) < 8:                                     # too short to be a sentence
         return True
     if TOC_RE.search(text):
         return True
     alpha = sum(w.isalpha() for w in words) / len(words)
-    if alpha < 0.45:                                       # mostly numbers: a table body
+    if alpha < 0.45:                                       # under 45% plain words: a table body
         return True
     if REF_RE.match(text) or "arXiv preprint" in text or "et al.," in text[:120]:
         return True
@@ -37,6 +37,7 @@ def is_junk(text: str) -> bool:
 
 
 def pdf_blocks(path):
+    """Yield (page number, text) for every text block of a PDF."""
     doc = pymupdf.open(path)
     for pno, page in enumerate(doc, start=1):
         for b in page.get_text("blocks"):
@@ -46,6 +47,7 @@ def pdf_blocks(path):
 
 
 def html_blocks(path):
+    """Yield (section number, text) for every heading, paragraph, list item and table cell of a web page."""
     soup = BeautifulSoup(open(path, encoding="utf-8", errors="ignore"), "html.parser")
     for tag in soup(["script", "style", "nav", "header", "footer", "aside", "form"]):
         tag.decompose()
@@ -84,6 +86,7 @@ def main():
         ext = "pdf" if r["format"] == "pdf" else "html"
         path = DOCS / f"{r['doc_id']}.{ext}"
         blocks = pdf_blocks(path) if ext == "pdf" else html_blocks(path)
+        # drop junk blocks before merging, but keep long ones (40+ words) in case the junk test misfires
         blocks = [(p, t) for p, t in blocks if not is_junk(t) or len(t.split()) >= 40]
         n0 = len(rows)
         for i, (page, text) in enumerate(merge(blocks)):

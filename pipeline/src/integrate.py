@@ -1,5 +1,9 @@
 """Step 5: build the integrated table in the shared (mediated) schema.
 
+Input:  data/processed/passages.csv, passage_labels.csv, model_links.csv, mit_taxonomy.csv,
+        emb_passages.npy, and data/sources.csv
+Output: data/processed/integrated_passages.csv, one row per passage:
+
 Passage(passage_id, source_type, developer, model, epoch_model, doc_id, doc_title, page, text,
         risk_domain, risk_subdomain, subdomain_name, label_confidence, labelers_agreeing,
         evidence_type, release_date, report_date, open_weights, eci, is_duplicate)
@@ -13,6 +17,8 @@ import numpy as np
 import pandas as pd
 from common import PROC, SOURCES_CSV, UNMAPPED
 
+# Two passages of the same model with cosine similarity at or above this are near-identical
+# text (for example a paragraph copied from a model card into its safety-framework report).
 DUP_SIM = 0.95
 
 

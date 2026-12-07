@@ -1,4 +1,6 @@
-"""Keyword rules for each MIT subdomain (labeler 3).
+"""Keyword rules for each MIT subdomain (labeler 3 in label_passages.py).
+
+Input and output: none. This module only holds the word lists and a counting function.
 
 Terms come from the MIT subdomain definitions plus vocabulary that frontier-lab
 system cards use for the same risks (e.g. "uplift", "CBRN", "sandbagging").
@@ -49,4 +51,5 @@ _PATTERNS = {k: [re.compile(r"\b" + re.escape(t), re.I) for t in v] for k, v in 
 
 
 def keyword_counts(text: str) -> dict:
+    """For each subdomain code, how many of its terms appear in text (each term counts once)."""
     return {k: sum(1 for p in pats if p.search(text)) for k, pats in _PATTERNS.items()}

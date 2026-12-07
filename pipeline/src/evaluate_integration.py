@@ -5,15 +5,15 @@ text with no shared schema, no classifier, and no Epoch join. We compare its cov
 matrix (model x subdomain covered?) with the integrated pipeline's, and list which Task A
 questions the baseline cannot answer at all.
 
-Outputs: outputs/integration_value.csv and a printed summary.
+Input:  data/processed/integrated_passages.csv, mit_taxonomy.csv, model_links.csv
+Output: outputs/integration_value.csv and a printed summary
 """
-import numpy as np
 import pandas as pd
 from sklearn.metrics import cohen_kappa_score
 from common import PROC, OUT, UNMAPPED
 from keywords import keyword_counts
 
-MIN_PASSAGES = 2
+MIN_PASSAGES = 2        # same coverage rule as task_a_coverage.py, so the two matrices compare fairly
 
 
 def main():

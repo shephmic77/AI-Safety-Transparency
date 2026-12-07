@@ -1,4 +1,8 @@
-"""Run the whole pipeline end to end:  python run_all.py   (add --skip-download if data/raw is filled)."""
+"""Run the whole pipeline end to end:  python run_all.py   (add --skip-download if data/raw is filled).
+
+Each step is a separate script, run in the order below with the same Python. The run stops at
+the first step that fails. Inputs and outputs are listed at the top of each step's file.
+"""
 import subprocess
 import sys
 

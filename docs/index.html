@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What do AI labs report about AI risk?</title>
-<meta name="description" content="We mapped 18 AI safety reports onto the MIT AI Risk Repository to see which risks each lab writes about, and which it leaves out.">
+<meta name="description" content="We mapped 34 AI safety reports onto the MIT AI Risk Repository to see which risks each lab writes about, and which it leaves out.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='1' y='1' width='6' height='6' rx='1' fill='%231E4E79'/><rect x='9' y='1' width='6' height='6' rx='1' fill='%237FA6C9'/><rect x='1' y='9' width='6' height='6' rx='1' fill='%23BCD0E2'/><rect x='9' y='9' width='6' height='6' rx='1' fill='none' stroke='%23D9A62E' stroke-width='2'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,7 @@
 <header class="intro">
   <h1>What do AI labs actually report about AI risk?</h1>
   <p class="lede">When a company releases a major AI model, it usually publishes a long safety report. Every company
-  writes these differently, so they are hard to compare. We split <span data-stat="documents">18</span> reports into
+  writes these differently, so they are hard to compare. We split <span data-stat="documents">34</span> reports into
   <span data-stat="passages">3,271</span> passages, sorted each one into the 24 risk categories of the
   <a href="https://airisk.mit.edu/">MIT AI Risk Repository</a>, and linked every report to its model in
   <a href="https://epoch.ai/data/ai-models">Epoch AI's model database</a>.</p>
@@ -46,7 +46,7 @@
     <span><i class="sw s4"></i>15 or more</span>
     <span><i class="sw gap"></i>Not found here, but most other reports cover it</span>
   </div>
-  <div class="grid-wrap" id="grid-wrap">
+  <div class="grid-wrap">
     <table class="cov" id="cov"></table>
   </div>
   <p class="note">Columns are company reports, grouped by company and ordered by date. Model names link to the reports. "Not found" means not found in the public report. It does not mean the company didn't test for that risk.</p>
@@ -71,7 +71,7 @@
 <section id="found" aria-labelledby="found-title">
   <div class="sec-head">
     <h2 id="found-title">What we found</h2>
-    <p>Each finding below is computed from all <span data-stat="lab_docs">18</span> company reports and <span data-stat="evaluator_docs">5</span> evaluator reports, including older ones not shown in the grid.</p>
+    <p>Each finding below is computed from all <span data-stat="lab_docs">25</span> company reports and <span data-stat="evaluator_docs">9</span> evaluator reports, including older ones not shown in the grid.</p>
   </div>
   <div class="charts">
     <figure class="pair">
@@ -114,7 +114,7 @@
     <summary>How it works</summary>
     <div class="acc-body"><ol class="steps">
       <li><h3>Split the reports into passages</h3><p>Each PDF or web page is broken into paragraph-sized pieces. We keep the page number so every result links back to its source.</p></li>
-      <li><h3>Match each report to its model</h3><p>Names and dates don't always line up. Epoch dates o3 to its announcement in December 2024, but its safety report came out in April 2025. We match by name within the same company and check the dates are close. All <span data-stat="documents">18</span> reports matched.</p></li>
+      <li><h3>Match each report to its model</h3><p>Names and dates don't always line up. Epoch dates o3 to its announcement in December 2024, but its safety report came out in April 2025. We match by name within the same company and check the dates are close. All <span data-stat="documents">34</span> reports matched.</p></li>
       <li><h3>Label every passage with a risk category</h3><p>Three methods vote: closeness to MIT's 1,507 example risks, closeness to each category's definition, and keyword rules. A small model trained on MIT's labeled examples decides how much to trust each. Passages that aren't about risk, like benchmark tables, stay unlabeled.</p></li>
       <li><h3>Check the gaps twice</h3><p>When a report seems to skip a risk that most others cover, we search it again with keywords and text similarity before calling it a gap.</p></li>
     </ol></div>
@@ -126,7 +126,7 @@
       <thead><tr><th scope="col">Source</th><th scope="col">What it adds</th></tr></thead>
       <tbody>
         <tr><td><span data-stat="lab_docs">13</span> company safety reports from Anthropic, OpenAI, Google DeepMind, Meta and Moonshot</td><td>The text we label and search</td></tr>
-        <tr><td><span data-stat="evaluator_docs">5</span> independent evaluator reports from METR, US CAISI and an outside Kimi K2.5 evaluation</td><td>An outside view of the same models</td></tr>
+        <tr><td><span data-stat="evaluator_docs">9</span> independent evaluator reports from METR, US CAISI and an outside Kimi K2.5 evaluation</td><td>An outside view of the same models</td></tr>
         <tr><td>MIT AI Risk Repository, version 4</td><td>24 risk categories and 1,507 labeled example risks</td></tr>
         <tr><td>Epoch AI model data and Capabilities Index</td><td>Release date, open or closed weights, capability score</td></tr>
       </tbody>
@@ -134,7 +134,7 @@
     </div>
   </details>
   <details class="acc">
-    <summary>The <span data-stat="documents">18</span> reports we read, with links</summary>
+    <summary>The <span data-stat="documents">34</span> reports we read, with links</summary>
     <div class="acc-body"><table class="sources docs" id="docs"></table></div>
   </details>
   <details class="acc">
@@ -144,9 +144,9 @@
       <li>Labels are automatic. On MIT's own examples the combined labeler gets about 59% exactly right across 24 categories, so some passages land in the wrong category. Model welfare sections are often missed.</li>
       <li>Coverage means what appears in the public document. Some reports point to other documents instead of repeating them; Gemini 3.1 Pro's card mostly refers back to Gemini 3 Pro's.</li>
       <li>Longer reports have more chances to mention each risk. Compare the report lengths in the list above before you read a sparse column as a lack of care.</li>
-      <li><span data-stat="models">12</span> company models and <span data-stat="evaluator_docs">5</span> evaluator reports is a small sample, so trends over time are suggestive, not conclusive.</li>
+      <li><span data-stat="models">12</span> company models and <span data-stat="evaluator_docs">9</span> evaluator reports is a small sample, so trends over time are suggestive, not conclusive.</li>
       <li>The short summaries in the grid are written by a language model from the passages we labeled, then checked against those passages by a second pass. They can still miss context, so follow the page links before you rely on one.</li>
-      <li id="search-limit">Search ranks passages by meaning, with a small bonus for matching words. Rare topics can rank low, and a report can use other words for the same idea.</li>
+      <li>Search ranks passages by meaning, with a small bonus for matching words. Rare topics can rank low, and a report can use other words for the same idea.</li>
       <li>The incident list is a selection of well-documented public cases, not a complete record.</li>
     </ul>
     </div>

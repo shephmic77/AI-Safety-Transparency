@@ -12,9 +12,14 @@ again once; a sentence that still fails is dropped. A passage that starts in the
 sentence loses that first fragment before it is sent, because the fragment can hide who is speaking.
 A unit comes back as off_topic when its passages are not about the category (a labeling error).
 
+Input:  data/processed/integrated_passages.csv, mit_taxonomy.csv, passages.csv, emb_passages.npy,
+        emb_mit_defs.npy, data/sources.csv
 Output: outputs/topic_summaries.json. It holds the summaries and their citations (document,
 page, link) and no passage text. Model responses are cached in data/raw/llm_summary_cache.json
 (local only), so a second run makes no API calls unless the inputs change.
+
+Note: the cache key includes the full prompt text, so any edit to a prompt below sends every
+unit to the API again.
 """
 import argparse
 import hashlib
@@ -28,20 +33,20 @@ from datetime import date
 import numpy as np
 import pandas as pd
 
-from common import OUT, PROC, RAW, ROOT, UNMAPPED
+from common import OUT, PROC, RAW, SOURCES_CSV, UNMAPPED, page_link
 
 MODEL = os.environ.get("SUMMARY_MODEL", "claude-haiku-5-5")
 PRICE_PER_MTOK = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.00, 10.00)}  # input, output (USD)
 EFFORT = "medium"
 MAX_PASSAGES = 12      # passages sent per unit
 PER_REPORT = 2         # at least this many from each report, when available
-MAX_WORDS = 60
-PROMPT_VERSION = "v7"
+MAX_WORDS = 60         # word limit for one unit's whole summary (all sentences together)
+PROMPT_VERSION = "v7"  # part of the cache key: raise it to force fresh answers
 CACHE = RAW / "llm_summary_cache.json"
 RESULT = OUT / "topic_summaries.json"
 LAB_ORDER = ["Anthropic", "Google DeepMind", "Meta AI", "Moonshot", "OpenAI"]
 NAME_IN_TEXT = {"Independent (Yong et al.)": "Yong et al."}   # how a group is named inside a sentence
-PLURAL = {"Yong et al."}
+PLURAL = {"Yong et al."}                                      # groups that take "report", not "reports"
 # The METR report on AI R&D at Anthropic is filed under one model in sources.csv, but it assesses the
 # company's research as a whole. Show that in the passage header so summaries do not pin it on one model.
 SUBJECT = {"metr_anthropic_rd": "Anthropic as a company (not one model)"}
@@ -72,14 +77,15 @@ CHECK_SCHEMA = {
 
 
 class CallFailed(Exception):
-    pass
+    """An API call failed, or a dry run needed a response that is not in the cache."""
 
 
 # ---------- data ----------
 def load():
+    """Risk-relevant passages, taxonomy, row-aligned passage vectors, definition vectors, and PDF flags."""
     df = pd.read_csv(PROC / "integrated_passages.csv", dtype={"risk_subdomain": str})
     tax = pd.read_csv(PROC / "mit_taxonomy.csv", dtype={"subdomain": str})
-    src = pd.read_csv(ROOT / "data" / "sources.csv")
+    src = pd.read_csv(SOURCES_CSV)
     is_pdf = dict(zip(src.doc_id, src.format.eq("pdf")))
     defs = np.load(PROC / "emb_mit_defs.npy")
     E = np.load(PROC / "emb_passages.npy")
@@ -91,10 +97,6 @@ def load():
     return rel, tax, E, qvec, is_pdf
 
 
-def link(url, page, fmt_pdf):
-    return f"{url}#page={page}" if fmt_pdf else url
-
-
 def pick(g):
     """Up to MAX_PASSAGES passages: the top PER_REPORT from each report, then the best of the rest."""
     g = g.sort_values("s", ascending=False)
@@ -104,6 +106,7 @@ def pick(g):
 
 
 def build_units(rel, tax, E, qvec):
+    """One unit per (risk category, source group), with its selected passages labeled P1, P2, ..."""
     units = []
     for c in tax.subdomain:
         for group, g in rel[rel.risk_subdomain == c].groupby("developer"):
@@ -128,12 +131,14 @@ def strip_fragment(text):
 
 
 def render(rows):
+    """Passages as prompt text, each with a header: [id] model | document | page."""
     return "\n\n".join(f"[{r.pid}] {SUBJECT.get(r.doc_id, r.model)} | {r.doc_title} | page {r.page}\n"
                        f"{strip_fragment(r.text)}" for r in rows.itertuples())
 
 
 # ---------- prompts ----------
 def gen_prompt(u, cat, feedback=None):
+    """Prompt that asks for the summary. feedback holds the checker's objections on a second try."""
     group, sel = NAME_IN_TEXT.get(u["group"], u["group"]), u["sel"]
     who = (f"{group} is an independent evaluator. The models named in the passage headers are the ones it "
            f"evaluated, not models it built." if u["kind"] == "evaluator"
@@ -176,6 +181,7 @@ Rules:
 
 
 def check_prompt(u, sentence, cited):
+    """Prompt that asks whether one sentence is supported by the passages it cites."""
     return f"""You are checking one sentence of a summary against source passages. Be strict.
 
 Sentence: "{sentence}"
@@ -195,6 +201,8 @@ Set supported to true only if all of this holds. Otherwise set it to false and s
 
 # ---------- model calls (cached) ----------
 class Runner:
+    """Makes model calls through a file cache, safe to share between threads."""
+
     def __init__(self, dry=False):
         self.cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
         self.lock = threading.Lock()
@@ -204,6 +212,7 @@ class Runner:
         self.client = None
 
     def call(self, system, user, schema, tag):
+        """Cached call: return the parsed JSON answer, asking the API only on a cache miss."""
         key = hashlib.sha256(json.dumps([MODEL, EFFORT, PROMPT_VERSION, tag, system, user]).encode()).hexdigest()
         with self.lock:
             hit = self.cache.get(key)
@@ -220,6 +229,7 @@ class Runner:
         return hit["out"]
 
     def _request(self, system, user, schema):
+        """One API call with a JSON schema answer. Raises CallFailed on any error."""
         import anthropic
         if self.client is None:
             self.client = anthropic.Anthropic(max_retries=5)
@@ -243,6 +253,7 @@ class Runner:
                 "out_tok": u.output_tokens}
 
     def totals(self):
+        """Token counts and cost of every call this run used (cached or fresh)."""
         tin = sum(v["in"] for v in self.used.values())
         tout = sum(v["out_tok"] for v in self.used.values())
         price = PRICE_PER_MTOK.get(MODEL)
@@ -252,12 +263,14 @@ class Runner:
 
 # ---------- one unit ----------
 def tidy(text):
+    """Replace en and em dashes and semicolons with plain wording, as the site style requires."""
     text = re.sub("(\\d)\u2013(\\d)", "\\1 to \\2", text)                    # number ranges
     text = re.sub("\\s*\u2014\\s*|\\s+\u2013\\s+", ", ", text).replace(";", ",")
     return " ".join(text.split())
 
 
 def subject_names(u):
+    """Lowercase names a sentence may use to say who it is about (group, models, short model names)."""
     names = {u["group"], NAME_IN_TEXT.get(u["group"], u["group"])}
     for r in u["sel"].itertuples():
         names.update({r.model, r.model.replace("Claude ", "")})
@@ -272,6 +285,7 @@ def hard_violation(text):
 
 
 def format_problems(draft, ids, names):
+    """Rule breaks that can be found without a model call (length, wording, names, citations)."""
     out = []
     sents = draft["sentences"]
     if not draft["off_topic"] and not sents:
@@ -316,6 +330,7 @@ def check(run, u, draft):
 
 
 def summarize(run, u, cat, is_pdf):
+    """Draft, check, redraft once if needed, and keep only sentences that pass. Returns (unit, stats)."""
     ids = set(u["sel"].pid)
     stats = {"regenerated": False, "dropped": 0}
     draft = run.call(GEN_SYSTEM, gen_prompt(u, cat), GEN_SCHEMA, "gen")
@@ -347,7 +362,7 @@ def summarize(run, u, cat, is_pdf):
             if k not in seen:
                 seen.add(k)
                 cites.append({"model": r.model, "doc_title": r.doc_title, "page": int(r.page),
-                              "url": link(r.url, int(r.page), is_pdf[r.doc_id])})
+                              "url": page_link(r.url, int(r.page), is_pdf[r.doc_id])})
         sentences.append({"text": tidy(s["text"]), "verified": s["verified"], "cites": cites})
     unit = {"group": u["group"], "kind": u["kind"], "n_passages": u["n"], "n_read": len(u["sel"]),
             "off_topic": bool(draft["off_topic"]), "sentences": sentences}
