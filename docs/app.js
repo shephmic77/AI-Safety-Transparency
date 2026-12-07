@@ -196,14 +196,19 @@ table.addEventListener("mouseleave", hideTip);
 table.addEventListener("focusin", ev => { const b = ev.target.closest(".cell"); if (b) showTip(b); else hideTip(); });
 table.addEventListener("focusout", hideTip);
 
-// ---------- live search (runs the embedding model in the browser) ----------
-const dim = data.search.dim;
-const unpack = b64 => { const s = atob(b64); const a = new Int8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i) << 24 >> 24; return a; };
-const V = unpack(data.search.vectors);
+// ---------- search: every passage of every report, ranked in the browser ----------
 const status = document.getElementById("status"), results = document.getElementById("ask-results");
 const input = document.getElementById("q");
-const who = e => `<p class="who"><strong>${esc(e.source)}</strong> on ${esc(e.model)}</p>`;
-let embedder = null, loading = null;
+let embedder = null, loading = null, index = null;
+
+// one short excerpt and one vector per passage (built by pipeline/src/build_search_index.py)
+function loadIndex() {
+  if (!index) index = Promise.all([
+    fetch("data/search.json").then(r => r.json()),
+    fetch("data/search_vectors.bin").then(r => r.arrayBuffer()),
+  ]).then(([meta, buf]) => ({ ...meta, V: new Int8Array(buf) }));
+  return index;
+}
 
 async function getEmbedder() {
   if (embedder) return embedder;
@@ -216,49 +221,84 @@ async function getEmbedder() {
   return loading;
 }
 
-function rank(mat, q, n) {
-  const rows = mat.length / dim, out = [];
-  for (let r = 0; r < rows; r++) { let s = 0; for (let k = 0; k < dim; k++) s += mat[r * dim + k] * q[k]; out.push([s / 127, r]); }
-  return out.sort((a, b) => b[0] - a[0]).slice(0, n);
+function rankAll(ix, q) {
+  const { V, dim, count } = ix, out = new Array(count);
+  for (let r = 0; r < count; r++) { let s = 0; const o = r * dim; for (let k = 0; k < dim; k++) s += V[o + k] * q[k]; out[r] = [s / 127, r]; }
+  return out.sort((a, b) => b[0] - a[0]);
 }
 
-function keywordFallback(text) {
-  const words = text.toLowerCase().match(/[a-z]{4,}/g) || [];
-  return X.map((e, i) => [words.filter(w => e.text.toLowerCase().includes(w)).length, i])
-    .filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]).slice(0, 8);
+function keywordRank(ix, text) {
+  const words = [...new Set(text.toLowerCase().match(/[a-z0-9]{3,}/g) || [])];
+  return ix.passages.map((p, i) => { const t = p.t.toLowerCase(); return [words.filter(w => t.includes(w)).length / (words.length || 1), i]; })
+    .filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]);
+}
+
+const PER_SOURCE = 3, PER_DOC = 2;
+function hitHTML(ix, i) {
+  const p = ix.passages[i], d = ix.docs[p.d];
+  const url = d.pdf ? `${d.url}#page=${p.p}` : d.url;
+  const t = /^[a-z]/.test(p.t) ? "..." + p.t : p.t;
+  const label = d.kind === "lab" ? d.model : d.title;
+  return `<blockquote><p>“${esc(t)}”</p><footer><a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}, page ${p.p}</a>` +
+    (p.e ? '<span class="tag">reports a measured result</span>' : "") + "</footer></blockquote>";
 }
 
 async function runSearch(text) {
   text = text.trim();
-  if (!text) { status.textContent = "Type a question first, or pick one of the examples."; return; }
+  if (!text) { status.textContent = "Type a topic or a question first, or pick one of the examples."; return; }
   input.value = text;
-  let hits, topCats = [];
+  results.innerHTML = "";
+  let ix, ranked, semantic = true;
+  try { ix = await loadIndex(); } catch (err) { status.textContent = "The search data couldn't load. Check your connection and try again."; return; }
   try {
     const emb = await getEmbedder();
     status.textContent = "Searching...";
     const q = (await emb(text, { pooling: "mean", normalize: true })).data;
-    // keep the best passage per document, and skip sentences repeated across reports
-    const seenDoc = new Set(), seenText = new Set();
-    hits = rank(V, q, 80).filter(([, i]) => {
-      const e = X[i], t = e.text.toLowerCase();
-      if (seenDoc.has(e.doc) || seenText.has(t)) return false;
-      seenDoc.add(e.doc); seenText.add(t); return true;
-    }).slice(0, 8);
-    // categories: weighted vote of the categories attached to the closest passages
-    const votes = {};
-    rank(V, q, 25).forEach(([s, i]) => X[i].codes.forEach(c => { votes[c] = (votes[c] || 0) + s; }));
-    topCats = Object.entries(votes).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([c]) => c);
-    status.textContent = `Closest passages for "${text}", one per document.`;
+    const all = rankAll(ix, q);
+    // keep passages that are close to the query in absolute terms and not far behind the best one
+    const floor = Math.max(ix.cutoff, all[0][0] * 0.78);
+    ranked = all.filter(h => h[0] >= floor);
   } catch (err) {
-    hits = keywordFallback(text);
-    status.textContent = "The search model couldn't load (no internet?), so these are keyword matches instead.";
+    semantic = false;
+    ranked = keywordRank(ix, text).slice(0, 60);
   }
+  // group by who published the report: up to 3 passages each, at most 2 from one document
+  const groups = new Map(), perDoc = {}, seen = new Set();
+  for (const [s, i] of ranked) {
+    const p = ix.passages[i], d = ix.docs[p.d], key = p.t.toLowerCase();
+    if (seen.has(key)) continue;
+    if (!groups.has(d.source)) groups.set(d.source, { source: d.source, kind: d.kind, hits: [], docs: new Set() });
+    const g = groups.get(d.source);
+    g.docs.add(p.d);
+    if (g.hits.length >= PER_SOURCE || (perDoc[p.d] || 0) >= PER_DOC) continue;
+    g.hits.push(i); perDoc[p.d] = (perDoc[p.d] || 0) + 1; seen.add(key);
+  }
+  const votes = {};
+  ranked.slice(0, 25).forEach(([s, i]) => { const c = ix.passages[i].c; if (c) votes[c] = (votes[c] || 0) + s; });
+  const topCats = Object.entries(votes).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([c]) => c);
+
+  const block = (kind, title, noun) => {
+    const gs = [...groups.values()].filter(g => g.kind === kind);
+    const allSources = [...new Set(ix.docs.filter(d => d.kind === kind).map(d => d.source))];
+    const missing = allSources.filter(s => !groups.has(s));
+    let h = `<div class="res-kind"><h3 class="sub">${title}</h3>`;
+    h += gs.map(g => `<div class="src"><h4>${esc(g.source)}</h4><div class="qcols">${g.hits.map(i => hitHTML(ix, i)).join("")}</div></div>`).join("");
+    if (!gs.length) h += `<p class="meta">No close match in any ${noun} report.</p>`;
+    else if (missing.length) h += `<p class="meta">No close match in the reports from ${missing.map(esc).join(", ")}.</p>`;
+    return h + "</div>";
+  };
+  const nDocs = kind => new Set([...groups.values()].filter(g => g.kind === kind).flatMap(g => [...g.docs])).size;
+  if (!groups.size) {
+    status.textContent = `No passage in the ${ix.docs.length} reports is close to "${text}". Try other words.`;
+    return;
+  }
+  status.textContent = semantic
+    ? `"${text}": close passages in ${nDocs("lab")} of ${ix.docs.filter(d => d.kind === "lab").length} company reports and ${nDocs("evaluator")} of ${ix.docs.filter(d => d.kind === "evaluator").length} evaluator reports.`
+    : "The search model couldn't load (no internet?), so these are keyword matches instead.";
   const catChips = topCats.length
-    ? `<div class="cats">Closest risk categories: ${topCats.map(c => `<button class="chip cat" data-cat="${c}">${c} ${esc(cat[c].name)}</button>`).join("")}</div>`
+    ? `<div class="cats">Closest risk categories: ${topCats.map(c => `<button type="button" class="chip cat" data-cat="${c}">${c} ${esc(cat[c].name)}</button>`).join("")}</div>`
     : "";
-  results.innerHTML = catChips + (hits.length
-    ? `<ol class="quotes">${hits.map(([, i]) => `<li>${who(X[i])}${quote(X[i])}</li>`).join("")}</ol>`
-    : "<p>No passages matched. Try describing the risk in other words.</p>");
+  results.innerHTML = catChips + block("lab", "What the companies report", "company") + block("evaluator", "What independent evaluators report", "evaluator");
 }
 
 document.getElementById("ask-form").addEventListener("submit", ev => { ev.preventDefault(); runSearch(input.value); });
@@ -266,11 +306,11 @@ results.addEventListener("click", ev => {
   const c = ev.target.closest("[data-cat]");
   if (c) showCell(c.dataset.cat, bestModel(c.dataset.cat), true);
 });
-const EXAMPLES = ["Can the model help someone make a biological weapon?", "Does the model hide its abilities during testing?",
-  "Do people get emotionally attached to the chatbot?", "Can the model be tricked by prompt injection?", "Is the model's welfare considered?"];
+const EXAMPLES = ["Can the model help someone make a biological weapon?", "evaluation awareness", "Does the model hide its abilities during testing?",
+  "prompt injection", "Do people get emotionally attached to the chatbot?", "model welfare"];
 document.getElementById("examples").innerHTML = EXAMPLES.map(t => `<button class="chip" type="button">${esc(t)}</button>`).join("");
 document.getElementById("examples").addEventListener("click", ev => { const b = ev.target.closest(".chip"); if (b) runSearch(b.textContent); });
-input.addEventListener("focus", () => getEmbedder().catch(() => {}), { once: true });
+input.addEventListener("focus", () => { loadIndex().catch(() => {}); getEmbedder().catch(() => {}); }, { once: true });
 
 // ---------- findings ----------
 const closed = models.filter(m => !m.open_weights), open = models.filter(m => m.open_weights);

@@ -130,8 +130,11 @@ blockquote footer { font-size: 0.84rem; color: var(--ink-2); line-height: 1.5; }
 .chip { background: transparent; border: 1px solid var(--line); border-radius: 18px; padding: 5px 13px; font-size: 0.88rem; color: var(--ink); }
 .chip:hover { border-color: var(--b3); background: #fff; }
 .chip.cat { border-color: var(--b2); color: var(--b4); }
-.status { color: var(--ink-2); font-size: 0.9rem; min-height: 1.4em; margin: 14px 0 0; }
-.ask-results { max-width: 860px; }
+.status { color: var(--ink); font-size: 0.95rem; min-height: 1.4em; margin: 18px 0 0; }
+.ask-results .sub { margin: 34px 0 6px; font-size: 1.12rem; }
+.src { border-top: 1px solid var(--line); padding: 16px 0 4px; }
+.src h4 { font: 600 0.98rem var(--sans); margin: 0 0 12px; }
+.res-kind .meta { color: var(--ink-2); font-size: 0.9rem; border-top: 1px solid var(--line); padding-top: 14px; }
 .ask-results .cats { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 4px; font-size: 0.9rem; color: var(--ink-2); }
 
 .quotes { list-style: none; padding: 0; margin: 20px 0 0; max-width: 860px; }

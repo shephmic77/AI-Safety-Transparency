@@ -87,8 +87,8 @@ def main():
         g = g.assign(s=E[g.row.values] @ qvec[c]).sort_values("s", ascending=False).groupby("doc_id").head(1)
         browse[c] = [excerpt(r, c) for _, r in g.head(14).iterrows()]
 
-    # search index: every excerpt shown on the site, embedded with the same model the pipeline uses
-    # (all-MiniLM-L6-v2), stored as int8 so the browser can run live semantic search with transformers.js
+    # pool of the excerpts shown in the grid; cells and the evaluator list point into it by index.
+    # (The search box uses its own index of every passage, built by build_search_index.py.)
     pool, seen = [], {}
     def register(e, code):
         k = (e["doc"], e["page"], e["text"])
@@ -103,11 +103,6 @@ def main():
         v["ids"] = [register(e, key.split("|")[1]) for e in v.pop("excerpts")]
     for c, lst in browse.items():
         browse[c] = [register(e, c) for e in lst]
-    V = model.encode([p["text"] for p in pool], normalize_embeddings=True)
-    Q = np.clip(np.round(V * 127), -127, 127).astype(np.int8)
-    search = {"dim": int(V.shape[1]), "vectors": base64.b64encode(Q.tobytes()).decode(),
-              "categories": base64.b64encode(np.clip(np.round(Ed * 127), -127, 127).astype(np.int8).tobytes()).decode()}
-
     gaps = pd.read_csv(OUT / "task_a_gaps.csv", dtype={"subdomain": str})
     lve = pd.read_csv(OUT / "task_a_lab_vs_evaluator.csv")
     ev = pd.read_csv(OUT / "labeler_eval_mit.csv")
@@ -151,7 +146,6 @@ def main():
                     "checkable_share": float(r.checkable_share)} for r in summ.itertuples()],
         "min_passages": MIN_PASSAGES,
         "excerpts": pool,
-        "search": search,
         "cells": cells,
         "browse": browse,
         "gaps": gaps[["model", "subdomain", "verification", "keyword_hit_passages"]].to_dict("records"),
@@ -164,7 +158,7 @@ def main():
                    "evaluator_docs": int(df[df.source_type == "evaluator"].doc_id.nunique())},
     }
     (SITE / "site.json").write_text(json.dumps(site, separators=(",", ":")))
-    print(f"wrote {SITE / 'site.json'}: {len(cells)} cells, {len(pool)} unique excerpts in the search index")
+    print(f"wrote {SITE / 'site.json'}: {len(cells)} cells, {len(pool)} unique excerpts")
 
 
 if __name__ == "__main__":
