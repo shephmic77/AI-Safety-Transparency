@@ -115,6 +115,8 @@
     <li>Labels are automatic. On MIT's own examples the combined labeler gets about 59% exactly right across 24 categories, so some passages land in the wrong category. Model welfare sections are often missed.</li>
     <li>Coverage means what appears in the public document. Some reports point to other documents instead of repeating them; Gemini 3.1 Pro's card mostly refers back to Gemini 3 Pro's.</li>
     <li>12 company models and 5 evaluator reports is a small sample, so trends over time are suggestive, not conclusive.</li>
+    <li>The short summaries in the grid are written by a language model from the passages we labeled, then checked against those passages by a second pass. They can still miss context, so follow the page links before you rely on one.</li>
+    <li>Search ranks passages by meaning, not by exact words. In our test of 28 queries, about 5 of the top 10 results were directly on topic, as graded by a language model. Rare topics can rank low. Only two passages in all 18 reports mention emotional reliance by name.</li>
   </ul>
 </section>
 </main>
