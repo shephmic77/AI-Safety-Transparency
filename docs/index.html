@@ -69,14 +69,22 @@
 </section>
 
 <section id="found" aria-labelledby="found-title">
-  <div class="sec-head"><h2 id="found-title">What we found</h2></div>
-  <div class="found">
-    <div class="findings" id="findings"></div>
+  <div class="sec-head">
+    <h2 id="found-title">What we found</h2>
+    <p>Each finding below is computed from all <span data-stat="lab_docs">18</span> company reports and <span data-stat="evaluator_docs">5</span> evaluator reports, including older ones not shown in the grid.</p>
+  </div>
+  <div class="charts">
     <figure class="pair">
-      <figcaption>Same model, different focus. Share of each report's risk passages about AI autonomy and AI research risks.</figcaption>
+      <figcaption><strong>Longer reports cover more risks.</strong> Each dot is one model's safety documents. Hover a dot to see which model. Hollow dots are open-weight models.</figcaption>
+      <div id="lenchart"></div>
+      <p class="yl">Risks covered, out of 24</p>
+    </figure>
+    <figure class="pair">
+      <figcaption><strong>Same model, different focus.</strong> Share of each report's risk text about AI system safety (misalignment, dangerous capabilities, loss of control).</figcaption>
       <div id="lve"></div>
     </figure>
   </div>
+  <div class="findings" id="findings"></div>
 </section>
 
 <section id="incidents" aria-labelledby="inc-title" hidden>

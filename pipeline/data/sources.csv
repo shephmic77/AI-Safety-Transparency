@@ -22,3 +22,14 @@ openai_gpt62,lab,OpenAI,GPT-6.2 Astra,GPT-6.2 System Card,2026-11-17,https://dep
 google_gemini4argon_card,lab,Google DeepMind,Gemini 4 Argon,Gemini 4 Argon Model Card,2026-10-13,https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Argon-Model-Card.pdf,pdf
 google_gemini4argon_safety,lab,Google DeepMind,Gemini 4 Argon,Gemini 4 Argon Safety & Security Report,2026-10-13,https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf,pdf
 google_gemini4neon_safety,lab,Google DeepMind,Gemini 4 Neon,Gemini 4 Neon Safety & Security Report,2026-11-18,https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_safety_report.pdf,pdf
+metr_opus55,evaluator,METR,Claude Opus 5.5,Summary of METR's predeployment evaluation of Claude Opus 5.5,2026-09-22,https://metr.org/blog/2026-09-22-claude-opus-5-5/,html
+aisi_gpt55,evaluator,UK AISI,GPT-5.5,Our evaluation of OpenAI's GPT-5.5 cyber capabilities,2026-04-30,https://www.aisi.gov.uk/blog/our-evaluation-of-openais-gpt-5-5-cyber-capabilities,html
+aisi_gpt62,evaluator,UK AISI,GPT-6.2 Astra,"GPT-6 Astra and GPT-6.2 Astra solve Zero Energy, our hardest cyber range to date",2026-12-01,https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date,html
+anthropic_fable5,lab,Anthropic,Claude Fable 5,System Card: Claude Fable 5 & Claude Mythos 5,2026-06-09,https://www-cdn.anthropic.com/57a52ea7d8f0e54e8a542e908266086df425cdf5/Claude%20Fable%205%20&%20Claude%20Mythos%205%20System%20Card.pdf,pdf
+anthropic_fable51,lab,Anthropic,Claude Fable 5.1,System Card: Claude Fable 5.1 & Claude Mythos 5.1,2026-09-01,https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf,pdf
+openai_gpt56,lab,OpenAI,GPT-5.6 Sol,GPT-5.6 System Card,2026-07-09,https://deploymentsafety.openai.com/gpt-5-6/gpt-5-6.pdf,pdf
+openai_gpt6astra,lab,OpenAI,GPT-6 Astra,GPT-6 Astra System Card,2026-09-03,https://deploymentsafety.openai.com/gpt-6-astra/gpt-6-astra.pdf,pdf
+openai_gpt61sol,lab,OpenAI,GPT-6.1 Sol,Addendum: GPT-6.1 Sol System Card,2026-09-29,https://deploymentsafety.openai.com/gpt-6-1-sol/gpt-6-1-sol.pdf,pdf
+google_gemini4hydrogen_safety,lab,Google DeepMind,Gemini 4 Hydrogen,Gemini 4 Hydrogen Safety & Security Report,2026-11-12,https://storage.googleapis.com/deepmind-media/gemini/gemini_4_hydrogen_safety_report.pdf,pdf
+google_gemini4carbon_safety,lab,Google DeepMind,Gemini 4 Carbon,Gemini 4 Carbon Safety & Security Report,2026-11-10,https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf,pdf
+caisi_kimik3,evaluator,US CAISI and UK AISI,Kimi K3,UK AISI / CAISI Preliminary Assessment of Kimi K3's Cyber Capabilities,2026-07-23,https://www.nist.gov/news-events/news/2026/07/uk-aisi-caisi-preliminary-assessment-kimi-k3s-cyber-capabilities,html

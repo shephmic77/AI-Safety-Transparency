@@ -127,7 +127,8 @@ def main():
         b = ev[ev.model == m].risk_domain.value_counts(normalize=True)
         for d in sorted(set(a.index) | set(b.index)):
             comp.append({"model": m, "risk_domain": d, "lab_share": round(a.get(d, 0), 2),
-                         "evaluator_share": round(b.get(d, 0), 2)})
+                         "evaluator_share": round(b.get(d, 0), 2),
+                         "evaluator": " and ".join(sorted(ev[ev.model == m].developer.unique()))})
     comp = pd.DataFrame(comp)
     comp.to_csv(OUT / "task_a_lab_vs_evaluator.csv", index=False)
 

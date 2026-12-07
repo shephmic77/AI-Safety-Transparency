@@ -1,7 +1,10 @@
 const data = await (await fetch("data/site.json", { cache: "no-cache" })).json();
 const cats = data.categories;
 const cat = Object.fromEntries(cats.map(c => [c.code, c]));
-const models = data.models;
+const allModels = data.models;
+// The grid shows each company's 3 newest models. Older reports stay in the search, the findings and the report list.
+const GRID_PER_COMPANY = 3;
+const models = allModels.filter(m => allModels.filter(x => x.developer === m.developer && x.report_date > m.report_date).length < GRID_PER_COMPANY);
 const X = data.excerpts;
 const gapMap = {};
 for (const g of data.gaps) if (g.verification === "confirmed gap") gapMap[`${g.model}|${g.subdomain}`] = g;
@@ -48,17 +51,24 @@ models.forEach((m, i) => {
 // a narrow empty column separates one company's reports from the next
 const NCOLS = 1 + models.length + devs.length - 1;
 const perDev = fn => devs.map((d, k) => (k ? '<td class="sp"></td>' : "") + d.models.map(fn).join("")).join("");
-const twoLine = name => { const k = name.indexOf(" "); return k < 0 ? esc(name) : `${esc(name.slice(0, k))}<br>${esc(name.slice(k + 1))}`; };
+// Column labels: when every model of a company shares a first word (Claude, Gemini, Kimi), that word
+// moves up into the company heading and the columns show only the rest.
+for (const d of devs) {
+  const first = d.models.map(m => m.model.split(" ")[0]);
+  d.family = d.models.length > 1 && first.every(w => w === first[0]) ? first[0] : "";
+  for (const m of d.models) m.short = (d.family ? m.model.slice(d.family.length + 1) : m.model).replace(/^(GPT-[\d.]+) (Astra|Sol)$/, "$1");
+}
+const twoLine = name => { const k = name.indexOf(" "); return k < 0 || name.length <= 10 ? `<span class="nb">${esc(name)}</span>` : `${esc(name.slice(0, k))}<br>${esc(name.slice(k + 1))}`; };
 
 const table = document.getElementById("cov");
 let html = '<colgroup><col class="risk">' +
   devs.map((d, k) => (k ? '<col class="sp">' : "") + d.models.map(() => '<col class="c">').join("")).join("") + "</colgroup>";
 html += '<thead><tr class="devs"><th class="corner"></th>' +
   devs.map((d, k) => (k ? '<th class="sp"></th>' : "") +
-    `<th class="dev" colspan="${d.models.length}" scope="colgroup">${esc(d.name)}${d.models.every(m => m.open_weights) ? "<small>open weights</small>" : ""}</th>`).join("") +
+    `<th class="dev" colspan="${d.models.length}" scope="colgroup">${esc(d.name)}${d.family || d.models.every(m => m.open_weights) ? `<small>${[d.family && d.family + " models", d.models.every(m => m.open_weights) && "open weights"].filter(Boolean).join(", ")}</small>` : ""}</th>`).join("") +
   '</tr><tr class="mods"><th class="corner"></th>' +
   devs.map((d, k) => (k ? '<th class="sp"></th>' : "") + d.models.map(m =>
-    `<th class="model" scope="col" data-mi="${m.i}"><a href="${esc(m.reports[0].url)}" target="_blank" rel="noopener" title="Open the report: ${esc(m.reports[0].title)}">${twoLine(m.model)}</a><small>${month(m.report_date)}</small></th>`).join("")).join("") +
+    `<th class="model" scope="col" data-mi="${m.i}"><a href="${esc(m.reports[0].url)}" target="_blank" rel="noopener" title="Open the report: ${esc(m.reports[0].title)}">${twoLine(m.short)}</a><small>${month(m.report_date)}</small></th>`).join("")).join("") +
   "</tr></thead><tbody>";
 for (const d of domains) {
   html += `<tr class="dom"><th colspan="${NCOLS}" scope="rowgroup">${DOMAIN[d.name] || esc(d.name)}</th></tr>`;
@@ -126,7 +136,7 @@ function drawerHTML(code, mi) {
     h += `<p class="meta">${cell.n === 1 ? "1 passage about this risk:" : cell.n <= cell.ids.length ? `${cell.n} passages about this risk:` : `${cell.n} passages about this risk. The ${cell.ids.length} most relevant:`}</p>` +
       `<div class="qcols">${cell.ids.map(i => quote(X[i], true)).join("")}</div>`;
   }
-  h += `<p class="d-foot">Source: ${links}. ${covering} of the ${models.length} company reports mention this risk. Pick another square in this row to compare.</p></div>`;
+  h += `<p class="d-foot">Source: ${links}. ${covering} of the ${models.length} models in the grid have reports that mention this risk. Pick another square in this row to compare.</p></div>`;
   if (evs.length) {
     h += `<div class="d-evals"><h4>Independent evaluators on this risk</h4><div class="qcols">` +
       evs.map(e => `<div><p class="who"><strong>${esc(e.source)}</strong> on ${esc(e.model)}</p>${quote(e)}</div>`).join("") + "</div></div>";
@@ -300,29 +310,42 @@ document.getElementById("examples").addEventListener("click", ev => { const b = 
 input.addEventListener("focus", () => { getSearch().then(S => S.loadIndex()).catch(() => {}); getEmbedder().catch(() => {}); }, { once: true });
 
 // ---------- findings ----------
-const closed = models.filter(m => !m.open_weights), open = models.filter(m => m.open_weights);
+// Every finding is computed here from site.json, so it updates when the pipeline runs again.
+const companyModels = allModels;
+const closed = companyModels.filter(m => !m.open_weights), open = companyModels.filter(m => m.open_weights);
 const avg = a => (a.reduce((s, m) => s + m.covered, 0) / a.length).toFixed(1);
-const fused = data.labeler_eval.find(r => r.labeler.startsWith("Fused"));
-const bestSingle = Math.max(...data.labeler_eval.filter(r => r.labeler.startsWith("L")).map(r => r.macro_f1));
 const confirmed = data.gaps.filter(g => g.verification === "confirmed gap").length;
-const maxCheck = Math.round(Math.max(...models.map(m => m.checkable_share)) * 100);
-// a short report and a long report from the same company, to show how much length matters
-const byName = Object.fromEntries(models.map(m => [m.model, m]));
+const maxCheck = Math.round(Math.max(...companyModels.map(m => m.checkable_share)) * 100);
 const pagesOf = m => m.reports.reduce((n, r) => n + (r.pages || 0), 0);
-const shortM = byName["Gemini 3 Pro"], longM = byName["Gemini 4 Argon"];
-const lengthFinding = shortM && longM ? `<p><strong>Longer reports cover more risks.</strong> Google's Gemini 3 Pro documents total ${pagesOf(shortM)} pages and cover ${shortM.covered} categories. Its Gemini 4 Argon documents total ${pagesOf(longM)} pages and cover ${longM.covered}. A sparse column often reflects a short document.</p>` : "";
-document.getElementById("findings").innerHTML = `
-  ${lengthFinding}
-  <p><strong>Reports for closed models cover about twice as many risks.</strong> Closed-weight models' reports cover ${avg(closed)} of the 24 categories on average. The ${open.length} open-weight Kimi reports cover ${avg(open)}.</p>
-  <p><strong>Reports haven't clearly broadened over time.</strong> Newer and more capable models don't have reports that cover more categories. With ${models.length} models, this is weak evidence either way.</p>
-  <p><strong>Few passages report measured results.</strong> Most risk passages describe what was done or state a conclusion. At most ${maxCheck}% in any report give numbers along with a method.</p>
-  <p><strong>Apparent gaps need a second look.</strong> ${data.gaps.length} times, a report seemed to skip a risk most others cover. A second search confirmed ${confirmed}. The rest were labeling misses, so the grid marks only confirmed gaps.</p>
-  <p><strong>Combining sources and methods pays off.</strong> On MIT's labeled examples, the combined labeler scores ${fused.macro_f1.toFixed(2)} macro-F1, above the best single method at ${bestSingle.toFixed(2)}. Keyword search over the reports alone can't answer anything about dates, capability or open models; that needs the link to Epoch.</p>`;
-
+const withPages = companyModels.filter(m => pagesOf(m) > 0);
+const shortest = withPages.reduce((a, b) => (pagesOf(b) < pagesOf(a) ? b : a));
+const longest = withPages.reduce((a, b) => (pagesOf(b) > pagesOf(a) ? b : a));
 const lve = data.lab_vs_evaluator.filter(r => r.risk_domain.startsWith("AI System"));
-const bar = (cls, share, label) => `<div class="bar ${cls}"><div class="track"><div class="fill" style="width:${share * 100}%"></div></div><span>${label}, ${Math.round(share * 100)}%</span></div>`;
-document.getElementById("lve").innerHTML = lve.map(r =>
-  `<div class="bar-row"><span class="m">${esc(r.model)}</span>${bar("lab", r.lab_share, "Company report")}${bar("eval", r.evaluator_share, "Independent evaluator")}</div>`).join("");
+const bigGap = lve.reduce((a, b) => (Math.abs(b.evaluator_share - b.lab_share) > Math.abs(a.evaluator_share - a.lab_share) ? b : a), lve[0]);
+document.getElementById("findings").innerHTML = `
+  <p><strong>Longer reports cover more risks.</strong> The shortest report (${esc(shortest.model)}, ${pagesOf(shortest)} pages) covers ${shortest.covered} of the 24 categories. The longest (${esc(longest.model)}, ${pagesOf(longest)} pages) covers ${longest.covered}. So a sparse column often means a short document, not a careless company.</p>
+  <p><strong>Closed models' reports cover about twice as many risks.</strong> Reports for closed-weight models cover ${avg(closed)} categories on average. The ${open.length} reports for open-weight models (Kimi) cover ${avg(open)}.</p>
+  <p><strong>Outside evaluators look at different risks.</strong> For ${esc(bigGap.model)}, ${Math.round(bigGap.evaluator_share * 100)}% of the evaluator's risk text is about AI system safety, against ${Math.round(bigGap.lab_share * 100)}% in the company's own report. Reading both gives a fuller picture than either alone.</p>
+  <p><strong>Few passages report a measured result.</strong> Most risk text says what was tested or states a conclusion. In the best report, ${maxCheck}% of risk passages give a number with a method.</p>
+  <p><strong>Many apparent gaps are labeling mistakes.</strong> ${data.gaps.length} times, a report seemed to skip a risk that most others cover. A second search confirmed only ${confirmed}. The grid marks only the confirmed ones.</p>`;
+
+// chart 1: report length against risks covered, one dot per company report
+(() => {
+  const W = 440, H = 300, L = 40, R = 14, T = 14, B = 40;
+  const maxP = Math.ceil(Math.max(...withPages.map(pagesOf)) / 100) * 100;
+  const x = p => L + (p / maxP) * (W - L - R), y = c => H - B - (c / 24) * (H - T - B);
+  const ticksX = Array.from({ length: maxP / 100 + 1 }, (_, i) => i * 100);
+  let g = ticksX.map(t => `<line x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${H - B}" class="gl"/><text x="${x(t)}" y="${H - B + 18}" class="tk" text-anchor="middle">${t}</text>`).join("");
+  g += [0, 6, 12, 18, 24].map(t => `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" class="gl"/><text x="${L - 8}" y="${y(t) + 4}" class="tk" text-anchor="end">${t}</text>`).join("");
+  g += `<text x="${(L + W - R) / 2}" y="${H - 4}" class="ax" text-anchor="middle">Pages in the company's safety documents</text>`;
+  g += withPages.map(m => `<circle cx="${x(pagesOf(m))}" cy="${y(m.covered)}" r="6" class="dot${m.open_weights ? " ow" : ""}"><title>${esc(m.model)}: ${pagesOf(m)} pages, ${m.covered} of 24 risks</title></circle>`).join("");
+  document.getElementById("lenchart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Report length against number of risks covered">${g}</svg>`;
+})();
+
+// chart 2: same model, company report against independent evaluator
+const bar = (cls, share, who) => `<div class="bar ${cls}"><span><em>${who}</em><b>${Math.round(share * 100)}%</b></span><div class="track"><div class="fill" style="width:${share * 100}%"></div></div></div>`;
+document.getElementById("lve").innerHTML = `<div class="key"><span><i style="background:var(--b2)"></i>Company report</span><span><i style="background:var(--b4)"></i>Independent evaluator</span></div>` +
+  lve.map(r => `<div class="bar-row"><span class="m">${esc(r.model)}</span>${bar("lab", r.lab_share, "Company")}${bar("eval", r.evaluator_share, esc(r.evaluator || "Evaluator"))}</div>`).join("");
 
 // ---------- the reports we read ----------
 document.getElementById("docs").innerHTML = `<thead><tr><th scope="col">Report</th><th scope="col">Published by</th><th scope="col">Model</th><th scope="col">Date</th><th scope="col">Length</th></tr></thead><tbody>` +

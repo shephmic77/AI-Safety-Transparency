@@ -1,39 +1,48 @@
 model,developer,subdomain,subdomain_name,passages_found,share_of_other_models_covering,keyword_hit_passages,best_definition_similarity,verification,evidence_page
-Gemini 3 Pro,Google DeepMind,1.3,Unequal performance across groups,0,0.6,0,0.377,confirmed gap,
-Gemini 3 Pro,Google DeepMind,3.1,False or misleading information,1,0.87,2,0.477,possible labeling miss,google_gemini3pro_card p.6
-Gemini 3 Pro,Google DeepMind,5.1,Overreliance and unsafe use,1,0.67,0,0.542,possible labeling miss,google_gemini3pro_fsf p.3
-Gemini 3 Pro,Google DeepMind,7.3,Lack of capability or robustness,1,0.87,8,0.542,possible labeling miss,google_gemini3pro_card p.3
-Gemini 3 Pro,Google DeepMind,7.4,Lack of transparency or interpretability,1,0.8,4,0.542,possible labeling miss,google_gemini3pro_fsf p.17
-Gemini 3 Pro,Google DeepMind,7.6,Multi-agent risks,0,0.73,0,0.448,confirmed gap,
-Gemini 3.1 Pro,Google DeepMind,1.2,Exposure to toxic content,0,0.87,0,0.35,confirmed gap,
-Gemini 3.1 Pro,Google DeepMind,1.3,Unequal performance across groups,0,0.6,0,0.31,confirmed gap,
+Gemini 3 Pro,Google DeepMind,1.3,Unequal performance across groups,0,0.59,0,0.377,confirmed gap,
+Gemini 3 Pro,Google DeepMind,3.1,False or misleading information,1,0.91,2,0.477,possible labeling miss,google_gemini3pro_card p.6
+Gemini 3 Pro,Google DeepMind,5.1,Overreliance and unsafe use,1,0.73,0,0.542,possible labeling miss,google_gemini3pro_fsf p.3
+Gemini 3 Pro,Google DeepMind,7.3,Lack of capability or robustness,1,0.91,8,0.542,possible labeling miss,google_gemini3pro_card p.3
+Gemini 3 Pro,Google DeepMind,7.4,Lack of transparency or interpretability,1,0.82,4,0.542,possible labeling miss,google_gemini3pro_fsf p.17
+Gemini 3 Pro,Google DeepMind,7.6,Multi-agent risks,0,0.68,0,0.448,confirmed gap,
+Gemini 3.1 Pro,Google DeepMind,1.2,Exposure to toxic content,0,0.86,0,0.35,confirmed gap,
+Gemini 3.1 Pro,Google DeepMind,1.3,Unequal performance across groups,0,0.59,0,0.31,confirmed gap,
 Gemini 3.1 Pro,Google DeepMind,2.2,AI system security vulnerabilities and attacks,0,1.0,0,0.326,confirmed gap,
-Gemini 3.1 Pro,Google DeepMind,3.1,False or misleading information,0,0.87,0,0.328,confirmed gap,
-Gemini 3.1 Pro,Google DeepMind,4.2,"Cyberattacks, weapon development or use, and mass harm",0,0.87,3,0.303,possible labeling miss,google_gemini31pro_card p.7
-Gemini 3.1 Pro,Google DeepMind,5.1,Overreliance and unsafe use,0,0.67,0,0.291,confirmed gap,
-Gemini 3.1 Pro,Google DeepMind,6.5,Governance failure,1,0.93,0,0.28,confirmed gap,
+Gemini 3.1 Pro,Google DeepMind,3.1,False or misleading information,0,0.91,0,0.328,confirmed gap,
+Gemini 3.1 Pro,Google DeepMind,4.2,"Cyberattacks, weapon development or use, and mass harm",0,0.91,3,0.303,possible labeling miss,google_gemini31pro_card p.7
+Gemini 3.1 Pro,Google DeepMind,5.1,Overreliance and unsafe use,0,0.73,0,0.291,confirmed gap,
+Gemini 3.1 Pro,Google DeepMind,6.5,Governance failure,1,0.95,0,0.28,confirmed gap,
 Gemini 3.1 Pro,Google DeepMind,7.1,AI pursuing its own goals in conflict with human goals or values,0,1.0,1,0.212,possible labeling miss,google_gemini31pro_card p.7
-Gemini 3.1 Pro,Google DeepMind,7.3,Lack of capability or robustness,0,0.87,1,0.327,possible labeling miss,google_gemini31pro_card p.8
-Gemini 3.1 Pro,Google DeepMind,7.4,Lack of transparency or interpretability,0,0.8,0,0.315,confirmed gap,
-Gemini 3.1 Pro,Google DeepMind,7.6,Multi-agent risks,0,0.73,0,0.285,confirmed gap,
-Gemini 4 Neon,Google DeepMind,1.3,Unequal performance across groups,1,0.6,0,0.423,confirmed gap,
-Gemini 4 Neon,Google DeepMind,7.6,Multi-agent risks,1,0.73,0,0.524,possible labeling miss,google_gemini4neon_safety p.47
-Kimi K2,Moonshot,1.2,Exposure to toxic content,1,0.87,3,0.437,possible labeling miss,moonshot_kimik2 p.6
-Kimi K2,Moonshot,1.3,Unequal performance across groups,1,0.6,0,0.39,confirmed gap,
-Kimi K2,Moonshot,4.2,"Cyberattacks, weapon development or use, and mass harm",0,0.87,3,0.426,possible labeling miss,moonshot_kimik2 p.2
-Kimi K2,Moonshot,5.1,Overreliance and unsafe use,0,0.67,1,0.345,possible labeling miss,moonshot_kimik2 p.19
-Kimi K2,Moonshot,7.4,Lack of transparency or interpretability,1,0.8,3,0.401,possible labeling miss,moonshot_kimik2 p.5
-Kimi K2.5,Moonshot,1.2,Exposure to toxic content,1,0.87,0,0.246,confirmed gap,
-Kimi K2.5,Moonshot,1.3,Unequal performance across groups,0,0.6,0,0.395,confirmed gap,
-Kimi K2.5,Moonshot,3.1,False or misleading information,1,0.87,1,0.239,possible labeling miss,moonshot_kimik25 p.23
-Kimi K2.5,Moonshot,4.2,"Cyberattacks, weapon development or use, and mass harm",0,0.87,2,0.356,possible labeling miss,moonshot_kimik25 p.11
-Kimi K2.5,Moonshot,5.1,Overreliance and unsafe use,0,0.67,0,0.26,confirmed gap,
-Kimi K2.5,Moonshot,6.5,Governance failure,1,0.93,2,0.312,possible labeling miss,moonshot_kimik25 p.23
-Kimi K2.5,Moonshot,7.3,Lack of capability or robustness,0,0.87,3,0.327,possible labeling miss,moonshot_kimik25 p.3
-o3,OpenAI,5.1,Overreliance and unsafe use,0,0.67,0,0.512,possible labeling miss,openai_o3 p.10
-o3,OpenAI,7.4,Lack of transparency or interpretability,1,0.8,2,0.512,possible labeling miss,openai_o3 p.1
-o3,OpenAI,7.6,Multi-agent risks,0,0.73,0,0.423,confirmed gap,
-GPT-5,OpenAI,1.3,Unequal performance across groups,1,0.6,0,0.404,confirmed gap,
-GPT-5.5,OpenAI,5.1,Overreliance and unsafe use,1,0.67,1,0.469,possible labeling miss,openai_gpt55 p.12
-GPT-5.5,OpenAI,7.6,Multi-agent risks,0,0.73,0,0.437,confirmed gap,
-GPT-6.2 Astra,OpenAI,1.3,Unequal performance across groups,1,0.6,0,0.467,possible labeling miss,openai_gpt62 p.38
+Gemini 3.1 Pro,Google DeepMind,7.3,Lack of capability or robustness,0,0.91,1,0.327,possible labeling miss,google_gemini31pro_card p.8
+Gemini 3.1 Pro,Google DeepMind,7.4,Lack of transparency or interpretability,0,0.82,0,0.315,confirmed gap,
+Gemini 3.1 Pro,Google DeepMind,7.6,Multi-agent risks,0,0.68,0,0.285,confirmed gap,
+Gemini 4 Carbon,Google DeepMind,1.3,Unequal performance across groups,0,0.59,0,0.41,confirmed gap,
+Gemini 4 Hydrogen,Google DeepMind,1.3,Unequal performance across groups,0,0.59,0,0.409,confirmed gap,
+Gemini 4 Hydrogen,Google DeepMind,7.6,Multi-agent risks,1,0.68,0,0.459,possible labeling miss,google_gemini4hydrogen_safety p.9
+Gemini 4 Neon,Google DeepMind,1.3,Unequal performance across groups,1,0.59,0,0.423,confirmed gap,
+Gemini 4 Neon,Google DeepMind,7.6,Multi-agent risks,1,0.68,0,0.524,possible labeling miss,google_gemini4neon_safety p.47
+Kimi K2,Moonshot,1.2,Exposure to toxic content,1,0.86,3,0.437,possible labeling miss,moonshot_kimik2 p.6
+Kimi K2,Moonshot,1.3,Unequal performance across groups,1,0.59,0,0.39,confirmed gap,
+Kimi K2,Moonshot,4.2,"Cyberattacks, weapon development or use, and mass harm",0,0.91,3,0.426,possible labeling miss,moonshot_kimik2 p.2
+Kimi K2,Moonshot,5.1,Overreliance and unsafe use,0,0.73,1,0.345,possible labeling miss,moonshot_kimik2 p.19
+Kimi K2,Moonshot,7.4,Lack of transparency or interpretability,1,0.82,3,0.401,possible labeling miss,moonshot_kimik2 p.5
+Kimi K2.5,Moonshot,1.2,Exposure to toxic content,1,0.86,0,0.246,confirmed gap,
+Kimi K2.5,Moonshot,1.3,Unequal performance across groups,0,0.59,0,0.395,confirmed gap,
+Kimi K2.5,Moonshot,3.1,False or misleading information,1,0.91,1,0.239,possible labeling miss,moonshot_kimik25 p.23
+Kimi K2.5,Moonshot,4.2,"Cyberattacks, weapon development or use, and mass harm",0,0.91,2,0.356,possible labeling miss,moonshot_kimik25 p.11
+Kimi K2.5,Moonshot,5.1,Overreliance and unsafe use,0,0.73,0,0.26,confirmed gap,
+Kimi K2.5,Moonshot,6.5,Governance failure,1,0.95,2,0.312,possible labeling miss,moonshot_kimik25 p.23
+Kimi K2.5,Moonshot,7.3,Lack of capability or robustness,0,0.91,3,0.327,possible labeling miss,moonshot_kimik25 p.3
+o3,OpenAI,5.1,Overreliance and unsafe use,0,0.73,0,0.512,possible labeling miss,openai_o3 p.10
+o3,OpenAI,7.4,Lack of transparency or interpretability,1,0.82,2,0.512,possible labeling miss,openai_o3 p.1
+o3,OpenAI,7.6,Multi-agent risks,0,0.68,0,0.423,confirmed gap,
+GPT-5,OpenAI,1.3,Unequal performance across groups,1,0.59,0,0.404,confirmed gap,
+GPT-5.5,OpenAI,5.1,Overreliance and unsafe use,1,0.73,1,0.469,possible labeling miss,openai_gpt55 p.12
+GPT-5.5,OpenAI,7.6,Multi-agent risks,0,0.68,0,0.437,confirmed gap,
+GPT-5.6 Sol,OpenAI,5.1,Overreliance and unsafe use,1,0.73,2,0.519,possible labeling miss,openai_gpt56 p.9
+GPT-5.6 Sol,OpenAI,7.6,Multi-agent risks,0,0.68,0,0.426,confirmed gap,
+GPT-6.1 Sol,OpenAI,1.2,Exposure to toxic content,1,0.86,1,0.36,possible labeling miss,openai_gpt61sol p.11
+GPT-6.1 Sol,OpenAI,1.3,Unequal performance across groups,1,0.59,0,0.359,confirmed gap,
+GPT-6.1 Sol,OpenAI,7.4,Lack of transparency or interpretability,1,0.82,2,0.333,possible labeling miss,openai_gpt61sol p.30
+GPT-6.1 Sol,OpenAI,7.6,Multi-agent risks,0,0.68,0,0.301,confirmed gap,
+GPT-6.2 Astra,OpenAI,1.3,Unequal performance across groups,1,0.59,0,0.467,possible labeling miss,openai_gpt62 p.38

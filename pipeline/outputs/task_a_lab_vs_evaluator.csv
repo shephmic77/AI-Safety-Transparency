@@ -1,21 +1,42 @@
-model,risk_domain,lab_share,evaluator_share
-GPT-5,"AI System Safety, Failures & Limitations",0.34,0.76
-GPT-5,Discrimination & Toxicity,0.04,0.06
-GPT-5,Human-Computer Interaction,0.04,0.02
-GPT-5,Malicious Actors & Misuse,0.18,0.0
-GPT-5,Misinformation,0.1,0.0
-GPT-5,Privacy & Security,0.27,0.06
-GPT-5,Socioeconomic & Environmental,0.02,0.11
-Kimi K2.5,"AI System Safety, Failures & Limitations",0.8,0.27
-Kimi K2.5,Discrimination & Toxicity,0.04,0.11
-Kimi K2.5,Human-Computer Interaction,0.0,0.02
-Kimi K2.5,Malicious Actors & Misuse,0.0,0.15
-Kimi K2.5,Misinformation,0.04,0.03
-Kimi K2.5,Privacy & Security,0.08,0.33
-Kimi K2.5,Socioeconomic & Environmental,0.04,0.09
-o3,"AI System Safety, Failures & Limitations",0.36,0.71
-o3,Discrimination & Toxicity,0.09,0.0
-o3,Malicious Actors & Misuse,0.26,0.0
-o3,Misinformation,0.03,0.0
-o3,Privacy & Security,0.19,0.05
-o3,Socioeconomic & Environmental,0.07,0.24
+model,risk_domain,lab_share,evaluator_share,evaluator
+Claude Opus 5.5,"AI System Safety, Failures & Limitations",0.4,0.64,METR
+Claude Opus 5.5,Discrimination & Toxicity,0.12,0.0,METR
+Claude Opus 5.5,Human-Computer Interaction,0.04,0.07,METR
+Claude Opus 5.5,Malicious Actors & Misuse,0.1,0.0,METR
+Claude Opus 5.5,Misinformation,0.04,0.0,METR
+Claude Opus 5.5,Privacy & Security,0.22,0.0,METR
+Claude Opus 5.5,Socioeconomic & Environmental,0.07,0.29,METR
+GPT-5,"AI System Safety, Failures & Limitations",0.34,0.76,METR
+GPT-5,Discrimination & Toxicity,0.04,0.06,METR
+GPT-5,Human-Computer Interaction,0.04,0.02,METR
+GPT-5,Malicious Actors & Misuse,0.18,0.0,METR
+GPT-5,Misinformation,0.1,0.0,METR
+GPT-5,Privacy & Security,0.27,0.06,METR
+GPT-5,Socioeconomic & Environmental,0.02,0.11,METR
+GPT-5.5,"AI System Safety, Failures & Limitations",0.27,0.09,UK AISI
+GPT-5.5,Discrimination & Toxicity,0.11,0.0,UK AISI
+GPT-5.5,Human-Computer Interaction,0.01,0.0,UK AISI
+GPT-5.5,Malicious Actors & Misuse,0.3,0.73,UK AISI
+GPT-5.5,Misinformation,0.02,0.0,UK AISI
+GPT-5.5,Privacy & Security,0.23,0.18,UK AISI
+GPT-5.5,Socioeconomic & Environmental,0.06,0.0,UK AISI
+GPT-6.2 Astra,"AI System Safety, Failures & Limitations",0.32,0.21,UK AISI
+GPT-6.2 Astra,Discrimination & Toxicity,0.05,0.0,UK AISI
+GPT-6.2 Astra,Human-Computer Interaction,0.03,0.0,UK AISI
+GPT-6.2 Astra,Malicious Actors & Misuse,0.22,0.57,UK AISI
+GPT-6.2 Astra,Misinformation,0.03,0.0,UK AISI
+GPT-6.2 Astra,Privacy & Security,0.27,0.14,UK AISI
+GPT-6.2 Astra,Socioeconomic & Environmental,0.06,0.07,UK AISI
+Kimi K2.5,"AI System Safety, Failures & Limitations",0.8,0.27,Independent (Yong et al.)
+Kimi K2.5,Discrimination & Toxicity,0.04,0.11,Independent (Yong et al.)
+Kimi K2.5,Human-Computer Interaction,0.0,0.02,Independent (Yong et al.)
+Kimi K2.5,Malicious Actors & Misuse,0.0,0.15,Independent (Yong et al.)
+Kimi K2.5,Misinformation,0.04,0.03,Independent (Yong et al.)
+Kimi K2.5,Privacy & Security,0.08,0.33,Independent (Yong et al.)
+Kimi K2.5,Socioeconomic & Environmental,0.04,0.09,Independent (Yong et al.)
+o3,"AI System Safety, Failures & Limitations",0.36,0.71,METR
+o3,Discrimination & Toxicity,0.09,0.0,METR
+o3,Malicious Actors & Misuse,0.26,0.0,METR
+o3,Misinformation,0.03,0.0,METR
+o3,Privacy & Security,0.19,0.05,METR
+o3,Socioeconomic & Environmental,0.07,0.24,METR

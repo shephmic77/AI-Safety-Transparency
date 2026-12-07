@@ -21,7 +21,8 @@ ORG_MAP = {"Anthropic": "Anthropic", "OpenAI": "OpenAI", "Google DeepMind": "Goo
            "Meta AI": "Meta AI", "Moonshot": "Moonshot", "DeepSeek": "DeepSeek"}
 # Evaluator reports describe another developer's model: map model name -> developer
 EVAL_TARGET_ORG = {"GPT-5": "OpenAI", "o3": "OpenAI", "Claude Haiku 5.5": "Anthropic",
-                   "Kimi K2.5": "Moonshot", "DeepSeek V4 Pro": "DeepSeek"}
+                   "Kimi K2.5": "Moonshot", "DeepSeek V4 Pro": "DeepSeek",
+                   "Claude Opus 5.5": "Anthropic", "GPT-5.5": "OpenAI", "GPT-6.2 Astra": "OpenAI", "Kimi K3": "Moonshot"}
 MAX_DAYS_BEFORE = 120
 
 

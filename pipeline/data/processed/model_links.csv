@@ -22,3 +22,14 @@ openai_gpt62,lab,OpenAI,OpenAI,GPT-6.2 Astra,2026-11-17,GPT-6.2 Astra,100,2026-1
 google_gemini4argon_card,lab,Google DeepMind,Google DeepMind,Gemini 4 Argon,2026-10-13,Gemini 4 Argon,100,2026-10-13,0,matched,Gemini 4 Carbon (89),False,API access,,166.28
 google_gemini4argon_safety,lab,Google DeepMind,Google DeepMind,Gemini 4 Argon,2026-10-13,Gemini 4 Argon,100,2026-10-13,0,matched,Gemini 4 Carbon (89),False,API access,,166.28
 google_gemini4neon_safety,lab,Google DeepMind,Google DeepMind,Gemini 4 Neon,2026-11-18,Gemini 4 Neon,100,2026-11-18,0,matched,Gemini Nano-2 (76),False,API access,,171.58
+metr_opus55,evaluator,METR,Anthropic,Claude Opus 5.5,2026-09-22,Claude Opus 5.5,100,2026-09-22,0,matched,Claude Opus 4.5 (87),False,API access,,168.27
+aisi_gpt55,evaluator,UK AISI,OpenAI,GPT-5.5,2026-04-30,GPT-5.5,100,2026-04-23,7,matched,GPT-4.5 (85),False,API access,,160.05
+aisi_gpt62,evaluator,UK AISI,OpenAI,GPT-6.2 Astra,2026-12-01,GPT-6.2 Astra,100,2026-11-17,14,matched,GPT-6 Astra (91),False,API access,,171.38
+anthropic_fable5,lab,Anthropic,Anthropic,Claude Fable 5,2026-06-09,Claude Fable 5,100,2026-06-09,0,matched,Claude Fable 5.1 (87),False,API access,,163.93
+anthropic_fable51,lab,Anthropic,Anthropic,Claude Fable 5.1,2026-09-01,Claude Fable 5.1,100,2026-09-01,0,matched,Claude Fable 5.2 (88),False,API access,,166.71
+openai_gpt56,lab,OpenAI,OpenAI,GPT-5.6 Sol,2026-07-09,GPT-5.6 Sol,100,2026-07-09,0,matched,GPT-6 Sol (90),False,API access,,162.79
+openai_gpt6astra,lab,OpenAI,OpenAI,GPT-6 Astra,2026-09-03,GPT-6 Astra,100,2026-09-03,0,matched,GPT-6.2 Astra (91),False,API access,9.400000000000001e+26,168.87
+openai_gpt61sol,lab,OpenAI,OpenAI,GPT-6.1 Sol,2026-09-29,GPT-6.1 Sol,100,2026-09-29,0,matched,GPT-6.2 Sol (90),False,API access,,168.29
+google_gemini4hydrogen_safety,lab,Google DeepMind,Google DeepMind,Gemini 4 Hydrogen,2026-11-12,Gemini 4 Hydrogen,100,2026-11-12,0,matched,Gemini 4 Neon (73),False,API access,,166.29
+google_gemini4carbon_safety,lab,Google DeepMind,Google DeepMind,Gemini 4 Carbon,2026-11-10,Gemini 4 Carbon,100,2026-11-10,0,matched,Gemini 4 Argon (89),False,API access,,168.89
+caisi_kimik3,evaluator,US CAISI and UK AISI,Moonshot,Kimi K3,2026-07-23,Kimi K3,100,2026-07-16,7,matched,Kimi K2 (85),True,Open weights (non-commercial),2.0001e+25,158.37
