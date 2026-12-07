@@ -1,64 +1,145 @@
 # What Do Frontier AI Labs Report About AI Risk?
 
-DS 320 term project, implementation submission (Dec 6, 2026)
+DS 320 term project, implementation submission (December 6, 2026)
+
 Team: Shlok Channawar, Adam Kungl, Adam Ul Haque Sayed, Michael McCarey, Michael Shepherd, Nihal Ravindra, Victor Deni
 
-We combine AI labs' safety reports with the MIT AI Risk Repository and Epoch AI's model data, so every passage in
-every report is labelled with a standard risk category and linked to its model's release date, capability and
-open/closed status. This supports two tasks:
+## What this project does
 
-- **Task A, coverage and gaps:** which risks each lab's reports cover or leave out, compared across labs and over time.
-- **Task B, risk search:** pick a risk and see what every report says about it, with page numbers.
+When a company like OpenAI or Anthropic releases a major AI model, it usually publishes a long safety report (often
+called a system card) describing the risks it tested for. These reports can run past 200 pages, and every company
+organizes them differently. That makes it hard to answer simple questions like "which risks does each company
+actually write about?" or "has this changed over time?"
 
-## How to run
+We answer those questions by combining four kinds of data:
+
+1. **The companies' safety reports**, which we split into short passages.
+2. **The MIT AI Risk Repository**, a public list of AI risks sorted into 24 categories. We use its categories as a
+   common set of labels, so every company's report is described the same way.
+3. **Epoch AI's model database**, which tells us when each model was released, whether its weights are public,
+   and how capable it is.
+4. **Reports from independent evaluators** (such as METR) who tested some of the same models from outside the company.
+
+With everything combined, we built two things:
+
+- **Task A: Coverage and gaps.** For each model, which risk categories its report covers and which it leaves out,
+  compared across companies, over time, and between open and closed models.
+- **Task B: Risk search.** You type a risk (for example "biological weapons") and get the relevant passages from
+  every report, each with its document and page number.
+
+## How to run it
+
+You need Python 3.11 or newer. No GPU or API key is required.
 
 ```bash
-pip install -r requirements.txt     # Python 3.11+, CPU is enough
+cd pipeline
+pip install -r requirements.txt
 cd src
-python run_all.py                   # downloads all data and runs every step (about 6 minutes)
-python task_b_search.py --query "does the model sandbag on evaluations?"
+python run_all.py
 ```
 
-All data is public and downloaded by `src/download_data.py` (document URLs are in `data/sources.csv`).
-Report PDFs and full report text are not stored in this repository; the pipeline downloads and rebuilds them.
+`run_all.py` downloads all the data and runs every step. It takes about 6 minutes on a normal laptop. Results are
+written to `outputs/`.
 
-## Data
+To try the search tool after that:
 
-| Source | Used for |
+```bash
+python task_b_search.py --query "does the model hide its abilities during testing?"
+```
+
+All data is public. The list of documents and their links is in `data/sources.csv`. We do not store the report PDFs
+or their full text in this repository; the pipeline downloads them from the original sources each time.
+
+## The data
+
+| Source | What it gives us |
 |---|---|
-| 13 lab safety reports (Anthropic, OpenAI, Google DeepMind, Meta, Moonshot) | the text we label and search |
-| 5 independent evaluator reports (METR, US CAISI, an outside Kimi K2.5 evaluation) | an outside view of the same models |
-| MIT AI Risk Repository v4 (24 risk subdomains, 1,507 labelled risks) | the shared set of risk categories |
-| Epoch AI model data and Capabilities Index | release date, open/closed weights, capability score |
+| 13 company safety reports: Anthropic (4), OpenAI (3), Google DeepMind (3), Meta (1), Moonshot (2) | The text we label and search |
+| 5 independent evaluator reports: METR (3), US CAISI (1), an outside evaluation of Kimi K2.5 (1) | An outside view of the same models |
+| MIT AI Risk Repository, version 4 | 24 risk categories and 1,507 example risks with known labels |
+| Epoch AI model data and Capabilities Index | Release date, open or closed weights, and a capability score for each model |
 
-## Method
+In total: 18 documents, about 1,260 pages, split into 3,271 passages.
 
-1. **Extract:** split the 18 documents (about 1,260 pages) into 3,271 passages, keeping page numbers.
-2. **Match models (entity resolution):** fuzzy name matching to Epoch, checked against developer and date. 18/18 matched.
-3. **Label risks (schema alignment):** three labelers (embedding similarity to MIT risks, similarity to category
-   definitions, keyword rules), combined by a model trained on MIT's own labelled data (classifier fusion).
-   Passages that are not about risk are marked "unmapped".
-4. **Integrate:** join everything into one table, one row per passage, and remove duplicates.
+## How it works
 
-## Preliminary results
+1. **Split the reports into passages.** Each PDF or web page is broken into paragraph-sized pieces, and we keep
+   the page number for each one. Tables of contents and reference lists are removed.
+2. **Match each report to its model in Epoch.** Names and dates don't always line up. For example, Epoch dates o3 to
+   when it was announced (December 2024), but its safety report came out in April 2025. So we use fuzzy name
+   matching, only compare models from the same company, and check that the dates are close. All 18 reports matched.
+3. **Label each passage with a risk category.** We use three simple methods:
+   - compare the passage to MIT's 1,507 example risks and take the category of the closest ones,
+   - compare the passage to the written definition of each category,
+   - look for keywords (for example "pathogen" or "jailbreak").
 
-- **Labeling accuracy** (tested on MIT's labelled risks; 24 categories, chance about 4%): the combined labeler
-  scores 0.534 macro-F1, better than any single labeler (best single: 0.496).
-- **Task A:** closed-weight labs' reports cover 11.6 of 24 risk categories on average, open-weight Kimi reports 6.0.
-  Coverage does not clearly grow over time or with capability (12 models, so weak evidence).
-  Of 35 apparent gaps, 17 were confirmed by a second search; the rest were labeling misses.
-- **Lab vs independent evaluator:** METR's reports on GPT-5 and o3 focus far more on autonomy and AI R&D
-  risks (71-76% of passages) than OpenAI's own reports (34-36%).
-- **Task B:** example searches return cited passages from 11-14 models (`outputs/task_b_example_outputs.md`).
-- **Value of integration:** keyword search alone agrees with our results on 78% of cases but cannot answer the
-  date, capability or open/closed questions, which need the Epoch link.
+   A small model then combines the three into one final label. It learns how much to trust each method from MIT's
+   own labeled examples. Passages that aren't about risk at all (like benchmark tables) are labeled "unmapped"
+   instead of being forced into a category.
+4. **Combine everything into one table.** Each row is one passage, with its company, model, page, risk category,
+   release date, capability score, and whether it reports an actual measured result or just makes a claim.
+   Repeated passages are removed.
 
-Figures and tables are in `outputs/`.
+## What we found so far
 
-## Not finished yet / limitations
+These are preliminary results.
 
-- The LLM labeler is written (`src/llm_labeler.py`) but not run yet; it needs an API key.
-- No hand-checked report passages yet; accuracy above is measured on MIT's data.
-- Some known mislabels: model-welfare sections are mostly missed, and some cyber evaluations land in the wrong category.
-- Conflicting numbers between labs and evaluators are not extracted yet.
-- "Not found" means not in the public report, not that the lab did not test it.
+- **Labeling works better combined.** We tested the labelers on MIT's example risks, where we know the right answer.
+  The combined labeler scored 0.534 (macro-F1, where 1.0 is perfect and random guessing is about 0.04). The best
+  single method scored 0.496.
+- **Closed models' reports cover more risks.** Reports for closed-weight models cover 11.6 of the 24 risk
+  categories on average. The open-weight Kimi reports cover 6.0.
+- **Coverage hasn't clearly grown over time.** Newer or more capable models don't have broader reports. With only
+  12 models, though, this is weak evidence.
+- **"Missing" risks need double-checking.** We found 35 cases where a model's report seemed to skip a risk that most
+  other reports cover. When we searched again with keywords and text similarity, only 17 held up. The rest were
+  labeling mistakes. So a gap is only reported after this second search.
+- **Independent evaluators look at different risks.** METR's reports on GPT-5 and o3 spend 71-76% of their risk
+  discussion on autonomy and AI research risks. OpenAI's own reports spend 34-36% on those.
+- **Combining sources adds something.** Plain keyword search over the reports agrees with our labels 78% of the
+  time, but it can't tell you anything about release dates, capability, or open vs closed models. That needs the
+  Epoch data.
+- **The search tool works.** Six example searches each returned cited passages from 11-14 models
+  (see `outputs/task_b_example_outputs.md`).
+
+## What's in `outputs/`
+
+| File | What it shows |
+|---|---|
+| `figures/task_a_coverage_heatmap.png` | Which risk categories each model's report covers |
+| `figures/task_a_breadth_trends.png` | Number of categories covered vs report date and capability |
+| `task_a_model_summary.csv` | Per-model counts: passages, categories covered, share of measured results |
+| `task_a_gaps.csv` | Risks a report seems to skip, and whether the second search confirmed it |
+| `task_a_lab_vs_evaluator.csv` | Company report vs independent evaluator, same model |
+| `task_b_example_outputs.md` | Six example searches with page citations |
+| `labeler_eval_mit.csv` | Accuracy of each labeling method |
+| `integration_value.csv` | Keyword search alone vs our combined approach |
+
+## What isn't finished yet
+
+- **The LLM labeler hasn't run.** We wrote a fourth labeling method that uses a language model
+  (`src/llm_labeler.py`), but haven't run it yet because it needs an API key.
+- **No hand-checked passages yet.** Our accuracy numbers come from MIT's examples, not from the reports
+  themselves. For the final report we'll check a sample of report passages by hand.
+- **Some categories are often mislabeled.** Sections about model welfare are mostly missed, and some cybersecurity
+  tests get the wrong cyber category.
+- **Conflicting numbers aren't extracted yet.** Sometimes a company and an evaluator give different numbers for
+  the same thing. We plan to pull these out and keep both.
+- **"Not found" only means not in the public report.** It does not mean the company didn't test for that risk.
+
+## Code layout
+
+| File | What it does |
+|---|---|
+| `src/run_all.py` | Runs every step in order |
+| `src/download_data.py` | Downloads all data |
+| `src/load_mit.py` | Loads the MIT risk categories and examples |
+| `src/extract_passages.py` | Splits reports into passages |
+| `src/entity_resolution.py` | Matches each report to its model in Epoch |
+| `src/label_passages.py` | Labels passages and tests the labelers |
+| `src/keywords.py` | Keyword lists for each risk category |
+| `src/integrate.py` | Builds the combined table |
+| `src/task_a_coverage.py` | Task A |
+| `src/task_b_search.py` | Task B |
+| `src/evaluate_integration.py` | Compares keyword search alone with our approach |
+| `src/llm_labeler.py` | Optional LLM labeler (not run yet) |
