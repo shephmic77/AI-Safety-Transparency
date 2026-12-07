@@ -52,12 +52,26 @@ or their full text in this repository; the pipeline downloads them from the orig
 
 ## The website
 
-A working demo is at https://shlok1808.github.io/AI-Safety-Transparency/. It shows the coverage grid (click any
-square to read the passages behind it), a plain-English search across all reports, and our main findings. The search
-runs the same language model as the pipeline (all-MiniLM-L6-v2) inside the browser, so no server is needed.
+A working demo is at https://shlok1808.github.io/AI-Safety-Transparency/. It shows:
 
-To rebuild the website's data after running the pipeline: `python build_site_data.py` (writes `docs/data/site.json`).
-The site only shows one-sentence excerpts, each linked to the page in the original report.
+- The coverage grid, with one row per risk and one column per report. Click a square to read a short summary of
+  what each company says about that risk, the passages behind it, and links to the pages.
+- A plain-English search over every passage of all 18 reports. Results are grouped by company, with independent
+  evaluators in their own block. The search runs the same language model as the pipeline (all-MiniLM-L6-v2)
+  inside the browser, so no server is needed.
+- Our main findings, the list of reports, and links for further reading.
+
+To rebuild the website's data after running the pipeline:
+
+| Command | What it writes |
+|---|---|
+| `python build_site_data.py` | `docs/data/site.json`: the grid, excerpts, summaries and findings |
+| `python build_search_index.py` | `docs/data/search.json` and the vector files: one short excerpt and one vector per passage |
+| `python summarize_topics.py` | `outputs/topic_summaries.json`: short per-company summaries for each risk. Needs `ANTHROPIC_API_KEY` |
+
+The summaries are written by a language model from the passages labeled with each risk. A second pass checks every
+sentence against the passages it cites, and drops sentences that are not supported. The site only shows
+one-sentence excerpts, each linked to the page in the original report.
 
 ## The data
 
@@ -153,3 +167,5 @@ These are preliminary results.
 | `src/evaluate_integration.py` | Compares keyword search alone with our approach |
 | `src/llm_labeler.py` | Optional LLM labeler (not run yet) |
 | `src/build_site_data.py` | Builds the website's data file from the results |
+| `src/build_search_index.py` | Builds the website's search index and tests ranking methods |
+| `src/summarize_topics.py` | Writes and checks the short per-company summaries shown on the website |

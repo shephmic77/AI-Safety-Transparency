@@ -19,6 +19,7 @@ SITE.mkdir(parents=True, exist_ok=True)
 MAX_WORDS = 48
 PER_CELL = 3
 MIN_PASSAGES = 2
+MIN_SUMMARY_PASSAGES = 3
 
 model = SentenceTransformer(EMBED_MODEL, device="cpu")
 
@@ -129,7 +130,8 @@ def main():
             for u in units:
                 sents = [{"text": x["text"], "cites": [{"model": c["model"], "page": c["page"], "url": c["url"]} for c in x["cites"]]}
                          for x in u.get("sentences", []) if x.get("verified") and x.get("cites")]
-                if sents and not u.get("off_topic"):
+                # a summary of only one or two passages is too thin to trust, so it is not shown
+                if sents and not u.get("off_topic") and u["n_passages"] >= MIN_SUMMARY_PASSAGES:
                     keep.append({"group": u["group"], "kind": u["kind"], "n": u["n_passages"], "sentences": sents})
             if keep:
                 summaries[code] = keep
