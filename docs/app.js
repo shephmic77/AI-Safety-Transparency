@@ -1,4 +1,4 @@
-const data = await (await fetch("data/site.json")).json();
+const data = await (await fetch("data/site.json", { cache: "no-cache" })).json();
 const cats = data.categories;
 const cat = Object.fromEntries(cats.map(c => [c.code, c]));
 const models = data.models;
@@ -332,7 +332,7 @@ document.getElementById("docs").innerHTML = `<thead><tr><th scope="col">Report</
 
 // ---------- further reading (links checked by hand, kept in data/links.json) ----------
 const acc = (title, body, count) => `<details class="acc"><summary>${title}${count ? `<span class="n">${count}</span>` : ""}</summary><div class="acc-body">${body}</div></details>`;
-fetch("data/links.json").then(r => (r.ok ? r.json() : null)).then(L => {
+fetch("data/links.json", { cache: "no-cache" }).then(r => (r.ok ? r.json() : null)).then(L => {
   if (!L) return;
   LINKS = L;
   const byDomain = domains.map((d, k) => {
@@ -356,7 +356,7 @@ fetch("data/links.json").then(r => (r.ok ? r.json() : null)).then(L => {
 }).catch(() => {});
 
 // ---------- incidents (each one checked against its sources, kept in data/incidents.json) ----------
-fetch("data/incidents.json").then(r => (r.ok ? r.json() : null)).then(I => {
+fetch("data/incidents.json", { cache: "no-cache" }).then(r => (r.ok ? r.json() : null)).then(I => {
   if (!I?.incidents?.length) return;
   const list = I.incidents, box = document.getElementById("inc-list"), filters = document.getElementById("inc-filters");
   const labs = [...new Set(list.flatMap(x => x.labs))].sort();

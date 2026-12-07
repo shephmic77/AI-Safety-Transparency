@@ -10,7 +10,7 @@ categories), Epoch AI's model database, and reports from independent evaluators.
 company reports on, which it leaves out, and how that changes over time, and it lets anyone search what every
 report says about a specific risk.
 
-**Website (working demo):** https://shlok1808.github.io/AI-Safety-Transparency/ lets you explore which risks each report covers and search all the reports in plain English.
+**Website (working demo):** https://shlok1808.github.io/AI-Safety-Transparency/ lets you explore which risks each of 23 reports covers (16 models, up to Claude Fable 5.2, GPT-6.2 and Gemini 4 Neon), read a short summary of what each company says about a risk, search all the reports in plain English, and browse public incidents and further reading. Last updated December 7, 2026.
 
 **Start here: [`pipeline/README.md`](pipeline/README.md)** explains the project, how to run it, and our results so far.
 
