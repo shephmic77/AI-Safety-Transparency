@@ -306,8 +306,8 @@ results.addEventListener("click", ev => {
   const c = ev.target.closest("[data-cat]");
   if (c) showCell(c.dataset.cat, bestModel(c.dataset.cat), true);
 });
-const EXAMPLES = ["Can the model help someone make a biological weapon?", "evaluation awareness", "Does the model hide its abilities during testing?",
-  "prompt injection", "Do people get emotionally attached to the chatbot?", "model welfare"];
+const EXAMPLES = ["Can the model help someone make a biological weapon?", "evaluation awareness", "sandbagging",
+  "Can the model be tricked by prompt injection?", "sycophancy", "child safety"];
 document.getElementById("examples").innerHTML = EXAMPLES.map(t => `<button class="chip" type="button">${esc(t)}</button>`).join("");
 document.getElementById("examples").addEventListener("click", ev => { const b = ev.target.closest(".chip"); if (b) runSearch(b.textContent); });
 input.addEventListener("focus", () => { loadIndex().catch(() => {}); getEmbedder().catch(() => {}); }, { once: true });
