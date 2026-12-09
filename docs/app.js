@@ -67,7 +67,7 @@ for (const d of devs) {
   d.family = d.models.length > 1 && first.every(w => w === first[0]) ? first[0] : "";
   for (const m of d.models) m.short = (d.family ? m.model.slice(d.family.length + 1) : m.model).replace(/^(GPT-[\d.]+) (Astra|Sol)$/, "$1");
 }
-const twoLine = name => { const k = name.indexOf(" "); return k < 0 || name.length <= 10 ? `<span class="nb">${esc(name)}</span>` : `${esc(name.slice(0, k))}<br>${esc(name.slice(k + 1))}`; };
+const twoLine = name => { const k = name.indexOf(" "); return k < 0 || name.length <= 9 ? `<span class="nb">${esc(name)}</span>` : `${esc(name.slice(0, k))}<br>${esc(name.slice(k + 1))}`; };
 
 const table = document.getElementById("cov");
 let html = '<colgroup><col class="risk">' +
